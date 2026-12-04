@@ -24,7 +24,7 @@
 .caption p{margin:0;text-align:center;white-space:pre-line;font:700 20px/1.8 var(--px);letter-spacing:.12em;color:var(--pk-l);text-shadow:0 2px 0 var(--pk-d)}
 #adv.cap .dlg,#adv.cap .status{visibility:hidden}
 #adv .choice{top:46%}
-</style>
+.pw-row{display:flex;justify-content:center;margin-top:14px}.pw-row[hidden]{display:none}#warn .lock-err{margin:6px 0 0;min-height:12px;text-align:center}#warn .warn-btns{margin-top:6px}#lock-in{width:150px;padding:3px 8px;text-align:center;font:700 13px/1.3 var(--px);letter-spacing:.3em;color:var(--blk);background:none;outline:none;border:3px solid transparent;border-image:var(--fr-s-paper) 6 fill / 6px / 3px stretch}#lock-in::placeholder{letter-spacing:.1em;font-weight:400;font-size:10px;color:#b98ea2}</style>
 </head>
 <body>
 <div class="os">
@@ -43,17 +43,7 @@
 <!-- ================================================================
 주의사항 (처음에 뜨는 화면) : 문구는 <li> 안 글자만 바꾸면 돼요
 ================================================================ -->
-<section class="screen on" id="lock">
-<div class="room"></div>
-<form class="win lock-box" id="lock-f" autocomplete="off">
-<p class="lock-ttl">♥ PASSWORD ♥</p>
-<p class="lock-sub">비밀번호를 입력해 주세요</p>
-<input id="lock-in" type="password" inputmode="numeric" maxlength="12" aria-label="비밀번호">
-<p class="lock-err" id="lock-err"></p>
-<button class="cmd pill sel" type="submit">확인</button>
-</form>
-</section>
-<section class="screen" id="warn">
+<section class="screen on" id="warn">
 <div class="room"></div>
 <div class="win warn-box">
 <p class="warn-ttl">WARNING</p>
@@ -63,6 +53,9 @@
 <div class="hot"><dt>Continue</dt><dd>인포입니다. 여기만 보셔도 상관 없어요.</dd></div>
 <div><dt>Mini game</dt><dd>케이크 만들기 미니 게임이에요.</dd></div>
 </dl>
+<!-- 비밀번호: 빼고 싶으면 아래 pw 줄 두 개(입력칸, 안내 글)를 지우면 확인 버튼만 남아요 -->
+<div class="pw-row" id="pw-row"><input id="lock-in" type="password" inputmode="numeric" maxlength="12" placeholder="비밀번호" aria-label="비밀번호"></div>
+<p class="lock-err" id="lock-err"></p>
 <nav class="warn-btns" data-nav>
 <button class="cmd pill sel" data-act="agree">확인</button>
 </nav>
@@ -425,7 +418,7 @@ data-label = 이름표(선택지가 찾아오는 곳) / data-goto = 이 줄 다�
 <div class="taskbar">
 <button class="tb-start" data-act="setting">▦ 시작</button>
 <span class="tb-ico" aria-hidden="true">♥✉♪</span>
-<span class="tb-tab" id="tb-tab">잠금</span>
+<span class="tb-tab" id="tb-tab">주의사항</span>
 <span class="tb-sp"></span>
 <span class="tb-date" id="tb-date">00월00일</span>
 </div>
@@ -476,7 +469,7 @@ z:[[392,0,.3,'triangle',.07,370],[370,.32,.3,'triangle',.07,349],[349,.64,.3,'tr
 document.addEventListener('click',e=>{if(e.target.closest('.ck-item,.ck-cb,.ck-sprk,#cake-cv,.ck-done,#ck-start'))return;if(e.target.closest('button,a.slot'))SFX.click();},true);
 const fade=$('#fade');
 const d=new Date();$('#tb-date').textContent=`${String(d.getMonth()+1).padStart(2,'0')}월${String(d.getDate()).padStart(2,'0')}일`;
-let cur='lock'; const TAB={lock:'잠금',gs:'게임',warn:'주의사항',title:'타이틀',adv:'대화',menu:'메뉴',cake:'케이크 만들기'};
+let cur='warn'; const TAB={gs:'게임',warn:'주의사항',title:'타이틀',adv:'대화',menu:'메뉴',cake:'케이크 만들기'};
 const stack=[];
 function go(id,cb,isBack){closeAll();if(id!==cur)SFX.swoosh();if(!isBack&&cur!==id)stack.push(cur);if(id==='title')stack.length=0;fade.classList.add('on');setTimeout(()=>{$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));bgmSwitch(id==='cake'?CAKE_VID:VID);cur=id;$('#back').hidden=(id==='lock'||id==='warn'||id==='title');$('#tb-tab').textContent=TAB[id];cb&&cb();fade.classList.remove('on');},420);}
 const toTitle=()=>go('title',()=>setSel($('.t-menu'),0));
@@ -584,12 +577,13 @@ setInterval(()=>{const s=(Date.now()-t0)/1000|0;pt.textContent=[s/3600|0,(s/60|0
 /* 비밀번호 (화면용 잠금) */
 const PW=1033680157;
 function pwHash(t){let x=0x811c9dc5;for(const ch of 'lg♥'+t+'♥ang'){x^=ch.charCodeAt(0);x=Math.imul(x,0x01000193)>>>0;}return x;}
-function unlock(){try{sessionStorage.setItem('lg-ok','1');}catch(e){}go('warn');}
-$('#lock-f').addEventListener('submit',e=>{e.preventDefault();const v=$('#lock-in').value.trim();
-  if(pwHash(v)===PW){SFX.jingle();unlock();}else{SFX.remove();$('#lock-err').textContent='비밀번호가 달라요';$('#lock-in').value='';$('#lock-in').focus();}});
-try{if(sessionStorage.getItem('lg-ok')==='1'){$$('.screen').forEach(x=>x.classList.toggle('on',x.id==='warn'));cur='warn';$('#tb-tab').textContent='주의사항';}}catch(e){}
+function pwOk(){const inp=$('#lock-in');if(!inp)return true;try{if(sessionStorage.getItem('lg-ok')==='1')return true;}catch(e){}
+  if(pwHash(inp.value.trim())===PW){try{sessionStorage.setItem('lg-ok','1');}catch(e){}return true;}
+  SFX.remove();$('#lock-err').textContent='비밀번호가 달라요';inp.value='';inp.focus();return false;}
+try{if(sessionStorage.getItem('lg-ok')==='1'&&$('#pw-row'))$('#pw-row').hidden=true;}catch(e){}
+if($('#lock-in'))$('#lock-in').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#warn [data-act=agree]').click();}});
 $('#warn nav').addEventListener('click',e=>{const b=e.target.closest('.cmd');if(!b)return;
-if(b.dataset.act==='agree'){bgmStart();toTitle();}
+if(b.dataset.act==='agree'){if(!pwOk())return;bgmStart();toTitle();}
 if(b.dataset.act==='leave'){history.length>1?history.back():toTitle();}});
 $$('.tl-cat').forEach(t=>t.addEventListener('click',()=>{
 $$('.tl-cat').forEach(x=>x.classList.toggle('sel',x===t));
