@@ -849,8 +849,8 @@ const drawCats=()=>$$('.modal:not([hidden]) .cat').forEach(catFrame);
 addEventListener('resize',drawCats);
 const osEl=$('.os');
 function fit(){const W=innerWidth,H=innerHeight;
-if(W<720){document.documentElement.classList.add('scaled');osEl.style.setProperty('--s',Math.min((W-8)/726,(H-8)/546));}
-else{document.documentElement.classList.remove('scaled');}
+document.documentElement.classList.add('scaled');
+const pad=W<720?.98:.92;osEl.style.setProperty('--s',Math.min(W/726,H/546)*pad);
 drawCats&&drawCats();}
 addEventListener('resize',fit);fit();
 const askBox=$('#ask'), askQ=$('#ask-q'), askIn=$('#ask-in');
