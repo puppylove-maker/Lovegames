@@ -540,9 +540,9 @@ function skip(){clearInterval(timer);clearTimeout(autoT);typing=false;let i=pos,
   while(guard++<500){const n=NODES[i];if(!n)break;if(n.choices.length||n.end)break;i=n.go?LABEL[n.go]:i+1;}
   run(i);if(!NODES[i]||!NODES[i].choices.length)finish();}
 function startAdv(){$('#ask').hidden=true;pos=-1;aff=50;seen=[];setHeart();choice.hidden=true;textEl.textContent='';capText.textContent='';nameEl.hidden=true;
-  go('adv',()=>setTimeout(()=>run(0),300));}
+  adv.classList.add('cap');capEl.hidden=false;$('#adv .a-stand').style.visibility='hidden';go('adv',()=>run(0));}
 function continueAdv(){const sv=loadSave();if(!sv)return;$('#ask').hidden=true;pos=sv.pos;aff=sv.aff;seen=[];setHeart();
-  go('adv',()=>setTimeout(()=>run(sv.pos),300));}
+  go('adv',()=>run(sv.pos));}
 /* ---- 게임 시작 메뉴 ---- */
 function refreshGs(){const sv=loadSave(),b=$('[data-gs=load]');b.disabled=!sv;b.classList.toggle('off',!sv);
   $('#gs-save').textContent=sv?'기록: '+new Date(sv.t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'저장된 기록 없음';
