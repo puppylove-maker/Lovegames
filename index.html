@@ -45,6 +45,32 @@
 .cg-img>img{transform-origin:40% 35%;animation:cgpan 22s ease-in-out infinite alternate}
 @keyframes cgpan{0%{transform:scale(1.04) translate(0,0)}100%{transform:scale(1.16) translate(-2.5%,1.5%)}}html.embedded #menu .sec[data-sec=banner] .todo,html.embedded #menu .sec[data-sec=banner] .slots{display:none}#cg.txt .cg-img{display:none}
 #cg.txt{background:#141015 radial-gradient(#3a2433 1.2px,transparent 1.3px) 0 0/14px 14px}
+.aff-pop{position:absolute;right:6px;top:100%;margin-top:4px;padding:2px 7px;font-size:11px;letter-spacing:.04em;white-space:nowrap;pointer-events:none;z-index:9;animation:affp 1.4s ease-out both}
+.aff-pop.up{color:#fff;background:#f77fb4;box-shadow:0 0 0 2px #141015}
+.aff-pop.dn{color:#fcc4dc;background:#3a2433;box-shadow:0 0 0 2px #141015}
+@keyframes affp{0%{opacity:0;transform:translateY(-6px)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+.status.beat .st-bar{animation:abeat .45s ease}
+@keyframes abeat{30%{transform:scale(1.12)}}
+.gal-box{width:min(86%,560px);max-height:82%;display:flex;flex-direction:column;padding:12px 14px 12px!important;color:var(--pk-l)}
+.gal-box .win-title span{float:right;color:var(--pk-l);letter-spacing:.06em}
+.gal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;overflow-y:auto;padding:2px 2px 8px;min-height:0}
+.gal-it{display:flex;flex-direction:column;gap:5px;padding:0;background:none;border:0;cursor:pointer;color:var(--pk-l);font:inherit}
+.gal-it img,.gal-it i{display:grid;place-items:center;width:100%;aspect-ratio:4/3;object-fit:cover;font-style:normal;font-size:22px;color:var(--pk);background:#2a1d27 radial-gradient(#4a2e40 1.2px,transparent 1.3px) 0 0/10px 10px;box-shadow:0 0 0 2px var(--pk-l),0 0 0 3px #141015}
+.gal-it b{font-weight:400;font-size:10px;letter-spacing:.04em;text-align:center}
+.gal-it:hover img,.gal-it:hover i{box-shadow:0 0 0 2px var(--pk),0 0 0 3px #141015}
+.gal-it.lock{cursor:default;opacity:.55}.gal-it.lock i{color:#6b4a5c;background:#1c141b}
+.gal-box .close{align-self:center;margin-top:8px}
+.gal-view{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(0,0,0,.85);cursor:pointer}
+.gal-view[hidden]{display:none}
+.gal-view img{max-width:84%;max-height:72%;box-shadow:0 0 0 3px var(--pk-l),0 0 0 5px #141015}
+.gal-view p{margin:0;font-size:20px;letter-spacing:.14em;color:#fff;text-shadow:2px 0 0 #e2408a,-2px 0 0 #e2408a,0 2px 0 #e2408a,0 -2px 0 #e2408a}
+#gs .gs-menu{gap:12px!important}
+.ck-to{display:flex;align-items:center;gap:6px;margin:6px 0 8px;font-size:11px;color:var(--pk-d)}
+.ck-to span{color:#e2408a}
+.ck-to input{flex:1;min-width:0;padding:4px 7px;font:inherit;font-size:11px;color:#3a2a33;background:#fff;border:0;outline:0;box-shadow:0 0 0 2px #f77fb4,0 0 0 3px #fff}
+.ck-to input:focus{box-shadow:0 0 0 2px #e2408a,0 0 0 3px #fff}
+.ck-to input::placeholder{color:#d9a2bd}
+.ck-jbtn{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -108,6 +134,7 @@
 <button class="cmd bar-btn sel" data-gs="info"><span class="bd"></span>인포</button>
 <button class="cmd bar-btn" data-gs="new"><span class="bd"></span>게임 시작하기</button>
 <button class="cmd bar-btn" data-gs="load"><span class="bd"></span>이어하기</button>
+<button class="cmd bar-btn" data-gs="gal"><span class="bd"></span>엔딩 갤러리</button>
 </nav>
 <p class="gs-save" id="gs-save"></p>
 </section>
@@ -228,48 +255,44 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <li data-goto="d_door" data-name="러브" data-face="love">...좋아. 오늘 하루는 이걸로 버틸 수 있어.</li>
 <li data-label="d_five" data-name="러브" data-face="love">왜? 자기 자는 얼굴 보는 거 재밌는데.</li>
 <li data-goto="d_door" data-name="러브" data-face="love">숨 쉬는 것도 세어 봤어. 1243번.</li>
-<li data-label="d_door" data-caption>띵동—</li>
-<li data-name="러브" data-face="love">...누구지? 우리 집에 올 사람 없는데.</li>
-<li data-name="그레모리" data-face="gremory">나야.</li>
-<li data-name="러브" data-face="love">...아.</li>
-<li data-name="그레모리" data-face="gremory">어제 두고 간 거 가지러 왔어.</li>
-<li data-name="그레모리" data-face="gremory">...근데 둘이 왜 그러고 있어.</li>
-<li data-name="러브" data-face="love">자기, 그레모리한테 인사해.</li>
-<li data-name="러브" data-face="love">짧게.</li>
+<li data-label="d_door" data-caption>지이잉—<br>휴대폰이 울렸다.</li>
+<li data-name="러브" data-face="love">...누구야?</li>
+<li data-name="러브" data-face="love">이 시간에 자기한테 전화할 사람이 누가 있어?</li>
+<li data-name="그레모리" data-face="gremory">...회사.</li>
+<li data-name="러브" data-face="love">회사? 오늘 쉬는 날이잖아.</li>
 <li data-choice>
-<button data-go="d_greet" data-aff="-5">반갑게 인사한다</button>
-<button data-go="d_hide" data-aff="10">러브 뒤로 숨는다</button>
-<button data-go="g_route" data-aff="0">같이 아침 먹자고 한다</button>
+<button data-go="d_greet" data-aff="-5">전화를 받는다</button>
+<button data-go="d_hide" data-aff="10">그냥 끊는다</button>
+<button data-go="g_route" data-aff="0">러브한테 대신 받아 달라고 한다</button>
 </li>
-<li data-label="d_greet" data-name="러브" data-face="love">...짧게 하라니까.</li>
-<li data-name="러브" data-face="love">너무 반가워하는 거 아니야?</li>
-<li data-name="그레모리" data-face="gremory">...나 그냥 갈게.</li>
-<li data-goto="night" data-name="그레모리" data-face="gremory">다음엔 연락하고 올게.</li>
+<li data-label="d_greet" data-name="그레모리" data-face="gremory">네, 네... 지금요?</li>
+<li data-name="러브" data-face="love">......</li>
+<li data-name="러브" data-face="love">자기.</li>
+<li data-name="러브" data-face="love">오늘 쉬는 날이라며.</li>
+<li data-name="그레모리" data-face="gremory">...안 나가. 안 나갈게.</li>
+<li data-goto="night" data-name="러브" data-face="love">ㅎㅎ 그래야지.</li>
 <li data-label="d_hide" data-name="러브" data-face="love">ㅎㅎ 봤지? 자기는 나밖에 없어.</li>
-<li data-name="그레모리" data-face="gremory">...아침부터 배부르네.</li>
-<li data-goto="night" data-name="그레모리" data-face="gremory">간다.</li>
-<li data-label="g_route" data-name="그레모리" data-face="gremory">?!..</li>
-<li data-name="러브" data-face="love">...자기야?</li>
-<li data-name="러브" data-face="love">방금 뭐라고 했어?</li>
-<li data-name="그레모리" data-face="gremory">아니, 난 괜찮—</li>
-<li data-name="러브" data-face="love">아니야. 먹고 가.</li>
-<li data-name="러브" data-face="love">대신 셋이 먹는 거야. 셋이.</li>
-<li data-name="러브" data-face="love">내 옆자리는 자기 거고.</li>
-<li data-caption>세상에서 가장 조용한<br>아침 식사였다.</li>
-<li data-name="그레모리" data-face="gremory">...잘 먹었어.</li>
-<li data-name="그레모리" data-face="gremory">다시는 안 올게.</li>
-<li data-choice>
-<button data-go="g_send" data-aff="-15">현관까지 배웅한다</button>
-<button data-go="g_hand" data-aff="15">러브 손을 잡는다</button>
-</li>
-<li data-label="g_send" data-name="러브" data-face="love">...자기.</li>
-<li data-name="러브" data-face="love">현관까지 배웅해 주는 거, 나한텐 해 준 적 없잖아.</li>
+<li data-goto="night" data-name="러브" data-face="love">휴대폰은 내가 맡아 둘게. 오늘 하루만.</li>
+<li data-label="g_route" data-name="러브" data-face="love">...나보고?</li>
+<li data-name="러브" data-face="love">좋아. 줘 봐.</li>
+<li data-caption>러브가 휴대폰을 귀에 댔다.</li>
+<li data-name="러브" data-face="love">여보세요? 네, 그레모리 휴대폰이요.</li>
+<li data-name="러브" data-face="love">저요? ...애인인데요.</li>
 <li data-name="그레모리" data-face="gremory">?!..</li>
-<li data-goto="end_gre" data-caption>그 뒤로 그레모리는<br>눌방의 집 근처에 오지 않았다.</li>
-<li data-label="end_gre" data-cg="" data-ending="Gremory ending" data-end></li>
+<li data-name="러브" data-face="love">오늘 쉬는 날이라 못 나가요. 끊을게요.</li>
+<li data-name="러브" data-face="love">ㅎㅎ 끝. 잘했지?</li>
+<li data-choice>
+<button data-go="g_send" data-aff="-15">휴대폰을 돌려받는다</button>
+<button data-go="g_hand" data-aff="15">러브 머리를 쓰다듬는다</button>
+</li>
+<li data-label="g_send" data-name="러브" data-face="love">...왜?</li>
+<li data-name="러브" data-face="love">내가 들고 있으면 안 돼?</li>
+<li data-name="러브" data-face="love">숨길 거라도 있어?</li>
+<li data-goto="end_gre" data-caption>그날 이후,<br>그레모리의 휴대폰은<br>늘 러브의 주머니에 있었다.</li>
+<li data-label="end_gre" data-cg="" data-ending="Phone ending" data-end></li>
 <li data-label="g_hand" data-name="러브" data-face="love">...ㅎㅎ</li>
-<li data-name="러브" data-face="love">그래. 그렇게 꼭 잡고 있어.</li>
-<li data-goto="night" data-name="그레모리" data-face="gremory">...진짜 간다.</li>
+<li data-name="러브" data-face="love">칭찬받았다.</li>
+<li data-goto="night" data-name="러브" data-face="love">자기 휴대폰, 오늘은 내가 갖고 있을게.</li>
 <li data-label="night" data-caption>그날 밤</li>
 <li data-name="러브" data-face="love">자기야.</li>
 <li data-name="러브" data-face="love">어제 일 말이야.</li>
@@ -584,7 +607,8 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <p class="ck-jname">♥ 러브의 채점</p>
 <p class="ck-stars" id="ck-stars"></p>
 <p class="ck-jsay" id="ck-jsay"></p>
-<div class="ck-jbtn"><button class="ck-btn main" data-ck="again">다시 하기</button><button class="ck-btn" data-ck="save">저장</button></div>
+<label class="ck-to"><span>To.</span><input id="ck-to" type="text" maxlength="12" placeholder="받는 사람 이름" autocomplete="off"></label>
+<div class="ck-jbtn"><button class="ck-btn main" data-ck="again">다시 하기</button><button class="ck-btn" data-ck="save">저장</button><button class="ck-btn" data-ck="exit">나가기</button></div>
 </div>
 </div>
 </div>
@@ -608,6 +632,14 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 </div></div>
 </div>
 <!-- 시스템 -->
+<div class="modal" id="gal" hidden>
+<div class="win gal-box">
+<p class="win-title">ENDING GALLERY <span id="gal-cnt"></span></p>
+<div class="gal-grid" id="gal-grid"></div>
+<button class="close" data-close>닫기</button>
+</div>
+<div class="gal-view" id="gal-view" hidden><img id="gal-vimg" src="" alt=""><p id="gal-vname"></p></div>
+</div>
 <div class="modal" id="cfg" hidden>
 <div class="cat"><div class="cat-in">
 <p class="cat-ttl">SYSTEM</p>
@@ -729,14 +761,18 @@ const NODES=$$('#script > li').map(li=>({label:li.dataset.label||'',name:li.data
   choices:li.hasAttribute('data-choice')?$$('button',li).map(x=>({t:x.textContent.trim(),go:x.dataset.go,aff:+(x.dataset.aff||0)})):[],
   text:li.hasAttribute('data-choice')?'':toText(li.innerHTML)}));
 const LABEL={};NODES.forEach((n,i)=>{if(n.label)LABEL[n.label]=i;});
-const SAVE_KEY='lovegames-save-v3';
+const SAVE_KEY='lovegames-save-v4';
 let pos=-1, aff=50, typing=false, chars=[], timer=null, autoOn=false, autoT=null, seen=[];
 function saveGame(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({pos,aff,t:Date.now()}));}catch(e){}}
 function loadSave(){try{return JSON.parse(localStorage.getItem(SAVE_KEY)||'null');}catch(e){return null;}}
 function clearSave(){try{localStorage.removeItem(SAVE_KEY);}catch(e){}}
+function affPop(d){if(!d)return;const st=$('#adv .status');if(!st)return;const e=document.createElement('span');e.className='aff-pop '+(d>0?'up':'dn');e.textContent=(d>0?'♥ +':'♥ ')+d;st.appendChild(e);(d>0?SFX.pon:SFX.tok)();setTimeout(()=>e.remove(),1500);st.classList.remove('beat');void st.offsetWidth;st.classList.add('beat');}
 function setHeart(){heart.style.width=Math.max(0,Math.min(100,aff))+'%';}
 const capEl=$('#caption'),capText=$('#cap-text'),cgEl=$('#cg');
-function showCG(n){clearInterval(timer);typing=false;capEl.hidden=true;adv.classList.remove('cap');adv.classList.add('cgmode');cgEl.hidden=false;
+const GAL_KEY='lovegames-endings';
+function galGet(){try{return JSON.parse(localStorage.getItem(GAL_KEY)||'[]');}catch(e){return [];}}
+function galAdd(n){const a=galGet();if(!a.includes(n)){a.push(n);try{localStorage.setItem(GAL_KEY,JSON.stringify(a));}catch(e){}}}
+function showCG(n){galAdd(n.ending);clearInterval(timer);typing=false;capEl.hidden=true;adv.classList.remove('cap');adv.classList.add('cgmode');cgEl.hidden=false;
   const im=$('#cg-img');im.setAttribute('src',n.cg||'');cgEl.classList.toggle('txt',!n.cg);const t=$('#cg-title');t.textContent=n.ending;t.classList.remove('in');void t.offsetWidth;t.classList.add('in');seen.push({name:'',text:n.ending});}
 function setLine(l){adv.dataset.who=l.face||'';adv.classList.remove('cgmode');cgEl.hidden=true;adv.classList.toggle('cap',l.caption);capEl.hidden=!l.caption;
   nameEl.textContent=l.name;nameEl.hidden=!l.name;adv.dataset.scene=l.scene;msg.classList.toggle('noface',!l.face);
@@ -762,7 +798,7 @@ function next(){clearTimeout(autoT);if(typing){finish();return;}if(!choice.hidde
 function showChoices(n){pauseEl.hidden=true;choice.innerHTML='';
   n.choices.forEach((c,k)=>{const b=document.createElement('button');b.className='cmd bar-btn'+(k?'':' sel');
     b.innerHTML='<span class="bd"></span>';b.appendChild(document.createTextNode(c.t));
-    b.addEventListener('click',e=>{e.stopPropagation();aff+=c.aff;setHeart();seen.push({name:'',text:'▶ '+c.t});choice.hidden=true;run(LABEL[c.go]);});
+    b.addEventListener('click',e=>{e.stopPropagation();aff+=c.aff;setHeart();affPop(c.aff);seen.push({name:'',text:'▶ '+c.t});choice.hidden=true;run(LABEL[c.go]);});
     choice.appendChild(b);});
   choice.hidden=false;SFX.chime();setSel(choice,0);}
 function endGame(){clearInterval(timer);clearTimeout(autoT);clearSave();go('gs',refreshGs);}
@@ -780,7 +816,15 @@ function refreshGs(){const sv=loadSave(),b=$('[data-gs=load]');b.disabled=!sv;b.
 $('#gs .gs-menu').addEventListener('click',e=>{const b=e.target.closest('[data-gs]');if(!b||b.disabled)return;
   if(b.dataset.gs==='info')openMenu('info');
   if(b.dataset.gs==='new'){if(loadSave()&&!confirmNew())return;startAdv();}
-  if(b.dataset.gs==='load')continueAdv();});
+  if(b.dataset.gs==='load')continueAdv();
+  if(b.dataset.gs==='gal')openGal();});
+function openGal(){const END=[];NODES.forEach(n=>{if(n.ending&&!END.find(e=>e.n===n.ending))END.push({n:n.ending,cg:n.cg||''});});
+  const got=galGet(),gr=$('#gal-grid');gr.innerHTML='';let c=0;
+  END.forEach(e=>{const on=got.includes(e.n);if(on)c++;const b=document.createElement('button');b.className='gal-it'+(on?'':' lock');
+    b.innerHTML=on?(e.cg?`<img src="${e.cg}" alt="">`:'<i>♥</i>')+`<b>${e.n}</b>`:'<i>?</i><b>???</b>';
+    if(on)b.addEventListener('click',ev=>{ev.stopPropagation();const v=$('#gal-view');$('#gal-vimg').src=e.cg;$('#gal-vimg').hidden=!e.cg;$('#gal-vname').textContent=e.n;v.hidden=false;});else b.disabled=true;gr.appendChild(b);});
+  $('#gal-cnt').textContent=c+' / '+END.length;$('#gal-view').hidden=true;$('#gal').hidden=false;}
+$('#gal-view').addEventListener('click',e=>{e.stopPropagation();$('#gal-view').hidden=true;});
 function confirmNew(){const b=$('[data-gs=new]');if(b.dataset.ask){delete b.dataset.ask;b.lastChild.textContent='게임 시작하기';return true;}
   b.dataset.ask='1';b.lastChild.textContent='처음부터? 한 번 더 누르면 시작';return false;}
 adv.addEventListener('click',e=>{if(e.target.closest('.quick,.choice,.ask'))return;bgmStart();next();});
@@ -1039,15 +1083,11 @@ setInterval(tick,1000);
 function newGame(){st=blank();hist=[];held=null;done=false;left=TIME;running=false;decoP=1;cat=-1;sprinkleMode=false;$('#ck-intro').hidden=false;
 $('#ck-judge').hidden=true;$('#c-time').textContent=left;$('#c-time').parentNode.classList.remove('hurry');cv.classList.remove('placing');
 renderTray();draw();clearInterval(sayT);$('#ck-say').textContent='';}
-function save(){const S=6,out=document.createElement('canvas');out.width=128*S;out.height=128*S;const o=out.getContext('2d');
-o.fillStyle='#141015';o.fillRect(0,0,out.width,out.height);o.imageSmoothingEnabled=false;
-const tmp=document.createElement('canvas');tmp.width=128;tmp.height=112;draw(tmp.getContext('2d'),1);o.drawImage(tmp,0,0,128*S,112*S);
-const nm='';o.fillStyle='#f77fb4';o.font=`${7*S}px Galmuri11, monospace`;o.textAlign='center';
-o.fillText(nm?`To. ${nm} ♥`:'Ang..\'s Cake ♥',64*S,122*S);
-const a=document.createElement('a');a.download='Ang-cake.png';a.href=out.toDataURL('image/png');a.click();}
+function save(){const S=6,W=128*S,H=140*S,out=document.createElement('canvas');out.width=W;out.height=H;const o=out.getContext('2d');o.fillStyle='#ffeaf3';o.fillRect(0,0,W,H);o.fillStyle='rgba(255,255,255,.9)';const G=72,r=12;for(let y=-G;y<H+G;y+=G)for(let x=-G;x<W+G;x+=G){[[0,0],[G/2,G/2]].forEach(([dx,dy])=>{o.beginPath();o.arc(x+dx,y+dy,r,0,Math.PI*2);o.fill();});}o.imageSmoothingEnabled=false;const tmp=document.createElement('canvas');tmp.width=128;tmp.height=112;draw(tmp.getContext('2d'),1);o.drawImage(tmp,0,6*S,128*S,112*S);const nm=($('#ck-to').value||'').trim();o.textAlign='center';o.font=`${8*S}px Galmuri11, monospace`;const txt=nm?`To. ${nm} ♥`:'For you ♥';o.lineWidth=S*1.4;o.strokeStyle='#ffffff';o.strokeText(txt,64*S,132*S);o.fillStyle='#e2408a';o.fillText(txt,64*S,132*S);const a=document.createElement('a');a.download=(nm?'cake-to-'+nm.replace(/[\\/:*?"<>|]/g,''):'cake')+'.png';a.href=out.toDataURL('image/png');a.click();}
 $$('[data-ck]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.ck;
 if(k==='undo'){if(done)return;if(!hist.length)return say('더 취소할 게 없어요');st=JSON.parse(hist.pop());decoP=1;draw();say('하나 취소했어요');}
 if(k==='reset'||k==='again')newGame();
+if(k==='exit'){$('#back').click();return;}
 if(k==='save'){if(!st.layers.length)return say('아직 케이크가 없어요!');save();say('저장했어요♡');}
 if(k==='done'){if(done)return;if(!st.layers.length)return say('시트부터 올려야지. 순서가 있어.');judge();}}));
 $$('[data-ico]').forEach(el=>{const [c,j]=el.dataset.ico.split(',').map(Number);el.appendChild(icon(ITEMS[c].list[j]));});
