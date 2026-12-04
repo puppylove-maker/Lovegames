@@ -608,6 +608,7 @@ function bnOutMsg(){if(!EMB||!bnOn)return;bnOn=false;bnPost({lg:'banner-out'});}
 function openMenu(sec){clearTimeout(autoT);if(cur==='menu'){closeAll();showSec(sec);}else go('menu',()=>showSec(sec));}
 function showSec(sec){if(sec!=='banner')bnOutMsg();$$('#menu .sec').forEach(s=>s.classList.toggle('on',s.dataset.sec===sec));if(sec==='banner')bnIn();
 setSel(mnav,$$('.cmd',mnav).findIndex(b=>b.dataset.sec===sec));$('.m-body').scrollTop=0;}
+window.addEventListener('message',e=>{if(!EMB||e.source!==parent)return;const d=e.data||{};if(d.lg==='banner-back'&&cur==='menu')showSec('info');});
 mnav.addEventListener('click',e=>{const b=e.target.closest('.cmd');if(!b)return;
 if(b.dataset.sec)showSec(b.dataset.sec);
 if(b.dataset.act==='replay')startAdv();
