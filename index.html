@@ -38,7 +38,12 @@
 .cg-title.in{animation:cgt 1s ease 1.4s both}
 @keyframes cgt{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 #adv.cgmode .dlg,#adv.cgmode .status,#adv.cgmode .quick,#adv.cgmode .a-stand,#adv.cgmode .choice{visibility:hidden}
-#adv[data-who="gremory"] .a-stand{left:auto!important;right:2%!important}#adv[data-who="gremory"] .a-stand img{object-position:50% 100%}</style>
+#adv[data-who="gremory"] .a-stand{left:auto!important;right:2%!important}#adv[data-who="gremory"] .a-stand img{object-position:50% 100%}.cg-title{top:50%!important;bottom:auto!important;font-size:42px!important;letter-spacing:.16em!important;transform:translateY(-50%)}
+.cg-title.in{animation:cgt2 1.4s ease 1.6s both!important}
+@keyframes cgt2{from{opacity:0;transform:translateY(-50%) scale(.92)}to{opacity:1;transform:translateY(-50%) scale(1)}}
+.cg-img::after{content:"";position:absolute;inset:0;background:rgba(10,4,10,.34);pointer-events:none}
+.cg-img>img{transform-origin:40% 35%;animation:cgpan 22s ease-in-out infinite alternate}
+@keyframes cgpan{0%{transform:scale(1.04) translate(0,0)}100%{transform:scale(1.16) translate(-2.5%,1.5%)}}</style>
 </head>
 <body>
 <div class="os">
