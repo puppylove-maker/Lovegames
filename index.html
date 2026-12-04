@@ -43,7 +43,7 @@
 @keyframes cgt2{from{opacity:0;transform:translateY(-50%) scale(.92)}to{opacity:1;transform:translateY(-50%) scale(1)}}
 .cg-img::after{content:"";position:absolute;inset:0;background:rgba(10,4,10,.34);pointer-events:none}
 .cg-img>img{transform-origin:40% 35%;animation:cgpan 22s ease-in-out infinite alternate}
-@keyframes cgpan{0%{transform:scale(1.04) translate(0,0)}100%{transform:scale(1.16) translate(-2.5%,1.5%)}}</style>
+@keyframes cgpan{0%{transform:scale(1.04) translate(0,0)}100%{transform:scale(1.16) translate(-2.5%,1.5%)}}html.embedded #menu .sec[data-sec=banner] .todo,html.embedded #menu .sec[data-sec=banner] .slots{display:none}</style>
 </head>
 <body>
 <div class="os">
@@ -503,7 +503,7 @@ const fade=$('#fade');
 const d=new Date();$('#tb-date').textContent=`${String(d.getMonth()+1).padStart(2,'0')}월${String(d.getDate()).padStart(2,'0')}일`;
 let cur='warn'; const TAB={gs:'게임',warn:'주의사항',title:'타이틀',adv:'대화',menu:'메뉴',cake:'케이크 만들기'};
 const stack=[];
-function go(id,cb,isBack){closeAll();if(id!==cur)SFX.swoosh();if(!isBack&&cur!==id)stack.push(cur);if(id==='title')stack.length=0;fade.classList.add('on');setTimeout(()=>{$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));bgmSwitch(id==='cake'?CAKE_VID:VID);cur=id;$('#back').hidden=(id==='lock'||id==='warn'||id==='title');$('#tb-tab').textContent=TAB[id];cb&&cb();fade.classList.remove('on');},420);}
+function go(id,cb,isBack){bnOutMsg();closeAll();if(id!==cur)SFX.swoosh();if(!isBack&&cur!==id)stack.push(cur);if(id==='title')stack.length=0;fade.classList.add('on');setTimeout(()=>{$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));bgmSwitch(id==='cake'?CAKE_VID:VID);cur=id;$('#back').hidden=(id==='lock'||id==='warn'||id==='title');$('#tb-tab').textContent=TAB[id];cb&&cb();fade.classList.remove('on');},420);}
 const toTitle=()=>go('title',()=>setSel($('.t-menu'),0));
 function goBack(){const open=$$('.modal').find(m=>!m.hidden);if(open){open.hidden=true;return;}
 let prev=stack.pop();while(prev==='warn'||prev==='lock')prev=stack.pop();if(cur==='adv'){go('gs',refreshGs,true);return;}if(prev==='gs'){go('gs',refreshGs,true);return;}
@@ -596,9 +596,17 @@ if(q==='log')openLog();
 if(q==='menu')openSetting();
 if(q==='ask')toggleAsk();}));
 const mnav=$('#menu nav');
-function bannerOut(){if(window.parent!==window){try{parent.postMessage({lg:'banner'},'*');}catch(e){}return true;}return false;}
-function openMenu(sec){if(sec==='banner'&&bannerOut()){closeAll();return;}clearTimeout(autoT);if(cur==='menu'){closeAll();showSec(sec);}else go('menu',()=>showSec(sec));}
-function showSec(sec){if(sec==='banner'&&bannerOut())return;$$('#menu .sec').forEach(s=>s.classList.toggle('on',s.dataset.sec===sec));
+/* 러브인포 안에서 열렸을 때: BANNER 칸 자리를 알려줘서 러브인포 배너를 그 위에 겹쳐 띄움 */
+const EMB=window.parent!==window;if(EMB)document.documentElement.classList.add('embedded');
+let bnOn=false,bnHid=false;
+function bnPost(m){try{parent.postMessage(m,'*');}catch(e){}}
+function bnRect(){const b=$('.m-body').getBoundingClientRect(),t=$('#menu .sec[data-sec=banner] .win-title').getBoundingClientRect(),p=8;
+  const z=parseFloat(getComputedStyle($('.os')).getPropertyValue('--s'))||1;
+  return {x:Math.round(b.left+p),y:Math.round(t.bottom+4),w:Math.round(b.width-2*p),h:Math.round(b.bottom-t.bottom-4-p),z:Math.min(1,z)};}
+function bnIn(){if(!EMB)return;bnOn=true;bnHid=false;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(bnOn)bnPost({lg:'banner-in',rect:bnRect()});}));}
+function bnOutMsg(){if(!EMB||!bnOn)return;bnOn=false;bnPost({lg:'banner-out'});}
+function openMenu(sec){clearTimeout(autoT);if(cur==='menu'){closeAll();showSec(sec);}else go('menu',()=>showSec(sec));}
+function showSec(sec){if(sec!=='banner')bnOutMsg();$$('#menu .sec').forEach(s=>s.classList.toggle('on',s.dataset.sec===sec));if(sec==='banner')bnIn();
 setSel(mnav,$$('.cmd',mnav).findIndex(b=>b.dataset.sec===sec));$('.m-body').scrollTop=0;}
 mnav.addEventListener('click',e=>{const b=e.target.closest('.cmd');if(!b)return;
 if(b.dataset.sec)showSec(b.dataset.sec);
@@ -632,8 +640,8 @@ if(b.dataset.act==='cake')openCake();
 if(b.dataset.act==='config')openCfg();});
 $('.titlebar [data-act=title]').addEventListener('click',()=>{if(cur!=='title')toTitle();});
 $('.tb-start').addEventListener('click',()=>{bgmStart();$('#setting').hidden?openSetting():closeAll();});
-function closeAll(){$$('.modal').forEach(m=>m.hidden=true);}
-function openSetting(){SFX.open();clearTimeout(autoT);closeAll();$('#setting').hidden=false;setSel($('#setting nav'),0);requestAnimationFrame(()=>catFrame($('#setting .cat')));}
+function closeAll(){$$('.modal').forEach(m=>m.hidden=true);if(bnOn&&bnHid){bnHid=false;bnPost({lg:'banner-show'});}}
+function openSetting(){SFX.open();clearTimeout(autoT);closeAll();if(bnOn){bnHid=true;bnPost({lg:'banner-hide'});}$('#setting').hidden=false;setSel($('#setting nav'),0);requestAnimationFrame(()=>catFrame($('#setting .cat')));}
 function openCfg(){closeAll();$('#cfg').hidden=false;requestAnimationFrame(()=>catFrame($('#cfg .cat')));}
 $('#setting nav').addEventListener('click',e=>{const b=e.target.closest('.cmd');if(!b)return;
 if(b.dataset.go)openMenu(b.dataset.go);
@@ -878,7 +886,7 @@ g.fillStyle=c;g.fillRect(i,j,1,1);}
 const drawCats=()=>$$('.modal:not([hidden]) .cat').forEach(catFrame);
 addEventListener('resize',drawCats);
 const osEl=$('.os');
-function fit(){const W=innerWidth,H=innerHeight;
+function fit(){const W=innerWidth,H=innerHeight;if(bnOn)setTimeout(()=>bnPost({lg:'banner-in',rect:bnRect()}),50);
 document.documentElement.classList.add('scaled');
 const pad=W<720?.98:.92;osEl.style.setProperty('--s',Math.min(W/726,H/546)*pad);
 drawCats&&drawCats();}
