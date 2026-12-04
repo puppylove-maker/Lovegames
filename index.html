@@ -38,7 +38,7 @@
 .cg-title.in{animation:cgt 1s ease 1.4s both}
 @keyframes cgt{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 #adv.cgmode .dlg,#adv.cgmode .status,#adv.cgmode .quick,#adv.cgmode .a-stand,#adv.cgmode .choice{visibility:hidden}
-</style>
+#adv[data-who="gremory"] .a-stand{left:auto!important;right:2%!important}#adv[data-who="gremory"] .a-stand img{object-position:50% 100%}</style>
 </head>
 <body>
 <div class="os">
@@ -174,12 +174,12 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <li data-name="러브" data-face="love">...안 되겠어.</li>
 <li data-name="러브" data-face="love">벌을 줘야겠어.</li>
 <!-- 엔딩 이미지: data-cg="images/파일이름" 에 넣으면 돼요 -->
-<li data-name="해미" data-face="gremory">?!..</li>
+<li data-name="그레모리" data-face="gremory">?!..</li>
 <li data-cg="images/cg-bed.webp" data-ending="Bed ending" data-end></li>
 <li data-label="c3" data-name="러브" data-face="love">에이 자기야 뭘 미안해 ㅎㅎ</li>
 <li data-name="러브" data-face="love">그래도 미안하다니까...</li>
 <li data-name="러브" data-face="love">상을 줘야겠어.</li>
-<li data-name="해미" data-face="gremory">?!..</li>
+<li data-name="그레모리" data-face="gremory">?!..</li>
 <li data-cg="images/cg-bed.webp" data-ending="Bed ending" data-end></li>
 <li data-label="end" data-caption data-end>— TO BE CONTINUED —</li>
 </ol>
@@ -539,7 +539,7 @@ function setHeart(){heart.style.width=Math.max(0,Math.min(100,aff))+'%';}
 const capEl=$('#caption'),capText=$('#cap-text'),cgEl=$('#cg');
 function showCG(n){clearInterval(timer);typing=false;capEl.hidden=true;adv.classList.remove('cap');adv.classList.add('cgmode');cgEl.hidden=false;
   const im=$('#cg-img');im.setAttribute('src',n.cg||'');const t=$('#cg-title');t.textContent=n.ending;t.classList.remove('in');void t.offsetWidth;t.classList.add('in');seen.push({name:'',text:n.ending});}
-function setLine(l){adv.classList.remove('cgmode');cgEl.hidden=true;adv.classList.toggle('cap',l.caption);capEl.hidden=!l.caption;
+function setLine(l){adv.dataset.who=l.face||'';adv.classList.remove('cgmode');cgEl.hidden=true;adv.classList.toggle('cap',l.caption);capEl.hidden=!l.caption;
   nameEl.textContent=l.name;nameEl.hidden=!l.name;adv.dataset.scene=l.scene;msg.classList.toggle('noface',!l.face);
   if(l.face&&FACE[l.face])faceImg.src=FACE[l.face];
   const st=$('#adv .a-stand'),sImg=$('img',st);
