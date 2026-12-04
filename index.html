@@ -597,7 +597,7 @@ if(q==='menu')openSetting();
 if(q==='ask')toggleAsk();}));
 const mnav=$('#menu nav');
 /* 러브인포 안에서 열렸을 때: BANNER 칸 자리를 알려줘서 러브인포 배너를 그 위에 겹쳐 띄움 */
-const EMB=window.parent!==window;if(EMB)document.documentElement.classList.add('embedded');
+const EMB=window.parent!==window;if(EMB)document.documentElement.classList.add('embedded');else{$$('#menu [data-sec=banner]').forEach(e=>e.remove());}
 let bnOn=false,bnHid=false;
 function bnPost(m){try{parent.postMessage(m,'*');}catch(e){}}
 function bnRect(){const b=$('.m-body').getBoundingClientRect(),t=$('#menu .sec[data-sec=banner] .win-title').getBoundingClientRect(),p=8;
