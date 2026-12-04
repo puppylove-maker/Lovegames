@@ -321,7 +321,7 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <!-- 배너 : 슬롯 하나 = <a class="slot"> 하나. href = 링크, img src = 배너 이미지 -->
 <div class="sec" data-sec="banner">
 <p class="win-title">BANNER</p>
-<p class="todo">배너 이미지는 아직 없어요. 아래 슬롯에 배너 주소와 링크를 넣어 주세요.</p>
+<p class="todo">러브인포에서 열면 BANNER를 눌렀을 때 러브인포 배너 창이 떠요.</p>
 <div class="slots">
 <a class="slot" href="#" target="_blank" rel="noopener"><span class="thumb"><span class="ph"><img src="" alt=""><span class="ph-label">88×31</span></span></span><span><span class="no">FILE 01</span><br>배너 이름</span></a>
 <a class="slot" href="#" target="_blank" rel="noopener"><span class="thumb"><span class="ph"><img src="" alt=""><span class="ph-label">88×31</span></span></span><span><span class="no">FILE 02</span><br>배너 이름</span></a>
@@ -596,8 +596,9 @@ if(q==='log')openLog();
 if(q==='menu')openSetting();
 if(q==='ask')toggleAsk();}));
 const mnav=$('#menu nav');
-function openMenu(sec){clearTimeout(autoT);if(cur==='menu'){closeAll();showSec(sec);}else go('menu',()=>showSec(sec));}
-function showSec(sec){$$('#menu .sec').forEach(s=>s.classList.toggle('on',s.dataset.sec===sec));
+function bannerOut(){if(window.parent!==window){try{parent.postMessage({lg:'banner'},'*');}catch(e){}return true;}return false;}
+function openMenu(sec){if(sec==='banner'&&bannerOut()){closeAll();return;}clearTimeout(autoT);if(cur==='menu'){closeAll();showSec(sec);}else go('menu',()=>showSec(sec));}
+function showSec(sec){if(sec==='banner'&&bannerOut())return;$$('#menu .sec').forEach(s=>s.classList.toggle('on',s.dataset.sec===sec));
 setSel(mnav,$$('.cmd',mnav).findIndex(b=>b.dataset.sec===sec));$('.m-body').scrollTop=0;}
 mnav.addEventListener('click',e=>{const b=e.target.closest('.cmd');if(!b)return;
 if(b.dataset.sec)showSec(b.dataset.sec);
