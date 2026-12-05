@@ -308,45 +308,9 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <li data-label="c3" data-name="러브" data-face="love">에이 자기야 뭘 미안해 ㅎㅎ</li>
 <li data-name="러브" data-face="love">그래도 미안하다니까...</li>
 <li data-name="러브" data-face="love" data-fx="tease">상을 줘야겠어.</li>
-<li data-choice>
-<button data-go="c3_bed" data-aff="0">...상?</button>
-<button data-go="c3_dinner" data-aff="5">상은 됐고 밥 먹자</button>
-<button data-go="c3_gift" data-aff="15">나도 줄 게 있어</button>
-</li>
+<li data-name="그레모리" data-face="gremory">...상?</li>
 <li data-label="c3_bed" data-name="그레모리" data-face="gremory">?!..</li>
 <li data-cg="images/cg-bed.webp" data-ending="Bed ending" data-end></li>
-<li data-label="c3_dinner" data-name="러브" data-face="love">밥? 내가 차려 놨지이!</li>
-<li data-name="러브" data-face="love">자기 오는 시간 맞춰서 세 번 데웠어요.</li>
-<li data-caption>식탁 위엔<br>하트 모양 계란말이가 가득했다.</li>
-<li data-name="러브" data-face="love">한식은 아직 좀... 그래도 잘할 수 있어.</li>
-<li data-name="러브" data-face="love">어때? 어때?</li>
-<li data-choice>
-<button data-go="c3_yum" data-aff="10">맛있다</button>
-<button data-go="c3_many" data-aff="0">하트가 너무 많은데</button>
-</li>
-<li data-label="c3_yum" data-name="그레모리" data-face="gremory">...맛있어.</li>
-<li data-name="러브" data-face="love">ㅎㅎ 그치? 사랑을 넣었으니까.</li>
-<li data-goto="tbc" data-name="러브" data-face="love">많이 먹어요. 자기 대식가잖아.</li>
-<li data-label="c3_many" data-name="러브" data-face="love">많아? 이거 자기 늦은 시간만큼 만든 건데.</li>
-<li data-name="러브" data-face="love">1분에 하나씩.</li>
-<li data-goto="tbc" data-name="러브" data-face="love">...다 먹어요. 남기면 울 거야.</li>
-<li data-label="c3_gift" data-name="러브" data-face="love">...나한테?</li>
-<li data-name="러브" data-face="love">뭔데? 뭔데뭔데?</li>
-<li data-choice>
-<button data-go="c3_cake" data-aff="10">딸기 케이크</button>
-<button data-go="c3_me" data-aff="0">그냥 나</button>
-</li>
-<li data-label="c3_cake" data-name="러브" data-face="love">케이크...!</li>
-<li data-name="러브" data-face="love">...저번엔 내가 떨어뜨렸잖아.</li>
-<li data-name="러브" data-face="love">이번엔 안 떨어뜨릴게. 진짜야.</li>
-<li data-name="러브" data-face="love">12월엔 매일 케이크 먹기로 했잖아요.</li>
-<li data-name="러브" data-face="love">아 맞다, 나 요즘 케이크 만드는 거 배우거든.</li>
-<li data-goto="tbc" data-name="러브" data-face="love">다음엔 내가 만들어 줄게. 기대해요.</li>
-<li data-label="c3_me" data-name="그레모리" data-face="gremory">...나.</li>
-<li data-name="러브" data-face="love">......</li>
-<li data-name="러브" data-face="love">자기 지금 무슨 말 한 줄은 알아요?</li>
-<li data-goto="c3_bed" data-name="러브" data-face="love">...받을게. 반품은 안 돼.</li>
-<li data-label="tbc" data-caption data-end>— TO BE CONTINUED —</li>
 </ol>
 </section>
 
@@ -704,7 +668,7 @@ const NODES=$$('#script > li').map(li=>({label:li.dataset.label||'',name:li.data
   choices:li.hasAttribute('data-choice')?$$('button',li).map(x=>({t:x.textContent.trim(),go:x.dataset.go,aff:+(x.dataset.aff||0)})):[],
   text:li.hasAttribute('data-choice')?'':toText(li.innerHTML)}));
 const LABEL={};NODES.forEach((n,i)=>{if(n.label)LABEL[n.label]=i;});
-const SAVE_KEY='lovegames-save-v6';
+const SAVE_KEY='lovegames-save-v7';
 let pos=-1, aff=50, typing=false, chars=[], timer=null, autoOn=false, autoT=null, seen=[];
 function saveGame(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({pos,aff,t:Date.now()}));}catch(e){}}
 function loadSave(){try{return JSON.parse(localStorage.getItem(SAVE_KEY)||'null');}catch(e){return null;}}
