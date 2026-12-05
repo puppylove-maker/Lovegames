@@ -1187,7 +1187,10 @@ const TOPN={};ITEMS.forEach(C=>C.list.forEach(it=>{if(it.k==='top'&&it.t!=='sprk
 const GUEST=[
 {id:1,lv:'어서 오세요~ …말수 적은 손님이다. 사진 잘 봐.',who:'검은 코트 손님',img:'images/guest1.webp',why:'케이크. 이대로 만들어 줘.',hi:'...괜찮네. 고마워.',mid:'...이 정도면 됐어.',lo:'...주문이랑 다른데.'},
 {id:2,lv:'어서 오세요~ 착해 보이는 손님이네.',who:'명찰 단 손님',img:'images/guest2.webp',why:'저기... 이대로 부탁드려도 될까요?',hi:'와아...! 진짜 예뻐요! 감사합니다!',mid:'아, 예쁘네요...! 조금 다르긴 한데... 괜찮아요!',lo:'어... 저, 제가 주문을 잘못 말했나요...?'},
-{id:3,lv:'어서 오세요~ …좀 깐깐해 보이지? 괜찮아, 내가 옆에 있잖아.',who:'긴 머리 손님',img:'images/guest3.webp',why:'{cake} 주세요.',hi:'다음에도 올게요.',mid:'하아...',lo:'장난하세요?'}];
+{id:3,lv:'어서 오세요~ …좀 깐깐해 보이지? 괜찮아, 내가 옆에 있잖아.',who:'긴 머리 손님',img:'images/guest3.webp',why:'{cake} 주세요.',hi:'다음에도 올게요.',mid:'하아...',lo:'장난하세요?'},
+{id:4,lv:'어서 오세요~ 고르는 데 한참 걸리는 손님 같은데? 기다려 주자.',who:'베레모 손님',img:'images/guest4.webp',why:'',hi:'우와, 사진이랑 똑같아요! 에헤헤, 감사합니다~',mid:'에헤헤, 조금 다른 것 같기도 한데... 이것도 예뻐요!',lo:'어, 어라...? 아, 아니에요! 괜찮아요, 하하...'},
+{id:5,lv:'어서 오세요~ …조용한 손님이네. 천천히 해도 될 것 같아.',who:'긴 생머리 손님',img:'images/guest5.webp',why:'',hi:'음... 예쁘네요. 고마워요, 러브 씨.',mid:'어... 음, 괜찮아요.',lo:'음... 이건... 어, 아니에요.'},
+{id:6,lv:'어서 오세요~ 꼼꼼해 보이는 손님이야. 대충하면 바로 들킨다?',who:'흰 머리 손님',img:'images/guest6.webp',why:'',hi:'와, 진짜 똑같네요. 솔직히 기대 안 했는데... 크림 결도 좋고 토핑 배치도 딱이에요. 다음에 또 올게요.',mid:'음, 나쁘지 않네요. 사진이랑은 좀 다르지만요.',lo:'...이건 좀 다른 케이크 같은데요.'}];
 const MONEY_KEY='lovegames-cake-money',DAY_KEY='lovegames-cake-day';
 const ls=(k,v)=>{try{if(v===undefined)return +localStorage.getItem(k)||0;localStorage.setItem(k,String(v));}catch(e){return 0;}};
 let day=1,earn=0,shopPhase='';
@@ -1237,7 +1240,7 @@ SFX.pick();$('#ck-mode').hidden=true;if(m===1){mode=1;shopOff();$('#ck-order').h
 // ----- counter (shop) -----
 let shT=null;function shSay(t,el='#sh-txt'){const b=$(el),ch=Array.from(t);let k=0;b.textContent='';clearInterval(shT);shT=setInterval(()=>{k++;b.textContent=ch.slice(0,k).join('');if(k%2&&ch[k-1]!==' ')SFX.blip();if(k>=ch.length)clearInterval(shT);},34);}
 function shStat(){$('#sh-stat').innerHTML=`<b>DAY ${day}</b><span>⏱ ${Math.floor(Math.max(0,left)/60)}:${String(Math.max(0,left)%60).padStart(2,'0')}</span><span>오늘 ${won(earn)}</span>`;}
-const ASK={1:['이거.','이걸로.','...이거 줘.'],2:['저... 이거 주세요...!','저기, 이거... 부탁드려도 될까요?'],3:['이거 주세요.','이걸로 주세요.']};
+const ASK={1:['이거.','이걸로.','...이거 줘.'],2:['저... 이거 주세요...!','저기, 이거... 부탁드려도 될까요?'],3:['이거 주세요.','이걸로 주세요.'],4:['안녕하세요! 음, 이거... 아니, 이거? 에헤헤, 이걸로 할게요!','와, 다 예쁘다... 고민되는데... 이거 주세요!'],5:['음... 이거, 주세요.','어, 저... 이걸로요.'],6:['이거 하나 주세요.','이걸로 부탁드려요. 사진이랑 똑같이요.']};
 function drawQueue(){[0,1,2].forEach(k=>{const im=$('#sh-g'+k),o=queue[k];if(!o){im.hidden=true;return;}im.hidden=false;if(im.getAttribute('src')!==o.G.img)im.src=o.G.img;});}
 function showCounter(){const o=queue[0];shopPhase='order';kitchen=false;$('#cake').classList.remove('kit');$('#ck-order').hidden=true;['#ck-judge','#ck-write'].forEach(x=>$(x).hidden=true);
 const sh=$('#ck-shop');sh.hidden=false;sh.classList.remove('served');shStat();$('#sh-served').hidden=true;$('#sh-pay').hidden=true;drawQueue();
