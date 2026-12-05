@@ -1493,5 +1493,5 @@ else if(cur==='adv'||cur==='cake')openSetting();
 else if(cur==='menu'||cur==='cake')goBack();}
 });
 })();</script>
-</body>
+<script>(function(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;var el=null,v=0,raf=0;function loop(){if(el&&v){el.scrollLeft+=v;raf=requestAnimationFrame(loop)}else raf=0}document.addEventListener('mousemove',function(e){var t=e.target.closest&&e.target.closest('.ck-items');if(!t||t.scrollWidth<=t.clientWidth+1){el=null;v=0;return}var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,z=.3;el=t;v=x<z?-Math.ceil((z-x)/z*12):x>1-z?Math.ceil((x-(1-z))/z*12):0;if(v&&!raf)raf=requestAnimationFrame(loop)},{passive:true});document.addEventListener('mouseleave',function(){el=null;v=0})})();</script></body>
 </html>
