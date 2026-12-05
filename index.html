@@ -110,6 +110,10 @@
 .ck-pens{display:flex;gap:6px;margin-right:4px}
 .ck-pens button{width:20px;height:20px;padding:0;border:0;cursor:pointer;box-shadow:0 0 0 2px #fff,0 0 0 3px #d9a2bd}
 .ck-pens button.on{box-shadow:0 0 0 2px #fff,0 0 0 4px #e2408a}
+.ck-guest{position:absolute;right:13%;bottom:1%;z-index:3;height:46%;width:auto;image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(226,64,138,.25))}
+.ck-guest[hidden]{display:none}
+.ck-guest.in{animation:gin .5s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes gin{0%{opacity:0;transform:translateX(30px)}100%{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -507,6 +511,7 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <p class="ck-bubble" id="ck-say"></p>
 <p class="ck-sign"><b>Bake a little</b>Love's Cake House</p>
 <div class="ck-order" id="ck-order" hidden></div>
+<img class="ck-guest" id="ck-guest" src="" alt="" hidden>
 <canvas id="cake-cv" width="128" height="112"></canvas>
 <p class="ck-hint" id="ck-hint">아래에서 시트를 골라 주세요</p>
 <div class="ck-side">
@@ -1032,10 +1037,13 @@ const bestSet=v=>{try{if(v>bestGet())localStorage.setItem(BEST_KEY,String(v));}c
 const FLN={vanilla:'바닐라',choco:'초코',berry:'딸기',black:'블랙'},CRN={white:'생크림',pink:'딸기 크림',choco:'초코 크림',black:'블랙 크림'},
 DEN={white:'생크림 테두리',pink:'딸기 테두리',choco:'초코 테두리',black:'블랙 테두리','':'없이'},PLN={pink:'핑크 접시',lace:'레이스 접시',velvet:'블랙 벨벳',glass:'유리 스탠드'};
 const TOPN={};ITEMS.forEach(C=>C.list.forEach(it=>{if(it.k==='top'&&it.t!=='sprk')TOPN[it.t]=it.n;}));
-const GUEST=[['꼬마 손님','엄마 생일 케이크요! 예쁘게요!'],['수줍은 손님','100일 기념으로… 주고 싶어서요.'],['센터 직원','동료 승진 축하용이에요. 빨리요.'],['졸린 손님','12월엔 매일 케이크 먹기로 했거든요.'],['장미 손님','장미처럼 빨간 느낌으로 부탁해요.'],['단골 손님','늘 먹던 걸로… 는 아니고, 이번엔 이렇게요.'],['고양이 집사','고양이 생일이에요. 사람이 먹을 거예요.']];
-function mkOrder(g){const pk=a=>a[Math.random()*a.length|0];const f=pk(['vanilla','choco','berry','black']),n=1+(Math.random()*3|0),heart=Math.random()<.3&&(f==='berry'||f==='black');
+const GUEST=[
+{who:'검은 코트 손님',img:'images/guest1.webp',why:'케이크. 이대로 만들어 줘.',hi:'...괜찮네. 고마워.',mid:'...이 정도면 됐어.',lo:'...주문이랑 다른데.'},
+{who:'명찰 단 손님',img:'images/guest2.webp',why:'저기... 이대로 부탁드려도 될까요? 선배 생일이라서요!',hi:'와아...! 진짜 예뻐요! 감사합니다!',mid:'아, 예쁘네요...! 조금 다르긴 한데... 괜찮아요!',lo:'어... 저, 제가 주문을 잘못 말했나요...?'},
+{who:'긴 머리 손님',img:'images/guest3.webp',why:'흐음, 여기가 그 가게? 주문서대로만 해 줘요.',hi:'...흥, 제법이네요. 다음에도 올게요.',mid:'뭐, 나쁘진 않네요.',lo:'...이게 내가 주문한 거라고요?'}];
+function mkOrder(G){const g=[G.who,G.why];const pk=a=>a[Math.random()*a.length|0];const f=pk(['vanilla','choco','berry','black']),n=1+(Math.random()*3|0),heart=Math.random()<.3&&(f==='berry'||f==='black');
 const tt=Object.keys(TOPN);const t1=pk(tt);let t2=pk(tt);while(t2===t1)t2=pk(tt);const tops=[{t:t1,c:1+(Math.random()*3|0)}];if(Math.random()<.6)tops.push({t:t2,c:1+(Math.random()*2|0)});
-return {who:g[0],why:g[1],f,n,heart,cream:pk(['white','pink','choco','black']),deco:pk(['white','pink','choco','black','']),plate:pk(['pink','lace','velvet','glass']),tops,pen:Math.random()<.5};}
+return {G,who:g[0],why:g[1],f,n,heart,cream:pk(['white','pink','choco','black']),deco:pk(['white','pink','choco','black','']),plate:pk(['pink','lace','velvet','glass']),tops,pen:Math.random()<.5};}
 function oChecks(o){const L=st.layers,cnt=t=>st.tops.filter(x=>x.t===t).length;
 const lay=L.length===o.n&&L.every(l=>l.f===o.f&&(l.s==='heart')===o.heart);
 return [lay,!!L.length&&st.cream===o.cream,!!L.length&&st.deco===o.deco,o.tops.every(t=>cnt(t.t)>=t.c),st.plate===o.plate,o.pen?(st.pen||[]).length>0:true];}
@@ -1045,6 +1053,15 @@ sc+=15*L.filter(l=>l.f===o.f).length/Math.max(L.length,o.n)+5*L.filter(l=>(l.s==
 sc+=st.cream===o.cream?15:0;sc+=st.deco===o.deco?10:0;
 sc+=20*o.tops.reduce((a,t)=>a+Math.min(1,cnt(t.t)/t.c),0)/o.tops.length;
 sc+=st.plate===o.plate?10:0;sc+=o.pen?((st.pen||[]).length?5:0):5;return Math.round(Math.min(100,sc));}
+function help(){const o=orders[oi];if(!o)return R(HURRY);const ok=oChecks(o),pk=R;
+if(left<=15)return pk(['손님 표정 봐. 빨리빨리!','자기야 아니 손님, 거의 다 됐어요~ …얼른 마무리해!','시간 없어. 완성 버튼 누를 준비!']);
+if(!ok[0])return pk([`시트는 ${FLN[o.f]}${o.heart?' 하트':''}로 ${o.n}단. 주문서 봐 봐.`,`시트부터 맞추자. ${FLN[o.f]} ${o.n}단이야.`]);
+if(!ok[1])return pk([`크림은 ${CRN[o.cream]}. 내가 꺼내 놨어.`,'크림 아직이야. 주문서 두 번째 줄.']);
+if(!ok[2])return o.deco?`테두리는 ${DEN[o.deco]}. 손목 힘 빼고 쭉.`:'이 손님은 테두리 없이래. 장식 빼기 눌러.';
+if(!ok[3])return pk([`토핑 개수 세어 봐. ${o.tops.map(t=>TOPN[t.t]+' '+t.c+'개').join(', ')}.`,'토핑이 모자라. 손님은 개수 센다?']);
+if(!ok[4])return `접시 바꿔야 돼. ${PLN[o.plate]}로.`;
+if(!ok[5])return '글씨 써 달래. 글씨 펜 들고 윗면에 한 마디.';
+return pk(['다 맞췄어! 완성 눌러도 돼.','완벽. 이대로 내보내자.']);}
 function updOrder(){const o=orders[oi],box=$('#ck-order');if(!o||box.hidden)return;const ok=oChecks(o);
 box.querySelectorAll('.o-l').forEach((el,k)=>{el.classList.toggle('ok',!!ok[k]);el.firstChild.textContent=ok[k]?'✓':'·';});}
 function renderOrder(){const o=orders[oi],box=$('#ck-order');
@@ -1055,11 +1072,12 @@ function showMode(){const b=bestGet(),open=b>=UNLOCK;$('#ck-best1').textContent=
 const m2=$('#ck-m2');m2.classList.toggle('lock',!open);$('#ck-lock2').textContent=open?'오픈!':`교실에서 ${UNLOCK}점 이상이면 열려요`;
 $$('#ck-mode .ck-ilove').forEach(i=>i.src=FACE.minime||'');['#ck-intro','#ck-ointro','#ck-judge'].forEach(x=>$(x).hidden=true);$('#ck-mode').hidden=false;}
 $$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{const m=+b.dataset.mode;if(m===2&&bestGet()<UNLOCK){SFX.buzz();say(`교실에서 ${UNLOCK}점부터. 손님한테 연습작 줄 순 없잖아.`);return;}
-SFX.pick();$('#ck-mode').hidden=true;mode=m;if(m===1){$('#cake').classList.remove('ord');$('#ck-order').hidden=true;$('#ck-intro').hidden=false;}
-else{$('#cake').classList.add('ord');const gs=[...GUEST].sort(()=>Math.random()-.5).slice(0,3);orders=gs.map(mkOrder);oi=0;oScores=[];$$('#ck-ointro .ck-ilove').forEach(i=>i.src=FACE.minime||'');$('#ck-ointro').hidden=false;}}));
+SFX.pick();$('#ck-mode').hidden=true;mode=m;if(m===1){$('#cake').classList.remove('ord');$('#ck-order').hidden=true;$('#ck-guest').hidden=true;$('#ck-intro').hidden=false;}
+else{$('#cake').classList.add('ord');orders=GUEST.map(mkOrder);oi=0;oScores=[];$$('#ck-ointro .ck-ilove').forEach(i=>i.src=FACE.minime||'');$('#ck-ointro').hidden=false;}}));
 function startOrder(){st=blank();hist=[];held=null;done=false;left=OT;decoP=1;cat=-1;sprinkleMode=false;$('#ck-judge').hidden=true;$('#c-time').textContent=left;
 $('#c-time').parentNode.classList.remove('hurry');cv.classList.remove('placing');renderTray();renderOrder();draw();running=true;
-const o=orders[oi];say(R([`손님 왔다. ${o.who}! 주문서 잘 봐.`,`${o.who}이야. 주문서 그대로, 알지?`,`다음 손님. 침착하게, 주문서부터.`]));}
+const gi=$('#ck-guest');gi.src=orders[oi].G.img;gi.hidden=false;gi.classList.remove('in');void gi.offsetWidth;gi.classList.add('in');
+const o=orders[oi];say([`첫 손님이다. 말수 적은 타입이네. 주문서만 보고 정확하게 가자.`,`이번 손님은 착해 보인다. 그래도 대충하면 안 돼?`,`…저 손님 좀 깐깐해 보이지? 괜찮아, 내가 옆에 있잖아.`][oi]||'다음 손님. 주문서부터 봐.');}
 $('#ck-ostart').addEventListener('click',()=>{audio();SFX.jingle();$('#ck-ointro').hidden=true;startOrder();});
 // ----- writer -----
 let wv=null,wcol='#5a3424',wdraw=null,wasRun=false;const wc=$('#ck-wcv'),wx=wc.getContext('2d');
@@ -1120,7 +1138,8 @@ const OLINES=[[90,['손님이 감동해서 울고 갔어. 역시 내 제자.','�
 function showJudge(){
 if(mode===2){const sc=oScore(orders[oi]);oScores.push(sc);const n=Math.round(sc/20),last=oi>=orders.length-1;
 $('#ck-stars').textContent='★'.repeat(n)+'☆'.repeat(5-n)+`  ${sc}점`;const pool=OLINES.find(x=>sc>=x[0])[1];
-$('#ck-jsay').textContent=`${orders[oi].who} · `+pool[Math.random()*pool.length|0]+(last?`  (오늘 평균 ${Math.round(oScores.reduce((a,b)=>a+b,0)/oScores.length)}점)`:'');
+const Gq=orders[oi].G,re=sc>=80?Gq.hi:sc>=45?Gq.mid:Gq.lo;
+$('#ck-jsay').textContent=`「${re}」 러브: `+pool[Math.random()*pool.length|0]+(last?`  (오늘 평균 ${Math.round(oScores.reduce((a,b)=>a+b,0)/oScores.length)}점)`:'');
 $('#ck-again').textContent=last?'처음으로':'다음 손님';$('#ck-mini-img').src=FACE.minime||'';$('#ck-judge').hidden=false;SFX.result(sc>=80?'s':sc>=50?'a':'b');say('주문서랑 맞춰 볼게…');return;}
 const sc=score(),tier=sc===0?'z':sc>=80?'s':sc>=50?'a':'b',pool=LINES[tier];
 const n=Math.round(sc/20),nm='';
@@ -1132,10 +1151,10 @@ function tick(){if(!running||cur!=='cake')return;left--;$('#c-time').textContent
 $('#c-time').parentNode.classList.toggle('hurry',left<=10);
 if(left<=10&&left>0)SFX.tick(left<=3);if(left===0)SFX.buzz();
 if(left===10)say('10초! 마지막 손질!');
-else if(left>0&&Date.now()-lastSay>6500)say(left<=20?R(HURRY):mode===2?R(['주문서 한 번 더 봐. ✓ 안 켜진 거 있지?','손님 기다린다. 하나씩 맞춰 가자.','접시도 주문에 있어. 잊지 마.']):(tip()||R(CHEER)));
+else if(left>0&&Date.now()-lastSay>6500)say(mode===2?help():left<=20?R(HURRY):(tip()||R(CHEER)));
 if(left<=0)judge();}
 setInterval(tick,1000);
-function newGame(m){st=blank();hist=[];held=null;done=false;left=TIME;running=false;decoP=1;cat=-1;sprinkleMode=false;$('#ck-intro').hidden=true;$('#ck-write').hidden=true;$('#ck-order').hidden=true;$('#cake').classList.remove('ord');
+function newGame(m){st=blank();hist=[];held=null;done=false;left=TIME;running=false;decoP=1;cat=-1;sprinkleMode=false;$('#ck-intro').hidden=true;$('#ck-write').hidden=true;$('#ck-order').hidden=true;$('#ck-guest').hidden=true;$('#cake').classList.remove('ord');
 if(m===1){mode=1;$('#ck-intro').hidden=false;}else showMode();
 $('#ck-judge').hidden=true;$('#c-time').textContent=left;$('#c-time').parentNode.classList.remove('hurry');cv.classList.remove('placing');
 renderTray();draw();clearInterval(sayT);$('#ck-say').textContent='';}
