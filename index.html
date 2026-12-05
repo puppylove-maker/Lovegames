@@ -911,7 +911,7 @@ const cv=$('#cake-cv'), g=cv.getContext('2d'), CX=64, PLATE=94, TIME=60;
 const FLAV={vanilla:['#f3d9a4','#d6b16e','#fbe9c4'],choco:['#7a4a38','#4f2e22','#94604a'],berry:['#f7a6c8','#d9719a','#fcd0e2'],black:['#3a3036','#1f191d','#5a4c55']};
 const CREAM={white:['#fff7fa','#e9d3dc','#ffffff'],pink:['#f9b6d0','#e586ad','#ffd8e8'],choco:['#8a5643','#5e3729','#a8705a'],black:['#2b2329','#18131a','#4d4048']};
 const TIER=[{w:80,h:17},{w:60,h:15},{w:42,h:13}];
-const PAL={r:'#e8455f',R:'#b8283f',g:'#62b06f',w:'#ffffff',h:'#f77fb4',H:'#e2408a',k:'#2b2329',K:'#4d4048',y:'#ffd86b',Y:'#e8a93a',f:'#ff9b4a',p:'#fcc4dc',b:'#5a6fd6',B:'#2e3a8a',O:'#f07a2a',l:'#ffe08a',N:'#7a5a3a',n:'#8fcf5a'};
+const PAL={c:'#e0a868',C:'#a86a3a',D:'#5a3424',m:'#b8e6d0',r:'#e8455f',R:'#b8283f',g:'#62b06f',w:'#ffffff',h:'#f77fb4',H:'#e2408a',k:'#2b2329',K:'#4d4048',y:'#ffd86b',Y:'#e8a93a',f:'#ff9b4a',p:'#fcc4dc',b:'#5a6fd6',B:'#2e3a8a',O:'#f07a2a',l:'#ffe08a',N:'#7a5a3a',n:'#8fcf5a'};
 const SPR={
 strawberry:['..g.g..','.ggggg.','rrrrrrr','rwrrrRr','rrrwrrr','.rrrRr.','..rrr..','...r...'],
 cherry:['....gg','...g..','..g...','.rr...','rwrr..','rrrR..','.rR...'],
@@ -923,7 +923,7 @@ blueberry:['..g..','.bbb.','bBwbb','bbbbB','.bBb.'],
 orange:['.OOOOO.','OlllllO','OlwlwlO','.OlllO.','..OOO..'],
 kiwi:['.NNNN.','NnnnnN','NnkknN','NnnnnN','.NNNN.'],
 sp1:['hH'],sp2:['y','Y'],sp3:['bb'],sp4:['w','p'],sp5:['nn'],
-star:['...y...','..yyy..','yyyyyyy','.yywyy.','.yyyyy.','.yY.Yy.','yY...Yy']
+cookie:['.ccccc.', 'cccDccC', 'cDcccDc', 'ccccccc', 'CcDcccC', '.CCCCC.'],hcookie:['.cc.cc.', 'chhchhc', 'chwhhhc', 'chhhhHc', '.chhHc.', '..cHc..', '...c...'],macaron:['.hhhhh.', 'hpphhhh', 'hhhhhhH', 'wwwwwww', 'hhhhhhH', '.HHHHH.'],mmacaron:['.mmmmm.', 'mwmmmmm', 'mmmmmmn', 'pppppp.', 'mmmmmmn', '.nnnnn.'],ccookie:['.kkkkk.', 'kKkkkKk', 'wwwwwww', 'kkKkkkk', '.kkkkk.'],pocky:['.D.', 'DND', 'DDD', 'NDN', 'DDD', 'DND', 'DDD', '.D.', '.l.', '.l.', '.l.', '.Y.'],spocky:['.h.', 'hph', 'hhh', 'phh', 'hhh', 'hph', 'hhh', '.h.', '.l.', '.l.', '.l.', '.Y.'],wafer:['YYYYYYY', 'lYlYlYl', 'YYYYYYY', 'lYlYlYl', 'YYYYYYY'],lcandle:['..y..', '.yfy.', '.yfy.', '..f..', '..k..', '.wHw.', '.Hwh.', '.whw.', '.wHw.', '.Hwh.', '.whw.', '.wHw.', '.Hwh.', '.whw.', '.wHw.', '.Hwh.', '.whw.', '.HHH.'],star:['...y...','..yyy..','yyyyyyy','.yywyy.','.yyyyy.','.yY.Yy.','yY...Yy']
 };
 const ITEMS=[
 {cat:'시트',list:[
@@ -932,7 +932,8 @@ const ITEMS=[
 {cat:'크림',list:[{n:'생크림',k:'cream',c:'white'},{n:'딸기 크림',k:'cream',c:'pink'},{n:'초코 크림',k:'cream',c:'choco'},{n:'블랙 크림',k:'cream',c:'black'},{n:'크림 빼기',k:'cream',c:''}]},
 {cat:'장식',list:[{n:'생크림 테두리',k:'deco',c:'white'},{n:'딸기 테두리',k:'deco',c:'pink'},{n:'초코 테두리',k:'deco',c:'choco'},{n:'블랙 테두리',k:'deco',c:'black'},{n:'장식 빼기',k:'deco',c:''}]},
 {cat:'과일',list:[{n:'딸기',k:'top',t:'strawberry'},{n:'체리',k:'top',t:'cherry'},{n:'블루베리',k:'top',t:'blueberry'},{n:'오렌지',k:'top',t:'orange'},{n:'키위',k:'top',t:'kiwi'}]},
-{cat:'토핑',list:[{n:'하트',k:'top',t:'heart'},{n:'블랙 하트',k:'top',t:'bheart'},{n:'리본',k:'top',t:'ribbon'},{n:'초',k:'top',t:'candle'},{n:'별',k:'top',t:'star'},{n:'스프링클',k:'top',t:'sprk'}]}
+{cat:'과자',list:[{n:'초코칩 쿠키',k:'top',t:'cookie'},{n:'하트 쿠키',k:'top',t:'hcookie'},{n:'딸기 마카롱',k:'top',t:'macaron'},{n:'민트 마카롱',k:'top',t:'mmacaron'},{n:'초코 쿠키',k:'top',t:'ccookie'},{n:'초코 막대',k:'top',t:'pocky'},{n:'딸기 막대',k:'top',t:'spocky'},{n:'웨하스',k:'top',t:'wafer'}]},
+{cat:'토핑',list:[{n:'하트',k:'top',t:'heart'},{n:'블랙 하트',k:'top',t:'bheart'},{n:'리본',k:'top',t:'ribbon'},{n:'초',k:'top',t:'candle'},{n:'긴 초',k:'top',t:'lcandle'},{n:'별',k:'top',t:'star'},{n:'스프링클',k:'top',t:'sprk'}]}
 ];
 const blank=()=>({layers:[],tops:[],cream:'',deco:''});
 const BITS=['sp1','sp2','sp3','sp4','sp5'];let sprinkleMode=false, rafOn=false, st=blank(), hist=[], cat=-1, held=null, decoP=1, left=TIME, running=false, done=false;
@@ -1021,7 +1022,7 @@ dot(x,14,17,7,C[1]);dot(x,14,15,6.5,C[0]);dot(x,14,10,4.5,C[0]);dot(x,14,6,2.5,C
 if(it.k==='deco'){if(!it.c){x.fillStyle='#f77fb4';x.fillRect(7,11,14,2);}else{const D=CREAM[it.c];
 for(let k=0;k<10;k++){const t=k/10*Math.PI*2;pipe(x,[14+Math.cos(t)*9,13+Math.sin(t)*5],D);}}}
 if(it.t==='sprk'){[[6,8],[14,5],[20,11],[9,15],[17,18],[11,10],[22,6],[5,19]].forEach(([px,py],k)=>{x.fillStyle=['#f77fb4','#ffd86b','#5a6fd6','#8fcf5a','#ffffff','#e2408a','#ffd86b','#5a6fd6'][k];x.fillRect(px,py,3,1);});return c;}
-if(it.k==='top'){x.save();x.translate(14,6);x.scale(2,2);x.translate(-14,-6);sprite(x,it.t,14,15);x.restore();}
+if(it.k==='top'){const tall=SPR[it.t].length>10;x.save();if(tall){x.translate(14,6);x.scale(1.2,1.2);x.translate(-14,-6);sprite(x,it.t,14,22);}else{x.translate(14,6);x.scale(2,2);x.translate(-14,-6);sprite(x,it.t,14,15);}x.restore();}
 return c;}
 function renderTray(){const box=$('#ck-items'),tray=$('.ck-tray');box.innerHTML='';
 $$('.ck-cb').forEach((x,k)=>x.classList.toggle('sel',k===cat));
