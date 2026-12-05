@@ -1040,10 +1040,11 @@ const TOPN={};ITEMS.forEach(C=>C.list.forEach(it=>{if(it.k==='top'&&it.t!=='sprk
 const GUEST=[
 {who:'검은 코트 손님',img:'images/guest1.webp',why:'케이크. 이대로 만들어 줘.',hi:'...괜찮네. 고마워.',mid:'...이 정도면 됐어.',lo:'...주문이랑 다른데.'},
 {who:'명찰 단 손님',img:'images/guest2.webp',why:'저기... 이대로 부탁드려도 될까요? 선배 생일이라서요!',hi:'와아...! 진짜 예뻐요! 감사합니다!',mid:'아, 예쁘네요...! 조금 다르긴 한데... 괜찮아요!',lo:'어... 저, 제가 주문을 잘못 말했나요...?'},
-{who:'긴 머리 손님',img:'images/guest3.webp',why:'흐음, 여기가 그 가게? 주문서대로만 해 줘요.',hi:'...흥, 제법이네요. 다음에도 올게요.',mid:'뭐, 나쁘진 않네요.',lo:'...이게 내가 주문한 거라고요?'}];
+{who:'긴 머리 손님',img:'images/guest3.webp',why:'{cake} 주세요.',hi:'다음에도 올게요.',mid:'하아...',lo:'장난하세요?'}];
 function mkOrder(G){const g=[G.who,G.why];const pk=a=>a[Math.random()*a.length|0];const f=pk(['vanilla','choco','berry','black']),n=1+(Math.random()*3|0),heart=Math.random()<.3&&(f==='berry'||f==='black');
 const tt=Object.keys(TOPN);const t1=pk(tt);let t2=pk(tt);while(t2===t1)t2=pk(tt);const tops=[{t:t1,c:1+(Math.random()*3|0)}];if(Math.random()<.6)tops.push({t:t2,c:1+(Math.random()*2|0)});
-return {G,who:g[0],why:g[1],f,n,heart,cream:pk(['white','pink','choco','black']),deco:pk(['white','pink','choco','black','']),plate:pk(['pink','lace','velvet','glass']),tops,pen:Math.random()<.5};}
+const CN={vanilla:'바닐라 드림',choco:'초코 퍼지',berry:'딸기 듬뿍',black:'블랙 벨벳'};const cake=`${CN[f]}${heart?' 하트':''} 케이크`;
+return {G,cake,who:g[0],why:g[1].replace('{cake}',cake),f,n,heart,cream:pk(['white','pink','choco','black']),deco:pk(['white','pink','choco','black','']),plate:pk(['pink','lace','velvet','glass']),tops,pen:Math.random()<.5};}
 function oChecks(o){const L=st.layers,cnt=t=>st.tops.filter(x=>x.t===t).length;
 const lay=L.length===o.n&&L.every(l=>l.f===o.f&&(l.s==='heart')===o.heart);
 return [lay,!!L.length&&st.cream===o.cream,!!L.length&&st.deco===o.deco,o.tops.every(t=>cnt(t.t)>=t.c),st.plate===o.plate,o.pen?(st.pen||[]).length>0:true];}
