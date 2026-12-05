@@ -1200,7 +1200,11 @@ const GUEST=[
 {id:6,lv:'어서 오세요~ 꼼꼼해 보이는 손님이야. 대충하면 바로 들킨다?',who:'흰 머리 손님',img:'images/guest6.webp',why:'',hi:'와, 진짜 똑같네요. 솔직히 기대 안 했는데... 크림 결도 좋고 토핑 배치도 딱이에요. 다음에 또 올게요.',mid:'음, 나쁘지 않네요. 사진이랑은 좀 다르지만요.',lo:'...이건 좀 다른 케이크 같은데요.'},
 {id:7,lv:'어서 오세요~ 천천히 말해도 돼요.',who:'흰 원피스 손님',img:'images/guest7.webp',why:'',hi:'저기... 그러니까, 진짜 예뻐요... 감사합니다...',mid:'아... 그러니까... 괜찮은 것 같아요...',lo:'저기... 이거, 제가 고른 거... 맞나요...?'},
 {id:8,lv:'어서 오세요~ …고집 세 보인다. 사진이랑 똑같이 가자.',who:'검은 니트 손님',img:'images/guest8.webp',why:'',hi:'오~ 좀 하시네요? 인정!',mid:'음~ 이 정도면 봐 드릴게요. 다음엔 똑같이 해 주세요?',lo:'그런 식으로 하면 재밌어요? 대박 어이없어...ㅎ'},
-{id:9,lv:'어서 오세요~ 기분 좋아 보이는 손님이다.',who:'리본 손님',img:'images/guest9.webp',why:'',hi:'우와!! 헐 진짜 똑같아요! 감사합니다 ㅎㅎ',mid:'우와 예뻐요! 조금 다른 데가 있는 것 같지만... 괜찮아요 ㅎㅎ',lo:'헐... 이게... 아니에요, 괜찮아요...'}];
+{id:9,lv:'어서 오세요~ 기분 좋아 보이는 손님이다.',who:'리본 손님',img:'images/guest9.webp',why:'',hi:'우와!! 헐 진짜 똑같아요! 감사합니다 ㅎㅎ',mid:'우와 예뻐요! 조금 다른 데가 있는 것 같지만... 괜찮아요 ㅎㅎ',lo:'헐... 이게... 아니에요, 괜찮아요...'},
+{id:10,lv:'어서 오세요~ 차분한 손님이다.',who:'땋은 머리 손님',img:'images/guest10.webp',why:'',hi:'예쁘다. 고마워.',mid:'괜찮네. 잘 먹을게.',lo:'...음, 이것도 괜찮아.'},
+{id:11,lv:'어서 오세요~ …무서운 손님이다. 실수하지 말자.',who:'트레이닝복 손님',img:'images/guest11.webp',why:'',hi:'...오, 쓸만하네. 고맙다.',mid:'뭐, 이 정도면 봐준다.',lo:'야. 이게 사진이랑 같냐?'},
+{id:12,lv:'어서 오세요~ 결혼 얘기 꺼내도 그냥 웃어 넘겨.',who:'검은 셔츠 손님',img:'images/guest12.webp',why:'',hi:'와, 완벽해요. 이 실력이면 웨딩 케이크도 부탁해야겠네요~',mid:'음~ 귀여운데요? 괜찮아요, 괜찮아.',lo:'아하하... 이건 신부한테는 못 주겠는데요~'},
+{id:13,lv:'어서 오세요~ 기다리는 거 싫어하는 타입 같아. 빠르게!',who:'은발 손님',img:'images/guest13.webp',why:'',hi:'...괜찮네요.',mid:'...뭐, 됐어요.',lo:'...이게 뭐예요.'}];
 const MONEY_KEY='lovegames-cake-money',DAY_KEY='lovegames-cake-day';
 const ls=(k,v)=>{try{if(v===undefined)return +localStorage.getItem(k)||0;localStorage.setItem(k,String(v));}catch(e){return 0;}};
 let day=1,earn=0,shopPhase='';
@@ -1262,13 +1266,14 @@ SFX.pick();$('#ck-mode').hidden=true;if(m===1){mode=1;shopOff();$('#ck-order').h
 // ----- counter (shop) -----
 const shT={};function shSay(t,el='#sh-txt'){const b=$(el),ch=Array.from(t);let k=0;b.textContent='';clearInterval(shT[el]);shT[el]=setInterval(()=>{k++;b.textContent=ch.slice(0,k).join('');if(k%2&&ch[k-1]!==' ')SFX.blip();if(k>=ch.length)clearInterval(shT[el]);},30);}
 function shStat(){$('#sh-stat').innerHTML=`<b>DAY ${day}</b><span>⏱ ${Math.floor(Math.max(0,left)/60)}:${String(Math.max(0,left)%60).padStart(2,'0')}</span><span>오늘 ${won(earn)}</span>`;}
-const ASK={1:['이거.','이걸로.','...이거 줘.'],2:['저... 이거 주세요...!','저기, 이거... 부탁드려도 될까요?'],3:['이거 주세요.','이걸로 주세요.'],4:['안녕하세요! 음, 이거... 아니, 이거? 이걸로 할게요!','와, 다 예쁘다... 고민되는데... 이거 주세요!'],5:['음... 이거, 주세요.','어, 저... 이걸로요.'],6:['이거 하나 주세요.','이걸로 부탁드려요. 사진이랑 똑같이요.'],7:['저기, 그러니까... 이거... 주세요...','그러니까... 이걸로... 괜찮을까요...?'],8:['이거요! 딱 이거 아니면 안 돼요~','이거 주세요. 똑같이요, 완전 똑같이!'],9:['우와 다 맛있겠다! 이거 주세요 ㅎㅎ','헐 이거 너무 예뻐요! 이걸로 할게요!']};
+const ASK={1:['이거.','이걸로.','...이거 줘.'],2:['저... 이거 주세요...!','저기, 이거... 부탁드려도 될까요?'],3:['이거 주세요.','이걸로 주세요.'],4:['안녕하세요! 음, 이거... 아니, 이거? 이걸로 할게요!','와, 다 예쁘다... 고민되는데... 이거 주세요!'],5:['음... 이거, 주세요.','어, 저... 이걸로요.'],6:['이거 하나 주세요.','이걸로 부탁드려요. 사진이랑 똑같이요.'],7:['저기, 그러니까... 이거... 주세요...','그러니까... 이걸로... 괜찮을까요...?'],8:['이거요! 딱 이거 아니면 안 돼요~','이거 주세요. 똑같이요, 완전 똑같이!'],9:['우와 다 맛있겠다! 이거 주세요 ㅎㅎ','헐 이거 너무 예뻐요! 이걸로 할게요!'],10:['이거 하나.','이걸로 줄래?'],11:['어이, 이거. 빨리.','이거 하나 줘. 제대로 해라.'],12:['이거 주세요~ 아, 혹시 결혼 생각 있어요? 농담이에요 ㅎㅎ','이걸로 할게요. 나중에 웨딩 케이크도 여기서 맞춰야겠다~'],13:['이거요.','이걸로. 빨리 해 주세요.']};
 function drawQueue(){[0,1,2].forEach(k=>{const im=$('#sh-g'+k),o=queue[k],w=k?$('#sh-w'+k):im;if(!o){w.hidden=true;return;}w.hidden=false;if(im.getAttribute('src')!==o.G.img)im.src=o.G.img;if(k){const t=w.querySelector('i');t.style.webkitMaskImage=t.style.maskImage=`url(${o.G.img})`;}});}
+function coupleAsk(o){const ids=queue.slice(1).map(q=>q.G.id);if(o.G.id===11&&ids.includes(2))return '이거. ...뒤에 쟤, 내 여친이야. 걔 것도 신경 써라.';if(o.G.id===2&&ids.includes(11))return '저... 이거 주세요...! 아, 뒤에 그 사람... 제 남자친구예요...!';return '';}
 function showCounter(){const o=queue[0];shopPhase='order';kitchen=false;$('#cake').classList.remove('kit');$('#ck-order').hidden=true;['#ck-judge','#ck-write'].forEach(x=>$(x).hidden=true);
 const sh=$('#ck-shop');sh.hidden=false;sh.classList.remove('served');shStat();$('#sh-served').hidden=true;$('#sh-pay').hidden=true;drawQueue();
 const gi=$('#sh-g0');gi.classList.remove('in');void gi.offsetWidth;gi.classList.add('in');
 $('#sh-say').hidden=true;$('#sh-go').hidden=true;shSay(Array.isArray(o.G.lv)?R(o.G.lv):o.G.lv,'#sh-lsay');SFX.chime();
-setTimeout(()=>{if(shopPhase!=='order')return;$('#sh-say').hidden=false;$('#sh-cake').hidden=false;cropTo($('#sh-cake'),o.T);shSay(R(ASK[o.G.id]));$('#sh-go').textContent='주문 받기 ▶';$('#sh-go').hidden=false;},700);}
+setTimeout(()=>{if(shopPhase!=='order')return;$('#sh-say').hidden=false;$('#sh-cake').hidden=false;cropTo($('#sh-cake'),o.T);shSay(coupleAsk(o)||R(ASK[o.G.id]));$('#sh-go').textContent='주문 받기 ▶';$('#sh-go').hidden=false;},700);}
 function toKitchen(){shopPhase='kitchen';kitchen=true;$('#cake').classList.add('kit');$('#sh-say').hidden=true;$('#sh-go').hidden=true;$('#sh-lsay').textContent='';
 st=blank();hist=[];held=null;done=false;decoP=1;cat=-1;sprinkleMode=false;cv.classList.remove('placing');renderTray();renderOrder();draw();SFX.swoosh();
 say(R(['주문서 체크하면서 만들자.','사진 크게 봐. 그대로!','좋아, 내가 옆에서 볼게.']));}
