@@ -72,6 +72,11 @@
 .ck-to input::placeholder{color:#d9a2bd}
 .ck-jbtn{flex-wrap:wrap}
 #adv.cleft .choice{right:auto!important;left:5%!important}
+.fx-tease{color:#e2408a}
+.fx-tease .fxc{display:inline-block;white-space:pre;animation:fxpop .38s cubic-bezier(.3,1.8,.5,1) both}
+.fx-tease .fxc.dot{color:#f77fb4}
+.fx-tease .fxc.done{animation:none}
+@keyframes fxpop{0%{opacity:0;transform:translateY(-7px) scale(1.7)}60%{opacity:1;transform:translateY(1px) scale(.92)}100%{transform:none}}
 </style>
 </head>
 <body>
@@ -277,15 +282,16 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 </li>
 <!-- 엔딩 이미지: data-cg="images/파일이름" 에 넣으면 돼요 -->
 <li data-label="c2_bed" data-name="그레모리" data-face="gremory">?!..</li>
-<li data-cg="images/cg-bed.webp" data-ending="Bed ending" data-end></li>
-<li data-label="c2_sorry" data-name="그레모리" data-face="gremory">...잘못했어.</li>
-<li data-name="러브" data-face="love">...이제 와서요?</li>
-<li data-name="러브" data-face="love">벌은 바꿔 줄게. 오늘 밤 내 얘기 끝까지 들어주는 거야.</li>
-<li data-name="러브" data-face="love">한 번이라도 졸면 처음부터 다시예요.</li>
-<li data-caption>러브의 이야기는<br>새벽 3시까지 이어졌다.</li>
-<li data-name="러브" data-face="love">...그래서 자기 없는 동안 시계를 몇 번 봤냐면—</li>
-<li data-name="러브" data-face="love">...자기? 자?</li>
-<li data-goto="tbc" data-name="러브" data-face="love">...ㅎㅎ 봐준다. 이번만.</li>
+<li data-label="c2_bedcg" data-cg="images/cg-bed.webp" data-ending="Bed ending" data-end></li>
+<li data-label="c2_sorry" data-name="러브" data-face="love">(갑자기 기분이 좋아짐)</li>
+<li data-name="러브" data-face="love">으응, 자기야.</li>
+<li data-name="러브" data-face="love">괜찮아요. 앞으로는 안 그럴 거지?</li>
+<li data-name="러브" data-face="love">그래도... 벌은 받아야지.</li>
+<li data-name="러브" data-face="love">나 정말 속상했단 말이야...</li>
+<li data-name="러브" data-face="love">주인한테 그런 나쁜 말 하면 못써요.</li>
+<li data-fx="tease" data-name="러브" data-face="love">지금부터... 가.르.쳐.줄.게.</li>
+<li data-name="그레모리" data-face="gremory">...?!;;;</li>
+<li data-goto="c2_bedcg" data-name="그레모리" data-face="gremory">(끌려간다)</li>
 <li data-label="c2_run" data-name="러브" data-face="love">...어디 가요?</li>
 <li data-name="러브" data-face="love">지금 못 들은 척한 거지.</li>
 <li data-caption>러브가 소매 끝을 붙잡았다.</li>
@@ -697,7 +703,7 @@ const SPEED={slow:70,mid:40,fast:16}; let spd='mid';
 /* ---- 대본 읽기 ---- */
 const toText=h=>{const d=document.createElement('div');d.innerHTML=h.replace(/<br\s*\/?>/gi,'\n');return d.textContent.trim();};
 const NODES=$$('#script > li').map(li=>({label:li.dataset.label||'',name:li.dataset.name||'',face:li.dataset.face||'',scene:li.dataset.scene||'',
-  caption:li.hasAttribute('data-caption'),who:li.dataset.who||'',min:li.dataset.affMin!=null?+li.dataset.affMin:null,alt:li.dataset.else||'',cg:li.hasAttribute('data-cg')?li.dataset.cg:null,ending:li.dataset.ending||'',go:li.dataset.goto||'',end:li.hasAttribute('data-end'),
+  caption:li.hasAttribute('data-caption'),who:li.dataset.who||'',fx:li.dataset.fx||'',min:li.dataset.affMin!=null?+li.dataset.affMin:null,alt:li.dataset.else||'',cg:li.hasAttribute('data-cg')?li.dataset.cg:null,ending:li.dataset.ending||'',go:li.dataset.goto||'',end:li.hasAttribute('data-end'),
   choices:li.hasAttribute('data-choice')?$$('button',li).map(x=>({t:x.textContent.trim(),go:x.dataset.go,aff:+(x.dataset.aff||0)})):[],
   text:li.hasAttribute('data-choice')?'':toText(li.innerHTML)}));
 const LABEL={};NODES.forEach((n,i)=>{if(n.label)LABEL[n.label]=i;});
@@ -713,13 +719,16 @@ const GAL_KEY='lovegames-endings';
 function galGet(){try{return JSON.parse(localStorage.getItem(GAL_KEY)||'[]');}catch(e){return [];}}
 function galAdd(n){const a=galGet();if(!a.includes(n)){a.push(n);try{localStorage.setItem(GAL_KEY,JSON.stringify(a));}catch(e){}}}
 function showCG(n){galAdd(n.ending);clearInterval(timer);typing=false;capEl.hidden=true;adv.classList.remove('cap');adv.classList.add('cgmode');cgEl.hidden=false;
-  const im=$('#cg-img');im.setAttribute('src',n.cg||'');cgEl.classList.toggle('txt',!n.cg);const t=$('#cg-title');t.textContent=n.ending;t.classList.remove('in');void t.offsetWidth;t.classList.add('in');seen.push({name:'',text:n.ending});}
+  const im=$('#cg-img');im.style.visibility='hidden';im.onload=()=>{im.style.visibility='';};im.removeAttribute('src');if(n.cg){im.setAttribute('src',n.cg);if(im.complete&&im.naturalWidth)im.style.visibility='';}cgEl.classList.toggle('txt',!n.cg);const t=$('#cg-title');t.textContent=n.ending;t.classList.remove('in');void t.offsetWidth;t.classList.add('in');seen.push({name:'',text:n.ending});}
 function setLine(l){adv.classList.remove('cleft');adv.dataset.who=l.face||'';adv.classList.remove('cgmode');cgEl.hidden=true;adv.classList.toggle('cap',l.caption);capEl.hidden=!l.caption;
   nameEl.textContent=l.name;nameEl.hidden=!l.name;adv.dataset.scene=l.scene;msg.classList.toggle('noface',!l.face);
   if(l.face&&FACE[l.face])faceImg.src=FACE[l.face];
   const st=$('#adv .a-stand'),sImg=$('img',st);
   if(!l.caption&&l.face&&STAND[l.face]){if(sImg.getAttribute('src')!==STAND[l.face])sImg.src=STAND[l.face];st.style.visibility='';}else st.style.visibility='hidden';}
-function typeOut(el,text){chars=Array.from(text);let k=0;el.textContent='';pauseEl.hidden=true;typing=true;clearInterval(timer);
+function typeFx(el,text){chars=Array.from(text);let k=0;el.innerHTML='';el.classList.add('fx-tease');pauseEl.hidden=true;typing=true;clearInterval(timer);
+  const tick=()=>{const ch=chars[k++];const sp=document.createElement('span');sp.className='fxc'+(/[.…]/.test(ch)?' dot':'');sp.textContent=ch;el.appendChild(sp);if(ch!==' '&&ch!=='.')SFX.tok();if(k>=chars.length){clearInterval(timer);typing=false;pauseEl.hidden=false;}};
+  timer=setInterval(tick,190);}
+function typeOut(el,text){el.classList.remove('fx-tease');chars=Array.from(text);let k=0;el.textContent='';pauseEl.hidden=true;typing=true;clearInterval(timer);
   timer=setInterval(()=>{k++;el.textContent=chars.slice(0,k).join('');if(chars[k-1]!==' '&&chars[k-1]!=='\n'&&k%2)SFX.blip();if(k>=chars.length)finish();},SPEED[spd]);}
 function dest(n){return n.min!=null&&aff<n.min?n.alt:n.go;}
 function run(i){clearTimeout(autoT);if(i==null||i<0||i>=NODES.length){endGame();return;}
@@ -728,8 +737,8 @@ function run(i){clearTimeout(autoT);if(i==null||i<0||i>=NODES.length){endGame();
   choice.hidden=true;
   if(n.cg!==null){showCG(n);saveGame();return;}
   if(n.choices.length){showChoices(n);saveGame();return;}
-  seen.push(n);setLine(n);typeOut(n.caption?capText:textEl,n.text);saveGame();}
-function finish(){clearInterval(timer);(NODES[pos]&&NODES[pos].caption?capText:textEl).textContent=chars.join('');typing=false;pauseEl.hidden=false;
+  seen.push(n);setLine(n);(n.fx?typeFx:typeOut)(n.caption?capText:textEl,n.text);saveGame();}
+function finish(){clearInterval(timer);const fEl=(NODES[pos]&&NODES[pos].caption?capText:textEl);if(NODES[pos]&&NODES[pos].fx){fEl.innerHTML='';chars.forEach(ch=>{const sp=document.createElement('span');sp.className='fxc done'+(/[.…]/.test(ch)?' dot':'');sp.textContent=ch;fEl.appendChild(sp);});}else fEl.textContent=chars.join('');typing=false;pauseEl.hidden=false;
   if(autoOn)autoT=setTimeout(next,1400+chars.length*35);}
 function next(){clearTimeout(autoT);if(typing){finish();return;}if(!choice.hidden)return;
   const n=NODES[pos];if(!n){run(0);return;}
