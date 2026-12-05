@@ -1268,9 +1268,9 @@ function chk(o){const T=o.T,L=st.layers,cnt=(S,t)=>S.tops.filter(x=>x.t===t).len
 const extra=[...new Set(st.tops.map(t=>t.t))].some(t=>!tt.includes(t));
 return [L.length===T.layers.length&&T.layers.every((l,i)=>L[i].f===l.f&&L[i].s===l.s),!!L.length&&st.cream===T.cream,!!L.length&&st.deco===T.deco,tt.every(t=>cnt(st,t)===cnt(T,t))&&!extra,st.plate===T.plate];}
 function updOrder(){const o=queue[0],box=$('#ck-order');if(!o||box.hidden)return;const ok=chk(o);box.querySelectorAll('.o-l').forEach((el,k)=>{el.classList.toggle('ok',!!ok[k]);el.firstChild.textContent=ok[k]?'✓':'□';});}
-function renderOrder(){const o=queue[0],T=o.T,box=$('#ck-order'),SH={white:'생크림',pink:'딸기',choco:'초코',black:'블랙'};
-const fl=T.layers.map(l=>FLN[l.f]),same=fl.every(x=>x===fl[0]);const cnt=t=>T.tops.filter(x=>x.t===t).length,tt=[...new Set(T.tops.map(t=>t.t))];
-const lines=[`시트 · ${same?fl[0]:fl.join('/')} ${T.layers.length}단${T.layers[0].s==='heart'?' 하트':''}`,`크림 · ${T.cream?SH[T.cream]:'없음'}`,`테두리 · ${T.deco?SH[T.deco]:'없음'}`,'토핑 · '+tt.map(t=>`${TOPN[t]}×${cnt(t)}`).join(', '),`접시 · ${PLN[T.plate]}`];
+function renderOrder(){const o=queue[0],T=o.T,box=$('#ck-order');
+const LN=l=>(l.s==='heart'?'하트 ':'')+FLN[l.f],ls_=T.layers.map(LN),same=ls_.every(x=>x===ls_[0]);const cnt=t=>T.tops.filter(x=>x.t===t).length,tt=[...new Set(T.tops.map(t=>t.t))];
+const lines=[`시트 · ${same?ls_[0]+' ×'+T.layers.length+'단':'아래부터 '+ls_.join(' → ')}`,`크림 · ${T.cream?CRN[T.cream]:'크림 빼기'}`,`장식 · ${T.deco?DEN[T.deco]:'장식 빼기'}`,(tt.length?'토핑 · '+tt.map(t=>`${TOPN[t]} ${cnt(t)}개`).join(', '):'토핑 · 없음'),`접시 · ${PLN[T.plate]}`];
 box.innerHTML=`<p class="o-h"><span>ORDER</span><b>${won(o.price)}</b></p><canvas id="o-cake" width="128" height="112"></canvas>`+lines.map(t=>`<p class="o-l"><i>□</i><span>${t}</span></p>`).join('');box.hidden=false;cropTo($('#o-cake'),T);updOrder();}
 function showMode(){const b=bestGet(),open=b>=UNLOCK;$('#ck-best1').textContent=b?`최고 기록 ${b}점`:'아직 기록 없음';
 const m2=$('#ck-m2');m2.classList.toggle('lock',!open);$('#ck-lock2').textContent=open?`DAY ${ls(DAY_KEY)||1} · ${won(ls(MONEY_KEY))} · 손님 ${ls('lovegames-cake-served')}명`:`교실에서 ${UNLOCK}점 이상이면 열려요`;
