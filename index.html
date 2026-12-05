@@ -204,6 +204,44 @@
 .ck-preg::before{content:'';position:absolute;left:5px;right:5px;top:5px;height:9px;background:#bdf0c8}
 #cake.ord .ck-bubble{top:auto!important;bottom:38%!important}
 #cake.ord .ck-guest{right:22%!important;bottom:18%!important;height:44%!important;z-index:0!important}
+
+/* queue */
+.sh-guest.q1{left:20%!important;bottom:30%!important;height:46%!important;opacity:.55;filter:brightness(1.15) saturate(.7);z-index:1!important}
+.sh-guest.q2{left:80%!important;bottom:32%!important;height:40%!important;opacity:.4;filter:brightness(1.2) saturate(.6);z-index:1!important}
+.sh-guest.q0{z-index:2}
+.sh-guest[hidden]{display:none}
+/* kitchen split: counter slides left, workstation opens right */
+.ck-shop{transition:width .45s ease}
+#cake.kit .ck-shop{width:34%;right:auto}
+#cake.kit .sh-sign,#cake.kit .sh-win.w2,#cake.kit .sh-tbl,#cake.kit .sh-guest.q1,#cake.kit .sh-guest.q2,#cake.kit .sh-love,#cake.kit .sh-lsay,#cake.kit .sh-jar,#cake.kit .sh-box,#cake.kit .sh-say,#cake.kit .sh-go{display:none!important}
+#cake.kit .sh-guest.q0{left:56%!important;height:42%!important;bottom:13%!important}
+#cake.kit .sh-counter{height:20%!important}
+#cake.kit .sh-reg{left:8%!important}
+#cake.kit .sh-stat{position:fixed;display:none}
+#cake.kit .sh-win{display:none!important}
+#cake.ord:not(.kit) .ck-tray,#cake.ord:not(.kit) .ck-stage,#cake.ord:not(.kit) .ck-catbar{visibility:hidden}
+#cake.kit .ck-wrap{display:flex;left:34%!important;right:0;padding:12px 12px 10px!important;gap:8px!important;z-index:17;background:
+ linear-gradient(90deg,rgba(255,255,255,.5) 50%,transparent 50%) 0 0/32px 32px,linear-gradient(rgba(255,255,255,.5) 50%,transparent 50%) 0 0/32px 32px,#f7b8d0;
+ box-shadow:-6px 0 0 #fff,-9px 0 0 #e2408a;animation:kitin .45s ease both}
+@keyframes kitin{0%{transform:translateX(100%)}100%{transform:none}}
+#cake.kit .ck-catbar{gap:4px!important;padding:4px 6px!important}
+#cake.kit .ck-cb{width:46px!important;font-size:8.5px!important}
+#cake.kit .ck-cb canvas{width:28px!important;height:24px!important}
+#cake.kit .ck-love{width:96px!important;height:96px!important;left:0!important}
+#cake.kit .ck-bubble{left:6px!important;top:4px!important;bottom:auto!important;max-width:58%!important;font-size:9.5px!important}
+#cake.kit .ck-bubble::after{display:none!important}
+#cake.kit .ck-side{right:0!important;width:66px!important}
+#cake.kit .ck-timer{padding:2px 0!important}
+#cake.kit .ck-timer b{font-size:20px!important}
+#cake.kit .ck-sign,#cake.kit .ck-hint{display:none!important}
+#cake.kit .ck-stage::after{content:'';position:absolute;left:50%;top:64%;width:62%;height:46%;transform:translate(-50%,-50%);z-index:1;border-radius:14px;background:repeating-linear-gradient(0deg,#e6b98f 0 14px,#dcae84 14px 16px);box-shadow:0 0 0 5px #c9966a,0 6px 0 5px #a87850}
+/* order ticket in the counter area */
+#cake.kit .ck-order{position:absolute;left:1.2%!important;right:auto!important;top:10%!important;z-index:18!important;width:206px!important;padding:6px 8px 8px!important;font-size:9.5px!important;line-height:1.5!important;transform:rotate(-1.5deg);background:#fffaf2!important;border:0!important;border-image:none!important;box-shadow:0 0 0 2px #e2408a,3px 4px 0 2px rgba(120,40,80,.25)}
+#cake.kit .ck-order .o-h b{color:#e2408a}
+#o-cake{width:176px!important;height:154px!important}
+#cake.kit .ck-order .o-l i{width:12px;font-weight:700}
+#cake.kit .ck-order .o-l.ok span{text-decoration:line-through;text-decoration-color:rgba(226,64,138,.5)}
+#cake:not(.kit) #ck-order{display:none}
 </style>
 </head>
 <body>
@@ -590,6 +628,23 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 ================================================================ -->
 <section class="screen" id="cake">
 <div class="room"></div>
+<!-- 가게 카운터 -->
+<div class="ck-shop" id="ck-shop" hidden>
+<div class="sh-floor"></div>
+<div class="sh-win"></div>
+<div class="sh-win w2"></div>
+<div class="sh-tbl t1"><i></i></div><div class="sh-tbl t2"><i></i></div>
+<p class="sh-sign">♥ Love's Cake House ♥</p>
+<div class="sh-stat" id="sh-stat"></div>
+<img class="sh-guest q2" id="sh-g2" src="" alt="" hidden><img class="sh-guest q1" id="sh-g1" src="" alt="" hidden><img class="sh-guest q0" id="sh-g0" src="" alt="" hidden>
+<div class="sh-say" id="sh-say" hidden><p id="sh-txt"></p><canvas id="sh-cake" width="128" height="112"></canvas></div>
+<div class="sh-pay" id="sh-pay" hidden></div>
+<div class="sh-counter"><canvas id="sh-served" width="128" height="112" hidden></canvas><span class="sh-reg"><b>♥</b></span><span class="sh-jar j1"></span><span class="sh-jar j2"></span><span class="sh-jar j3"></span><span class="sh-box"></span></div>
+<img class="sh-love" data-face="minime" src="" alt="">
+<p class="sh-lsay" id="sh-lsay"></p>
+<button class="ck-btn main sh-go" id="sh-go" hidden>주문 받기 ▶</button>
+</div>
+<div class="ck-order" id="ck-order" hidden></div>
 <div class="ck-wrap">
 <div class="win ck-tray">
 <div class="ck-cat"><b id="ck-cat"></b></div>
@@ -600,7 +655,6 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <div class="ck-love"><div class="ph"><img data-face="minime" src="" alt=""><span class="ph-label"><b>LOVE</b></span></div></div>
 <p class="ck-bubble" id="ck-say"></p>
 <p class="ck-sign"><b>Bake a little</b>Love's Cake House</p>
-<div class="ck-order" id="ck-order" hidden></div>
 <img class="ck-guest" id="ck-guest" src="" alt="" hidden>
 <div class="ck-pass" id="ck-pass" hidden><img id="ck-pimg" src="" alt=""><span class="ck-preg"></span></div>
 <p class="ck-gsay" id="ck-gsay" hidden></p>
@@ -612,22 +666,6 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 </div>
 </div>
 <nav class="win ck-catbar" id="ck-cats"></nav>
-<!-- 가게 카운터 -->
-<div class="ck-shop" id="ck-shop" hidden>
-<div class="sh-floor"></div>
-<div class="sh-win"></div>
-<div class="sh-win w2"></div>
-<div class="sh-tbl t1"><i></i></div><div class="sh-tbl t2"><i></i></div>
-<p class="sh-sign">♥ Love's Cake House ♥</p>
-<div class="sh-stat" id="sh-stat"></div>
-<img class="sh-guest" id="sh-guest" src="" alt="">
-<div class="sh-say" id="sh-say" hidden><p id="sh-txt"></p><canvas id="sh-cake" width="128" height="112"></canvas></div>
-<div class="sh-pay" id="sh-pay" hidden></div>
-<div class="sh-counter"><canvas id="sh-served" width="128" height="112" hidden></canvas><span class="sh-reg"><b>♥</b></span><span class="sh-jar j1"></span><span class="sh-jar j2"></span><span class="sh-jar j3"></span><span class="sh-box"></span></div>
-<img class="sh-love" data-face="minime" src="" alt="">
-<p class="sh-lsay" id="sh-lsay"></p>
-<button class="ck-btn main sh-go" id="sh-go" hidden>주문 받기 ▶</button>
-</div>
 <!-- 모드 고르기 -->
 <div class="ck-intro" id="ck-mode" hidden>
 <div class="win ck-ibox">
@@ -647,7 +685,7 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <p class="ck-mtag" id="ck-oday">DAY 1</p>
 <p class="ck-mttl">러브의 케이크 가게, 영업 시작!</p>
 <p class="ck-msub">카운터에서 손님이 고른 케이크를 보고, 주방에서 똑같이 만들어 주세요.</p>
-<p class="ck-rule">하루에 손님 <b>3명</b>, 한 명당 <b>70초</b>.<br>사진이랑 비슷할수록 하트(돈)와 팁을 더 받아요.<br>날이 갈수록 케이크가 화려해져요.</p>
+<p class="ck-rule">영업 시간은 <b>2분</b>! 그동안 손님이 계속 줄을 서요.<br>케이크마다 가격이 있고, 사진이랑 비슷할수록 하트(돈)와 팁을 더 받아요.<br>날이 갈수록 케이크가 화려해져요.</p>
 <button class="ck-btn main ck-start" id="ck-ostart">▶ 가게 문 열기</button>
 </div>
 </div>
@@ -1168,7 +1206,7 @@ let m=0;T.layers.forEach((l,i)=>{if(L[i]&&L[i].f===l.f)m+=.75;if(L[i]&&L[i].s===
 sc+=st.cream===T.cream?12:0;sc+=st.deco===T.deco?12:0;sc+=st.plate===T.plate?8:0;
 const tt=[...new Set(T.tops.map(t=>t.t))];sc+=23*tt.reduce((a,t)=>a+Math.min(cnt(st,t),cnt(T,t))/Math.max(cnt(st,t),cnt(T,t)),0)/Math.max(1,tt.length);
 const extra=[...new Set(st.tops.map(t=>t.t))].filter(t=>!tt.includes(t)).length;sc-=extra*3;return Math.max(0,Math.min(100,Math.round(sc*100/95)));}
-function help(){const o=orders[oi];if(!o)return R(HURRY);const T=o.T,L=st.layers,cnt=(S,t)=>S.tops.filter(x=>x.t===t).length;
+function help(){const o=queue[0];if(!o)return R(HURRY);const T=o.T,L=st.layers,cnt=(S,t)=>S.tops.filter(x=>x.t===t).length;
 if(left<=15)return R(['손님 기다린다. 빨리빨리!','거의 다 됐어요~ …얼른 마무리해!','시간 없어. 완성 버튼 누를 준비!']);
 if(L.length!==T.layers.length)return `사진 봐 봐. ${T.layers.length}단이야.`;
 if(T.layers.some((l,i)=>L[i].f!==l.f||L[i].s!==l.s))return R(['시트 맛 다시 봐. 사진이랑 색이 달라.','층마다 시트 색 비교해 봐. 모양도.']);
@@ -1178,37 +1216,48 @@ const tt=[...new Set(T.tops.map(t=>t.t))],bad=tt.find(t=>cnt(st,t)!==cnt(T,t));i
 if([...new Set(st.tops.map(t=>t.t))].some(t=>!tt.includes(t)))return '사진에 없는 게 올라갔어. 손님은 알아챈다?';
 if(st.plate!==T.plate)return `접시! ${PLN[T.plate]}야.`;
 return R(['사진이랑 똑같아! 완성 눌러.','완벽. 이대로 내보내자.']);}
-function updOrder(){}
-function renderOrder(){const o=orders[oi],box=$('#ck-order');
-box.innerHTML=`<p class="o-h"><span>DAY ${day}</span><span>손님 ${oi+1}/${orders.length}</span></p><p class="o-ex">주문한 케이크</p><canvas id="o-cake" width="128" height="112"></canvas>`;box.hidden=false;renderState($('#o-cake'),o.T);}
+const DAYT=120;let queue=[],kitchen=false,dayOver=false;
+function chk(o){const T=o.T,L=st.layers,cnt=(S,t)=>S.tops.filter(x=>x.t===t).length,tt=[...new Set(T.tops.map(t=>t.t))];
+const extra=[...new Set(st.tops.map(t=>t.t))].some(t=>!tt.includes(t));
+return [L.length===T.layers.length&&T.layers.every((l,i)=>L[i].f===l.f&&L[i].s===l.s),!!L.length&&st.cream===T.cream,!!L.length&&st.deco===T.deco,tt.every(t=>cnt(st,t)===cnt(T,t))&&!extra,st.plate===T.plate];}
+function updOrder(){const o=queue[0],box=$('#ck-order');if(!o||box.hidden)return;const ok=chk(o);box.querySelectorAll('.o-l').forEach((el,k)=>{el.classList.toggle('ok',!!ok[k]);el.firstChild.textContent=ok[k]?'✓':'□';});}
+function renderOrder(){const o=queue[0],T=o.T,box=$('#ck-order'),SH={white:'생크림',pink:'딸기',choco:'초코',black:'블랙'};
+const fl=T.layers.map(l=>FLN[l.f]),same=fl.every(x=>x===fl[0]);const cnt=t=>T.tops.filter(x=>x.t===t).length,tt=[...new Set(T.tops.map(t=>t.t))];
+const lines=[`시트 · ${same?fl[0]:fl.join('/')} ${T.layers.length}단${T.layers[0].s==='heart'?' 하트':''}`,`크림 · ${T.cream?SH[T.cream]:'없음'}`,`테두리 · ${T.deco?SH[T.deco]:'없음'}`,'토핑 · '+tt.map(t=>`${TOPN[t]}×${cnt(t)}`).join(', '),`접시 · ${PLN[T.plate]}`];
+box.innerHTML=`<p class="o-h"><span>ORDER</span><b>${won(o.price)}</b></p><canvas id="o-cake" width="128" height="112"></canvas>`+lines.map(t=>`<p class="o-l"><i>□</i><span>${t}</span></p>`).join('');box.hidden=false;renderState($('#o-cake'),T);updOrder();}
 function showMode(){const b=bestGet(),open=b>=UNLOCK;$('#ck-best1').textContent=b?`최고 기록 ${b}점`:'아직 기록 없음';
 const m2=$('#ck-m2');m2.classList.toggle('lock',!open);$('#ck-lock2').textContent=open?`DAY ${ls(DAY_KEY)||1} · ${won(ls(MONEY_KEY))}`:`교실에서 ${UNLOCK}점 이상이면 열려요`;
-$$('#ck-mode .ck-ilove').forEach(i=>i.src=FACE.minime||'');['#ck-intro','#ck-ointro','#ck-judge'].forEach(x=>$(x).hidden=true);$('#ck-shop').hidden=true;$('#ck-mode').hidden=false;}
-function enterShop(){mode=2;$('#cake').classList.add('ord');day=ls(DAY_KEY)||1;earn=0;orders=[...GUEST].sort(()=>Math.random()-.5).map(mkOrder);oi=0;oScores=[];
+$$('#ck-mode .ck-ilove').forEach(i=>i.src=FACE.minime||'');['#ck-intro','#ck-ointro','#ck-judge'].forEach(x=>$(x).hidden=true);shopOff();$('#ck-mode').hidden=false;}
+function shopOff(){$('#ck-shop').hidden=true;$('#cake').classList.remove('kit','ord');kitchen=false;}
+function newGuest(){const inQ=queue.map(o=>o.G.id);const pool=GUEST.filter(g=>!inQ.includes(g.id));return mkOrder((pool.length?pool:GUEST)[Math.random()*(pool.length||GUEST.length)|0]);}
+function enterShop(){mode=2;$('#cake').classList.add('ord');day=ls(DAY_KEY)||1;earn=0;oScores=[];queue=[];dayOver=false;
 $('#ck-oday').textContent=`DAY ${day}`;$$('#ck-ointro .ck-ilove').forEach(i=>i.src=FACE.minime||'');['#ck-mode','#ck-judge','#ck-intro'].forEach(x=>$(x).hidden=true);$('#ck-ointro').hidden=false;}
 $$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{const m=+b.dataset.mode;if(m===2&&bestGet()<UNLOCK){SFX.buzz();say(`교실에서 ${UNLOCK}점부터. 손님한테 연습작 줄 순 없잖아.`);return;}
-SFX.pick();$('#ck-mode').hidden=true;if(m===1){mode=1;$('#cake').classList.remove('ord');$('#ck-order').hidden=true;$('#ck-shop').hidden=true;$('#ck-intro').hidden=false;}else enterShop();}));
+SFX.pick();$('#ck-mode').hidden=true;if(m===1){mode=1;shopOff();$('#ck-order').hidden=true;$('#ck-intro').hidden=false;}else enterShop();}));
 // ----- counter (shop) -----
 let shT=null;function shSay(t,el='#sh-txt'){const b=$(el),ch=Array.from(t);let k=0;b.textContent='';clearInterval(shT);shT=setInterval(()=>{k++;b.textContent=ch.slice(0,k).join('');if(k%2&&ch[k-1]!==' ')SFX.blip();if(k>=ch.length)clearInterval(shT);},34);}
-function shStat(){$('#sh-stat').innerHTML=`<b>DAY ${day}</b><span>손님 ${Math.min(oi+1,orders.length)}/${orders.length}</span><span>오늘 ${won(earn)}</span>`;}
+function shStat(){$('#sh-stat').innerHTML=`<b>DAY ${day}</b><span>⏱ ${Math.floor(Math.max(0,left)/60)}:${String(Math.max(0,left)%60).padStart(2,'0')}</span><span>오늘 ${won(earn)}</span>`;}
 const ASK={1:['이거.','이걸로.','...이거 줘.'],2:['저... 이거 주세요...!','저기, 이거... 부탁드려도 될까요?'],3:['이거 주세요.','이걸로 주세요.']};
-function showCounter(){const o=orders[oi];shopPhase='order';running=false;$('#ck-order').hidden=true;['#ck-judge','#ck-write'].forEach(x=>$(x).hidden=true);
-const sh=$('#ck-shop');sh.hidden=false;sh.classList.remove('served');shStat();$('#sh-served').hidden=true;$('#sh-pay').hidden=true;
-const gi=$('#sh-guest');gi.src=o.G.img;gi.classList.remove('in');void gi.offsetWidth;gi.classList.add('in');
+function drawQueue(){[0,1,2].forEach(k=>{const im=$('#sh-g'+k),o=queue[k];if(!o){im.hidden=true;return;}im.hidden=false;if(im.getAttribute('src')!==o.G.img)im.src=o.G.img;});}
+function showCounter(){const o=queue[0];shopPhase='order';kitchen=false;$('#cake').classList.remove('kit');$('#ck-order').hidden=true;['#ck-judge','#ck-write'].forEach(x=>$(x).hidden=true);
+const sh=$('#ck-shop');sh.hidden=false;sh.classList.remove('served');shStat();$('#sh-served').hidden=true;$('#sh-pay').hidden=true;drawQueue();
+const gi=$('#sh-g0');gi.classList.remove('in');void gi.offsetWidth;gi.classList.add('in');
 $('#sh-say').hidden=true;$('#sh-go').hidden=true;shSay(o.G.lv,'#sh-lsay');SFX.chime();
-setTimeout(()=>{$('#sh-say').hidden=false;$('#sh-cake').hidden=false;renderState($('#sh-cake'),o.T);shSay(R(ASK[o.G.id]));$('#sh-go').textContent='주문 받기 ▶';$('#sh-go').hidden=false;},800);}
-function toKitchen(){$('#ck-shop').hidden=true;{const gi=$('#ck-guest');gi.src=orders[oi].G.img;gi.hidden=false;gi.classList.remove('in');void gi.offsetWidth;gi.classList.add('in');}st=blank();hist=[];held=null;done=false;left=OT;decoP=1;cat=-1;sprinkleMode=false;$('#c-time').textContent=left;
-$('#c-time').parentNode.classList.remove('hurry');cv.classList.remove('placing');renderTray();renderOrder();draw();running=true;SFX.swoosh();say(R(['주방 왔다. 사진 보면서 똑같이!','오른쪽 위 사진, 그게 손님이 원하는 거야.','좋아, 만들어 보자. 내가 옆에서 볼게.']));}
-function serve(){$('#ck-pass').hidden=true;$('#ck-guest').hidden=true;const o=orders[oi],sc=oScore(o);oScores.push(sc);const pay=Math.round(o.price*sc/100),tip=sc>=90?300:sc>=75?120:0;earn+=pay+tip;
-const sh=$('#ck-shop');sh.hidden=false;sh.classList.add('served');shopPhase='served';shStat();$('#ck-order').hidden=true;
+setTimeout(()=>{if(shopPhase!=='order')return;$('#sh-say').hidden=false;$('#sh-cake').hidden=false;renderState($('#sh-cake'),o.T);shSay(R(ASK[o.G.id]));$('#sh-go').textContent='주문 받기 ▶';$('#sh-go').hidden=false;},700);}
+function toKitchen(){shopPhase='kitchen';kitchen=true;$('#cake').classList.add('kit');$('#sh-say').hidden=true;$('#sh-go').hidden=true;$('#sh-lsay').textContent='';
+st=blank();hist=[];held=null;done=false;decoP=1;cat=-1;sprinkleMode=false;cv.classList.remove('placing');renderTray();renderOrder();draw();SFX.swoosh();
+say(R(['주문서 체크하면서 만들자.','사진 크게 봐. 그대로!','좋아, 내가 옆에서 볼게.']));}
+function serve(){const o=queue[0],sc=oScore(o);oScores.push(sc);const pay=Math.round(o.price*sc/100),tip=sc>=90?Math.round(o.price*.25):sc>=75?Math.round(o.price*.1):0;earn+=pay+tip;
+kitchen=false;$('#cake').classList.remove('kit');const sh=$('#ck-shop');sh.hidden=false;sh.classList.add('served');shopPhase='served';shStat();$('#ck-order').hidden=true;
 $('#sh-cake').hidden=true;const sv=$('#sh-served');sv.hidden=false;renderState(sv,st);
 const re=sc>=80?o.G.hi:sc>=45?o.G.mid:o.G.lo;$('#sh-say').hidden=false;shSay(re);
 const pool=OLINES.find(x=>sc>=x[0])[1];setTimeout(()=>shSay(R(pool),'#sh-lsay'),500);
 const pe=$('#sh-pay');pe.innerHTML=`<b>${'★'.repeat(Math.round(sc/20))}${'☆'.repeat(5-Math.round(sc/20))} ${sc}점</b><span>${won(pay)}${tip?` + 팁 ${won(tip)}`:''}</span>`;pe.hidden=false;pe.classList.remove('in');void pe.offsetWidth;pe.classList.add('in');
-SFX.result(sc>=80?'s':sc>=50?'a':'b');$('#sh-go').textContent=oi>=orders.length-1?'정산하기 ▶':'다음 손님 ▶';$('#sh-go').hidden=false;}
+SFX.result(sc>=80?'s':sc>=50?'a':'b');$('#sh-go').textContent=left<=0?'정산하기 ▶':'다음 손님 ▶';$('#sh-go').hidden=false;running=left>0;}
+function endDay(){dayOver=true;running=false;shopPhase='';shopOff();if(!oScores.length)oScores.push(0);showDay();}
 $('#sh-go').addEventListener('click',()=>{if(shopPhase==='order'){toKitchen();return;}
-if(shopPhase==='served'){if(oi<orders.length-1){oi++;showCounter();}else{oi++;$('#ck-shop').hidden=true;showDay();}}});
-$('#ck-ostart').addEventListener('click',()=>{audio();SFX.jingle();$('#ck-ointro').hidden=true;showCounter();});
+if(shopPhase==='served'){if(left<=0){endDay();return;}queue.shift();queue.push(newGuest());showCounter();}});
+$('#ck-ostart').addEventListener('click',()=>{audio();SFX.jingle();$('#ck-ointro').hidden=true;queue=[newGuest()];queue.push(newGuest());queue.push(newGuest());left=DAYT;$('#c-time').textContent=left;running=true;done=false;showCounter();});
 // ----- writer -----
 let wv=null,wcol='#5a3424',wdraw=null,wasRun=false;const wc=$('#ck-wcv'),wx=wc.getContext('2d');
 const PENS=['#5a3424','#ffffff','#e2408a','#2b2329'];
@@ -1276,7 +1325,7 @@ $('.ck-to').hidden=false;$('[data-ck=save]').hidden=false;$('#ck-stars').textCon
 $('#ck-jsay').textContent=(nm&&sc?`${nm}에게 줄 케이크? `:'')+pool[Math.random()*pool.length|0];
 $('#ck-mini-img').src=FACE.minime||'';
 $('#ck-judge').hidden=false;SFX.result(tier);say('채점 들어간다…');}
-function tick(){if(!running||cur!=='cake')return;left--;$('#c-time').textContent=left;
+function tick(){if(!running||cur!=='cake')return;left--;$('#c-time').textContent=left;if(mode===2){shStat();if(left<=0){SFX.buzz();running=false;if(kitchen&&!done){say('영업 끝! 이것만 내보내자.');judge();}else if(shopPhase==='order'){endDay();}else if(shopPhase==='served'){$('#sh-go').textContent='정산하기 ▶';}return;}if(left===30)say('30초 남았어! 마지막 손님일지도.');if(kitchen&&Date.now()-lastSay>6500)say(help());if(left<=10)SFX.tick(left<=3);return;}
 $('#c-time').parentNode.classList.toggle('hurry',left<=10);
 if(left<=10&&left>0)SFX.tick(left<=3);if(left===0)SFX.buzz();
 if(left===10)say('10초! 마지막 손질!');
