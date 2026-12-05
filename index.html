@@ -253,6 +253,7 @@
 .sh-say p{font-size:13px!important;line-height:1.5!important;font-weight:700;color:#2b1d26!important;margin-bottom:6px!important}
 .ck-shop.served .sh-say{width:auto!important;max-width:260px}
 .ck-mini2{display:flex;gap:4px}.ck-mini2 .ck-btn{flex:1;font-size:8.5px!important;padding:2px 0!important;white-space:nowrap}
+.ck-undo{width:100%;font-size:10px!important;padding:3px 0!important}
 </style>
 </head>
 <body>
@@ -674,7 +675,7 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <div class="ck-side">
 <div class="ck-timer"><span>TIME</span><b id="c-time">60</b></div>
 <button class="ck-done" data-ck="done">완성!</button>
-<div class="ck-mini2"><button class="ck-btn" data-ck="undo">↶ 취소</button><button class="ck-btn" data-ck="wipe">처음부터</button></div>
+<button class="ck-btn ck-undo" data-ck="undo">◀ 뒤로가기</button>
 </div>
 </div>
 <nav class="win ck-catbar" id="ck-cats"></nav>
@@ -1062,13 +1063,13 @@ cookie:['.ccccc.', 'cccDccC', 'cDcccDc', 'ccccccc', 'CcDcccC', '.CCCCC.'],hcooki
 const ITEMS=[
 {cat:'시트',list:[
 {n:'바닐라',k:'layer',f:'vanilla',s:'round'},{n:'초코',k:'layer',f:'choco',s:'round'},{n:'딸기',k:'layer',f:'berry',s:'round'},
-{n:'블랙',k:'layer',f:'black',s:'round'},{n:'하트 바닐라',k:'layer',f:'vanilla',s:'heart'},{n:'하트 초코',k:'layer',f:'choco',s:'heart'},{n:'하트 딸기',k:'layer',f:'berry',s:'heart'},{n:'하트 블랙',k:'layer',f:'black',s:'heart'},{n:'맨 위 시트 빼기',k:'tool',a:'layer'}]},
+{n:'블랙',k:'layer',f:'black',s:'round'},{n:'하트 바닐라',k:'layer',f:'vanilla',s:'heart'},{n:'하트 초코',k:'layer',f:'choco',s:'heart'},{n:'하트 딸기',k:'layer',f:'berry',s:'heart'},{n:'하트 블랙',k:'layer',f:'black',s:'heart'}]},
 {cat:'크림',list:[{n:'생크림',k:'cream',c:'white'},{n:'딸기 크림',k:'cream',c:'pink'},{n:'초코 크림',k:'cream',c:'choco'},{n:'블랙 크림',k:'cream',c:'black'},{n:'크림 빼기',k:'cream',c:''}]},
 {cat:'장식',list:[{n:'생크림 테두리',k:'deco',c:'white'},{n:'딸기 테두리',k:'deco',c:'pink'},{n:'초코 테두리',k:'deco',c:'choco'},{n:'블랙 테두리',k:'deco',c:'black'},{n:'장식 빼기',k:'deco',c:''}]},
-{cat:'과일',list:[{n:'딸기',k:'top',t:'strawberry'},{n:'체리',k:'top',t:'cherry'},{n:'블루베리',k:'top',t:'blueberry'},{n:'오렌지',k:'top',t:'orange'},{n:'키위',k:'top',t:'kiwi'},{n:'하나 빼기',k:'tool',a:'erase'},{n:'과일 다 빼기',k:'tool',a:'clr'}]},
-{cat:'과자',list:[{n:'초코칩 쿠키',k:'top',t:'cookie'},{n:'하트 쿠키',k:'top',t:'hcookie'},{n:'딸기 마카롱',k:'top',t:'macaron'},{n:'민트 마카롱',k:'top',t:'mmacaron'},{n:'초코 쿠키',k:'top',t:'ccookie'},{n:'초코 막대',k:'top',t:'pocky'},{n:'딸기 막대',k:'top',t:'spocky'},{n:'웨하스',k:'top',t:'wafer'},{n:'하나 빼기',k:'tool',a:'erase'},{n:'과자 다 빼기',k:'tool',a:'clr'}]},
-{cat:'토핑',list:[{n:'하트',k:'top',t:'heart'},{n:'블랙 하트',k:'top',t:'bheart'},{n:'리본',k:'top',t:'ribbon'},{n:'초',k:'top',t:'candle'},{n:'긴 초',k:'top',t:'lcandle'},{n:'별',k:'top',t:'star'},{n:'스프링클',k:'top',t:'sprk'},{n:'하나 빼기',k:'tool',a:'erase'},{n:'토핑 다 빼기',k:'tool',a:'clr'}]},
-{cat:'글씨',list:[{n:'초코펜',k:'pen',c:'#5a3424'},{n:'화이트펜',k:'pen',c:'#ffffff'},{n:'핑크펜',k:'pen',c:'#e2408a'},{n:'블랙펜',k:'pen',c:'#2b2329'},{n:'글씨 지우기',k:'tool',a:'pen'}]},
+{cat:'과일',list:[{n:'딸기',k:'top',t:'strawberry'},{n:'체리',k:'top',t:'cherry'},{n:'블루베리',k:'top',t:'blueberry'},{n:'오렌지',k:'top',t:'orange'},{n:'키위',k:'top',t:'kiwi'}]},
+{cat:'과자',list:[{n:'초코칩 쿠키',k:'top',t:'cookie'},{n:'하트 쿠키',k:'top',t:'hcookie'},{n:'딸기 마카롱',k:'top',t:'macaron'},{n:'민트 마카롱',k:'top',t:'mmacaron'},{n:'초코 쿠키',k:'top',t:'ccookie'},{n:'초코 막대',k:'top',t:'pocky'},{n:'딸기 막대',k:'top',t:'spocky'},{n:'웨하스',k:'top',t:'wafer'}]},
+{cat:'토핑',list:[{n:'하트',k:'top',t:'heart'},{n:'블랙 하트',k:'top',t:'bheart'},{n:'리본',k:'top',t:'ribbon'},{n:'초',k:'top',t:'candle'},{n:'긴 초',k:'top',t:'lcandle'},{n:'별',k:'top',t:'star'},{n:'스프링클',k:'top',t:'sprk'}]},
+{cat:'글씨',list:[{n:'초코펜',k:'pen',c:'#5a3424'},{n:'화이트펜',k:'pen',c:'#ffffff'},{n:'핑크펜',k:'pen',c:'#e2408a'},{n:'블랙펜',k:'pen',c:'#2b2329'}]},
 {cat:'접시',list:[{n:'핑크 접시',k:'plate',p:'pink'},{n:'레이스 접시',k:'plate',p:'lace'},{n:'블랙 벨벳',k:'plate',p:'velvet'},{n:'유리 스탠드',k:'plate',p:'glass'}]}
 ];
 const blank=()=>({layers:[],tops:[],cream:'',deco:'',plate:'pink',pen:[]});
@@ -1385,7 +1386,7 @@ $('#ck-judge').hidden=true;$('#c-time').textContent=left;$('#c-time').parentNode
 renderTray();draw();clearInterval(sayT);$('#ck-say').textContent='';}
 function save(){const S=6,W=128*S,H=140*S,out=document.createElement('canvas');out.width=W;out.height=H;const o=out.getContext('2d');o.fillStyle='#ffeaf3';o.fillRect(0,0,W,H);o.fillStyle='rgba(255,255,255,.9)';const G=72,r=12;for(let y=-G;y<H+G;y+=G)for(let x=-G;x<W+G;x+=G){[[0,0],[G/2,G/2]].forEach(([dx,dy])=>{o.beginPath();o.arc(x+dx,y+dy,r,0,Math.PI*2);o.fill();});}o.imageSmoothingEnabled=false;const tmp=document.createElement('canvas');tmp.width=128;tmp.height=112;draw(tmp.getContext('2d'),1);o.drawImage(tmp,0,6*S,128*S,112*S);const nm=($('#ck-to').value||'').trim();o.textAlign='center';o.font=`${8*S}px Galmuri11, monospace`;const txt=nm?`To. ${nm} ♥`:'For you ♥';o.lineWidth=S*1.4;o.strokeStyle='#ffffff';o.strokeText(txt,64*S,132*S);o.fillStyle='#e2408a';o.fillText(txt,64*S,132*S);const a=document.createElement('a');a.download=(nm?'cake-to-'+nm.replace(/[\\/:*?"<>|]/g,''):'cake')+'.png';a.href=out.toDataURL('image/png');a.click();}
 $$('[data-ck]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.ck;
-if(k==='undo'){if(done)return;if(!hist.length)return say('더 취소할 게 없어요');st=JSON.parse(hist.pop());decoP=1;draw();say('하나 취소했어요');}
+if(k==='undo'){if(done)return;if(!hist.length)return say('더 돌아갈 게 없어.');st=JSON.parse(hist.pop());decoP=1;held=null;cv.classList.remove('placing');renderTray();draw();SFX.remove();say('한 단계 뒤로 갔어.');}
 if(k==='again'){if(mode===2){const J=$('#ck-judge');delete J.dataset.day;enterShop();}else newGame(1);}
 if(k==='stage2'&&$('#ck-judge').dataset.day){delete $('#ck-judge').dataset.day;$('#ck-judge').hidden=true;SFX.pick();showMode();return;}
 if(k==='stage2'){if(bestGet()<UNLOCK){SFX.buzz();return say(`${UNLOCK}점 넘으면 가게 보는 거 도와줄게.`);}$('#ck-judge').hidden=true;enterShop();return;}
