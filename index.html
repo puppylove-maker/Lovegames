@@ -155,7 +155,7 @@
 .sh-pay[hidden]{display:none}
 .sh-pay b{color:#e2408a}
 .sh-pay.in{animation:minipop .45s cubic-bezier(.3,1.6,.5,1) both}
-.ck-shop.served .sh-pay{top:auto;bottom:40%;left:calc(50% + 150px)}
+.ck-shop.served .sh-pay{top:auto;bottom:15%;left:auto;right:3%;transform:none}
 .sh-go{position:absolute;right:3%;bottom:5%;z-index:8;font-size:12px!important;padding:4px 14px!important}
 .sh-go[hidden]{display:none}
 .ck-order .o-ex{margin:2px 0;font-size:9px;color:#7a5566}
@@ -206,17 +206,17 @@
 #cake.ord .ck-guest{right:22%!important;bottom:18%!important;height:44%!important;z-index:0!important}
 
 /* queue */
-.sh-guest.q1{left:20%!important;bottom:30%!important;height:46%!important;opacity:.55;filter:brightness(1.15) saturate(.7);z-index:1!important}
-.sh-guest.q2{left:80%!important;bottom:32%!important;height:40%!important;opacity:.4;filter:brightness(1.2) saturate(.6);z-index:1!important}
+.sh-guest.q1{left:20%!important;bottom:30%!important;height:46%!important;z-index:1!important}
+.sh-guest.q2{left:80%!important;bottom:32%!important;height:40%!important;z-index:1!important}
 .sh-guest.q0{z-index:2}
 .sh-guest[hidden]{display:none}
 /* kitchen split: counter slides left, workstation opens right */
 .ck-shop{transition:width .45s ease}
 #cake.kit .ck-shop{width:34%;right:auto}
 #cake.kit .sh-sign,#cake.kit .sh-win.w2,#cake.kit .sh-tbl,#cake.kit .sh-guest.q1,#cake.kit .sh-guest.q2,#cake.kit .sh-love,#cake.kit .sh-lsay,#cake.kit .sh-jar,#cake.kit .sh-box,#cake.kit .sh-say,#cake.kit .sh-go{display:none!important}
-#cake.kit .sh-guest.q0{left:56%!important;height:42%!important;bottom:13%!important}
-#cake.kit .sh-counter{height:20%!important}
-#cake.kit .sh-reg{left:8%!important}
+#cake.kit .sh-guest.q0{left:58%!important;height:40%!important;bottom:4%!important}
+#cake.kit .sh-counter{height:11%!important}
+#cake.kit .sh-reg{left:6%!important;top:-34px!important;width:56px!important;height:36px!important}
 #cake.kit .sh-stat{position:fixed;display:none}
 #cake.kit .sh-win{display:none!important}
 #cake.ord:not(.kit) .ck-tray,#cake.ord:not(.kit) .ck-stage,#cake.ord:not(.kit) .ck-catbar{visibility:hidden}
@@ -236,12 +236,17 @@
 #cake.kit .ck-sign,#cake.kit .ck-hint{display:none!important}
 #cake.kit .ck-stage::after{content:'';position:absolute;left:50%;top:64%;width:62%;height:46%;transform:translate(-50%,-50%);z-index:1;border-radius:14px;background:repeating-linear-gradient(0deg,#e6b98f 0 14px,#dcae84 14px 16px);box-shadow:0 0 0 5px #c9966a,0 6px 0 5px #a87850}
 /* order ticket in the counter area */
-#cake.kit .ck-order{position:absolute;left:1.2%!important;right:auto!important;top:10%!important;z-index:18!important;width:206px!important;padding:6px 8px 8px!important;font-size:9.5px!important;line-height:1.5!important;transform:rotate(-1.5deg);background:#fffaf2!important;border:0!important;border-image:none!important;box-shadow:0 0 0 2px #e2408a,3px 4px 0 2px rgba(120,40,80,.25)}
+#cake.kit .ck-order{position:absolute;left:1.2%!important;right:auto!important;top:9%!important;z-index:18!important;width:206px!important;padding:6px 8px 8px!important;font-size:9.5px!important;line-height:1.5!important;transform:rotate(-1.5deg);background:#fffaf2!important;border:0!important;border-image:none!important;box-shadow:0 0 0 2px #e2408a,3px 4px 0 2px rgba(120,40,80,.25)}
 #cake.kit .ck-order .o-h b{color:#e2408a}
-#o-cake{width:176px!important;height:154px!important}
+#o-cake{width:146px!important;height:128px!important}
 #cake.kit .ck-order .o-l i{width:12px;font-weight:700}
 #cake.kit .ck-order .o-l.ok span{text-decoration:line-through;text-decoration-color:rgba(226,64,138,.5)}
 #cake:not(.kit) #ck-order{display:none}
+.sh-qw{display:block}
+.sh-qw[hidden]{display:none!important}
+.sh-qw img{display:block;height:100%;width:auto;image-rendering:pixelated}
+.sh-qw i{position:absolute;inset:0;background:#f7a6c8;opacity:.55;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.sh-qw.q2 i{opacity:.68}
 </style>
 </head>
 <body>
@@ -636,7 +641,7 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <div class="sh-tbl t1"><i></i></div><div class="sh-tbl t2"><i></i></div>
 <p class="sh-sign">♥ Love's Cake House ♥</p>
 <div class="sh-stat" id="sh-stat"></div>
-<img class="sh-guest q2" id="sh-g2" src="" alt="" hidden><img class="sh-guest q1" id="sh-g1" src="" alt="" hidden><img class="sh-guest q0" id="sh-g0" src="" alt="" hidden>
+<span class="sh-guest sh-qw q2" id="sh-w2" hidden><img id="sh-g2" src="" alt=""><i></i></span><span class="sh-guest sh-qw q1" id="sh-w1" hidden><img id="sh-g1" src="" alt=""><i></i></span><img class="sh-guest q0" id="sh-g0" src="" alt="" hidden>
 <div class="sh-say" id="sh-say" hidden><p id="sh-txt"></p><canvas id="sh-cake" width="128" height="112"></canvas></div>
 <div class="sh-pay" id="sh-pay" hidden></div>
 <div class="sh-counter"><canvas id="sh-served" width="128" height="112" hidden></canvas><span class="sh-reg"><b>♥</b></span><span class="sh-jar j1"></span><span class="sh-jar j2"></span><span class="sh-jar j3"></span><span class="sh-box"></span></div>
@@ -1244,7 +1249,7 @@ SFX.pick();$('#ck-mode').hidden=true;if(m===1){mode=1;shopOff();$('#ck-order').h
 let shT=null;function shSay(t,el='#sh-txt'){const b=$(el),ch=Array.from(t);let k=0;b.textContent='';clearInterval(shT);shT=setInterval(()=>{k++;b.textContent=ch.slice(0,k).join('');if(k%2&&ch[k-1]!==' ')SFX.blip();if(k>=ch.length)clearInterval(shT);},34);}
 function shStat(){$('#sh-stat').innerHTML=`<b>DAY ${day}</b><span>⏱ ${Math.floor(Math.max(0,left)/60)}:${String(Math.max(0,left)%60).padStart(2,'0')}</span><span>오늘 ${won(earn)}</span>`;}
 const ASK={1:['이거.','이걸로.','...이거 줘.'],2:['저... 이거 주세요...!','저기, 이거... 부탁드려도 될까요?'],3:['이거 주세요.','이걸로 주세요.'],4:['안녕하세요! 음, 이거... 아니, 이거? 이걸로 할게요!','와, 다 예쁘다... 고민되는데... 이거 주세요!'],5:['음... 이거, 주세요.','어, 저... 이걸로요.'],6:['이거 하나 주세요.','이걸로 부탁드려요. 사진이랑 똑같이요.'],7:['저기, 그러니까... 이거... 주세요...','그러니까... 이걸로... 괜찮을까요...?'],8:['이거요! 딱 이거 아니면 안 돼요~','이거 주세요. 똑같이요, 완전 똑같이!'],9:['우와 다 맛있겠다! 이거 주세요 ㅎㅎ','헐 이거 너무 예뻐요! 이걸로 할게요!']};
-function drawQueue(){[0,1,2].forEach(k=>{const im=$('#sh-g'+k),o=queue[k];if(!o){im.hidden=true;return;}im.hidden=false;if(im.getAttribute('src')!==o.G.img)im.src=o.G.img;});}
+function drawQueue(){[0,1,2].forEach(k=>{const im=$('#sh-g'+k),o=queue[k],w=k?$('#sh-w'+k):im;if(!o){w.hidden=true;return;}w.hidden=false;if(im.getAttribute('src')!==o.G.img)im.src=o.G.img;if(k){const t=w.querySelector('i');t.style.webkitMaskImage=t.style.maskImage=`url(${o.G.img})`;}});}
 function showCounter(){const o=queue[0];shopPhase='order';kitchen=false;$('#cake').classList.remove('kit');$('#ck-order').hidden=true;['#ck-judge','#ck-write'].forEach(x=>$(x).hidden=true);
 const sh=$('#ck-shop');sh.hidden=false;sh.classList.remove('served');shStat();$('#sh-served').hidden=true;$('#sh-pay').hidden=true;drawQueue();
 const gi=$('#sh-g0');gi.classList.remove('in');void gi.offsetWidth;gi.classList.add('in');
