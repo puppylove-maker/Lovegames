@@ -260,6 +260,8 @@
 .ck-byelove{display:block;width:130px;height:130px;margin:-70px auto 4px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(226,64,138,.3))}
 .ck-byetxt{min-height:40px;margin:8px 0 6px;font-size:14px;line-height:1.5;color:#e2408a}
 .ck-byesub{margin:0 0 12px;font-size:10px;color:#7a5566}
+.ck-ofresh{display:block;margin:8px auto 0!important;font-size:10px!important}
+.ck-ofresh[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -707,6 +709,7 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <p class="ck-msub">카운터에서 손님이 고른 케이크를 보고, 주방에서 똑같이 만들어 주세요.</p>
 <p class="ck-rule">영업 시간은 <b>3분</b>! 그동안 손님이 계속 줄을 서요.<br>케이크마다 가격이 있고, 사진이랑 비슷할수록 하트(돈)와 팁을 더 받아요.<br>날이 갈수록 케이크가 화려해져요.</p>
 <button class="ck-btn main ck-start" id="ck-ostart">▶ 가게 문 열기</button>
+<button class="ck-btn ck-start ck-ofresh" id="ck-ofresh" hidden>처음부터 하기</button>
 </div>
 </div>
 <!-- 글씨 쓰기 (확대) -->
@@ -1287,7 +1290,7 @@ $$('#ck-mode .ck-ilove').forEach(i=>i.src=FACE.minime||'');['#ck-intro','#ck-oin
 function shopOff(){$('#ck-shop').hidden=true;$('#cake').classList.remove('kit','ord');kitchen=false;}
 function newGuest(){const inQ=queue.map(o=>o.G.id);if(!inQ.includes(1)&&Math.random()<.55)return mkOrder(GUEST[0]);const pool=GUEST.filter(g=>!inQ.includes(g.id)&&g.id!==1);return mkOrder(pool[Math.random()*pool.length|0]);}
 function enterShop(){mode=2;$('#cake').classList.add('ord');day=ls(DAY_KEY)||1;earn=0;oScores=[];queue=[];dayOver=false;
-$('#ck-oday').textContent=`DAY ${day}`;$$('#ck-ointro .ck-ilove').forEach(i=>i.src=FACE.minime||'');['#ck-mode','#ck-judge','#ck-intro'].forEach(x=>$(x).hidden=true);$('#ck-ointro').hidden=false;}
+$('#ck-oday').textContent=`DAY ${day}`;{const has=day>1||ls(MONEY_KEY)>0,f=$('#ck-ofresh');f.hidden=!has;delete f.dataset.ask;f.textContent='처음부터 하기 (기록 초기화)';$('#ck-ostart').textContent=has?`▶ 이어서 하기 · DAY ${day} · ${won(ls(MONEY_KEY))}`:'▶ 가게 문 열기';}$$('#ck-ointro .ck-ilove').forEach(i=>i.src=FACE.minime||'');['#ck-mode','#ck-judge','#ck-intro'].forEach(x=>$(x).hidden=true);$('#ck-ointro').hidden=false;}
 $$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{const m=+b.dataset.mode;if(m===2&&bestGet()<UNLOCK){SFX.buzz();say(`교실에서 ${UNLOCK}점부터. 손님한테 연습작 줄 순 없잖아.`);return;}
 SFX.pick();$('#ck-mode').hidden=true;if(m===1){mode=1;shopOff();$('#ck-order').hidden=true;$('#ck-intro').hidden=false;}else enterShop();}));
 // ----- counter (shop) -----
@@ -1314,6 +1317,8 @@ SFX.result(sc>=80?'s':sc>=50?'a':'b');$('#sh-go').textContent=left<=0?'정산하
 function endDay(){dayOver=true;running=false;shopPhase='';shopOff();if(!oScores.length)oScores.push(0);showDay();}
 $('#sh-go').addEventListener('click',()=>{if(shopPhase==='order'){toKitchen();return;}
 if(shopPhase==='served'){if(left<=0){endDay();return;}queue.shift();queue.push(newGuest());showCounter();}});
+$('#ck-ofresh').addEventListener('click',()=>{const f=$('#ck-ofresh');if(!f.dataset.ask){f.dataset.ask='1';f.textContent='정말 처음부터? 한 번 더 누르면 초기화';SFX.buzz();return;}
+['lovegames-cake-money','lovegames-cake-day','lovegames-cake-served','lovegames-cake-bestday'].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});day=1;$('#ck-oday').textContent='DAY 1';f.hidden=true;$('#ck-ostart').textContent='▶ 가게 문 열기';SFX.pick();say('좋아, 처음부터 다시 시작하자.');});
 $('#ck-ostart').addEventListener('click',()=>{audio();SFX.jingle();$('#ck-ointro').hidden=true;queue=[newGuest()];queue.push(newGuest());queue.push(newGuest());left=DAYT;$('#c-time').textContent=left;running=true;done=false;showCounter();});
 // ----- writer -----
 let wv=null,wcol='#5a3424',wdraw=null,wasRun=false;const wc=$('#ck-wcv'),wx=wc.getContext('2d');
