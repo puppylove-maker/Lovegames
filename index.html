@@ -1071,7 +1071,6 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 ['contextmenu','dragstart','selectstart','copy','cut'].forEach(t=>document.addEventListener(t,no,true));
 document.addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey;
 if(k==='f12'||(c&&e.shiftKey&&['i','j','c','k'].includes(k))||(c&&e.altKey&&['i','j','c','u'].includes(k))||(c&&['u','s','p'].includes(k))){e.preventDefault();e.stopPropagation();}},true);
-try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
 try{console.log('%c⚠ 이 페이지의 이미지와 글은 무단으로 가져갈 수 없어요.','color:#e2408a;font-size:14px');}catch(e){}})();
 (()=>{
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
