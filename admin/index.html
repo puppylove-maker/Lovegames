@@ -24,6 +24,7 @@ main{max-width:760px;margin:0 auto;padding:16px}
 .tag{padding:1px 8px;background:#ff6fae;color:#fff;font-size:11px}.tag.u{background:#b9a3ad}
 .empty{text-align:center;color:#b98aa0;padding:30px 0}
 .info{margin-top:8px;padding:8px 10px;background:#fff6fa;border-left:3px solid #ff6fae;font-size:12px}.info p{margin:2px 0;white-space:pre-wrap;word-break:keep-all}.info b{color:#c2306f;margin-right:6px}
+h2.sec{margin:18px 0 8px;padding:4px 10px;font-size:13px;color:#fff;background:#ff6fae}h2.sec.u{background:#b9a3ad}
 #msg{color:#c2306f;font-size:12px;min-height:16px}
 </style></head><body>
 <header><h1>♥ LOVE'S 쿠폰함</h1><span id="who" style="font-size:11px"></span><button id="out" hidden>로그아웃</button></header>
@@ -75,7 +76,9 @@ function render(){const q=$('#q').value.trim().toLowerCase(),L=$('#list');L.inne
 const rows=all.filter(c=>(filt==='all'||(filt==='used')===!!c.used)&&(!q||[c.no,c.to,c.title,c.desc].join(' ').toLowerCase().includes(q)));
 $('#cnt').textContent=`쿠폰 ${rows.length}장 · 전체 ${all.length}장 · 접수 ${all.filter(c=>!c.used).length}장`;
 if(!rows.length){L.innerHTML='<p class="empty">받은 쿠폰이 없어요.</p>';return;}
-rows.forEach(c=>{const el=document.createElement('div');el.className='cp'+(c.used?' used':'');const cv=document.createElement('canvas');cv.width=1000;cv.height=560;el.appendChild(cv);
+rows.sort((a,b)=>(!!a.used)-(!!b.used));const nNew=rows.filter(c=>!c.used).length,nUsed=rows.length-nNew;
+if(nNew&&filt==='all'){const h=document.createElement('h2');h.className='sec';h.textContent=`📮 접수 ${nNew}장`;L.appendChild(h);}
+rows.forEach((c,i)=>{if(c.used&&(i===0||!rows[i-1].used)){const h=document.createElement('h2');h.className='sec u';h.textContent=`✓ 처리 완료 ${nUsed}장`;L.appendChild(h);}const el=document.createElement('div');el.className='cp'+(c.used?' used':'');const cv=document.createElement('canvas');cv.width=1000;cv.height=560;el.appendChild(cv);
 cpPaint(cv.getContext('2d'),{r:c.rank,n:c.title,cd:c.desc,nm:c.to,no:c.no,img,d:c.at});
 const m=document.createElement('div');m.className='meta';m.innerHTML=`<span class="tag${c.used?' u':''}">${c.used?'처리 완료':'접수'}</span><span><b>${c.rank}등</b> ${c.title}</span><span>To. <b>${(c.to||'').replace(/</g,'&lt;')}</b></span><span>${fmt(c.at)}</span><span class="sp"></span>`;
 const u=document.createElement('button');u.textContent=c.used?'접수로 되돌리기':'처리 완료';u.onclick=async()=>{u.disabled=true;try{await updateDoc(doc(db,'coupons',c.id),{used:!c.used});c.used=!c.used;render();}catch(e){alert('실패: '+(e.code||e.message));u.disabled=false;}};
