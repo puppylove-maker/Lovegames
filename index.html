@@ -940,7 +940,7 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <p class="gc-msg" id="gc-msg">러브가 고른 상품이 들어 있어요. 1등을 노려 봐요♡</p>
 <div class="gc-btns"><button class="ck-btn main" data-gc="1">1회 뽑기 · ♥ 1,000</button><button class="ck-btn main" data-gc="10">10회 뽑기 · ♥ 9,000</button></div>
 <button class="ck-btn main ck-dexclose" data-gc="close">닫기</button>
-<div class="gc-res gc-cpw" id="gc-ivw" hidden><div class="gc-rbox"><p class="gc-rttl">🎫 손님 초대</p><p class="gc-rsay">보유 초대권 <b id="gc-iv-n">0</b>장 · 손님 한 명당 10장</p><div class="gc-cprow"><input id="gc-iv-name" maxlength="14" placeholder="데려올 손님 이름" autocomplete="off"><button class="ck-btn main" data-ivgo="1">데려와 줘</button></div><p class="gc-rsay" id="gc-iv-msg"></p><p class="gc-rsay gc-ivq" id="gc-iv-q"></p><button class="ck-btn" data-ivclose="1">닫기</button></div></div>
+<div class="gc-res gc-cpw" id="gc-ivw" hidden><div class="gc-rbox"><p class="gc-rttl">🎫 손님 초대</p><p class="gc-rsay">보유 초대권 <b id="gc-iv-n">0</b>장 · 손님 한 명당 10장</p><div class="gc-cprow"><input id="gc-iv-name" maxlength="14" placeholder="손님 이름" autocomplete="off"><button class="ck-btn main" data-ivgo="1">데려와 줘</button></div><p class="gc-rsay" id="gc-iv-msg"></p><p class="gc-rsay gc-ivq" id="gc-iv-q"></p><button class="ck-btn" data-ivclose="1">닫기</button></div></div>
 <div class="gc-res gc-cpw" id="gc-cpw" hidden><div class="gc-rbox"><p class="gc-rttl">🎟 쿠폰 저장</p><canvas id="gc-cv" width="1000" height="560"></canvas><div class="gc-cprow"><input id="gc-name" maxlength="14" placeholder="받는 사람 이름" autocomplete="off"><button class="ck-btn main" data-cpsave="1">이미지 저장</button></div><button class="ck-btn" data-cpclose="1">닫기</button></div></div>
 <div class="gc-res" id="gc-res" hidden><div class="gc-rbox"><p class="gc-rttl" id="gc-rttl"></p><div class="gc-ritems" id="gc-ritems"></div><p class="gc-rsay" id="gc-rsay"></p><div class="gc-rcp" id="gc-rcp" hidden></div><button class="ck-btn main" data-gc="ok">확인</button></div></div>
 </div>
@@ -1510,12 +1510,12 @@ const of=$('#dx-outfits');of.innerHTML='';if(G.imgs){G.imgs.forEach((u,k)=>{cons
 $('#ck-dexgrid').hidden=true;$('#ck-dexinfo').hidden=false;SFX.pick();}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-dex],.dx-card');if(!b)return;if(b.classList.contains('dx-card'))return dexShow(+b.dataset.id);const a=b.dataset.dex;if(a==='open')dexOpen();if(a==='list'){$('#ck-dexinfo').hidden=true;$('#ck-dexgrid').hidden=false;}if(a==='close'&&!$('#ck-dexinfo').hidden){$('#ck-dexinfo').hidden=true;$('#ck-dexgrid').hidden=false;return;}if(a==='close'){$('#ck-dex').hidden=true;if(dexFrom)$(dexFrom).hidden=false;}});
 dexCount();
-const GC=[[1,'드림 의상 디자인권','👗',1,'여러분의 드림 의상을 만들어 드릴게요'],[2,'컨셉 짤뽑','🖼️',4,'정해진 컨셉에 맞추어 짤뽑을 드려요'],[3,'랜덤 컨셉 짤뽑','🎲',10,'랜덤 컨셉을 정해 짤뽑을 드려요'],[4,'손님 초대권','🎫',25,''],[5,'딸기 사탕','🍬',60,'']];
-const GC_KEY='lovegames-cake-gacha',GC_LINE={1:['1등?! 드림 의상이다… 이름 꼭 적어서 가져가.','대박. 1등이야. 쿠폰 저장하는 거 잊지 마.'],2:['2등! 컨셉 짤뽑이다. 이름 적고 저장해.'],3:['3등~ 랜덤 컨셉 짤뽑. 뭐가 나올지 두근거리네.'],4:['손님 초대권이다. 열 장 모으면 원하는 손님 데려올게.','초대권 하나 더~ 누구 데려올지 생각해 둬.'],5:['사탕이다. 아- 해 봐.','꽝 아니야, 사탕이야. 맛있어.']};
+const GC=[[1,'드림 의상 디자인권','👗',1,'여러분의 드림 의상을|만들어 드릴게요'],[2,'컨셉 짤뽑','🖼️',4,'정해진 컨셉에 맞추어|짤뽑을 드려요'],[3,'랜덤 컨셉 짤뽑','🎲',10,'랜덤 컨셉을 정해|짤뽑을 드려요'],[4,'손님 초대권','🎫',25,''],[5,'딸기 사탕','🍬',60,'']];
+const GC_KEY='lovegames-cake-gacha',GC_LINE={1:['1등?! 드림 의상이다… 이름 꼭 적어서 가져가.','대박. 1등이야. 쿠폰 저장하는 거 잊지 마.'],2:['2등! 컨셉 짤뽑이다. 이름 적고 저장해.'],3:['3등~ 랜덤 컨셉 짤뽑. 뭐가 나올지 두근거리네.'],4:['손님 초대권이다. 열 장 모으면 새 손님 데려올게.','초대권 하나 더~ 누구 부를지 생각해 둬.'],5:['사탕이다. 아- 해 봐.','꽝 아니야, 사탕이야. 맛있어.']};
 const gcGet=()=>{try{return JSON.parse(localStorage.getItem(GC_KEY))||{};}catch(e){return {};}};
 let gcBusy=false,gcFrom=null;
 function gcPick(){let r=Math.random()*100;for(const g of GC){if((r-=g[3])<0)return g;}return GC[GC.length-1];}
-function gcRender(){const h=gcGet();$('#gc-wallet').textContent=won(ls('lovegames-cake-money'));$('#gc-list').innerHTML=GC.map(([r,n,ic,pc,cd])=>`<li class="r${r}"><b>${r}등</b><span class="ic">${ic}</span><span class="nm">${n}</span><em>${pc}%</em><i>${h[r]?'×'+h[r]:''}</i>${h[r]&&cd?`<button class="gc-sv" data-cp="${r}">🎟</button>`:''}${r===4?`<button class="gc-sv" data-inv="1">${invLeft()}/10</button>`:''}</li>`).join('');}
+function gcRender(){const h=gcGet();$('#gc-wallet').textContent=won(ls('lovegames-cake-money'));$('#gc-list').innerHTML=GC.map(([r,n,ic,pc,cd])=>`<li class="r${r}"><b>${r}등</b><span class="ic">${ic}</span><span class="nm">${n}</span><em>${pc}%</em><i>${h[r]?'×'+h[r]:''}</i>${h[r]&&cd?`<button class="gc-sv" data-cp="${r}">🎟</button>`:''}${r===4?`<button class="gc-sv" data-inv="1">🎫 ${invLeft()}/10</button>`:''}</li>`).join('');}
 function gcOpen(){gcFrom=['#ck-hub','#ck-mode','#ck-ointro'].find(x=>!$(x).hidden)||null;if(gcFrom)$(gcFrom).hidden=true;gcRender();$('#gc-res').hidden=true;$('#ck-gacha').hidden=false;SFX.pick();}
 function gcDraw(n){if(gcBusy)return;const cost=n===10?9000:1000,m=ls('lovegames-cake-money');if(m<cost){SFX.buzz();$('#gc-msg').textContent=`하트가 모자라요. ${won(cost)} 필요해요. 가게에서 벌어 와요!`;$('#gc-wallet').classList.remove('no');void $('#gc-wallet').offsetWidth;$('#gc-wallet').classList.add('no');return;}
 ls('lovegames-cake-money',m-cost);gcBusy=true;$('#gc-msg').textContent='두근두근…';const res=[...Array(n)].map(gcPick),h=gcGet();res.forEach(g=>h[g[0]]=(h[g[0]]||0)+1);try{localStorage.setItem(GC_KEY,JSON.stringify(h));}catch(e){}
@@ -1528,15 +1528,17 @@ const INV_USED='lovegames-cake-invite-used',INV_Q='lovegames-cake-invite';
 const invLeft=()=>(gcGet()[4]||0)-ls(INV_USED);
 const invGet=()=>{try{return JSON.parse(localStorage.getItem(INV_Q))||[];}catch(e){return [];}};
 const invSet=a=>{try{localStorage.setItem(INV_Q,JSON.stringify(a));}catch(e){}};
-function invOpen(){$('#gc-iv-n').textContent=invLeft();const q=invGet();$('#gc-iv-q').textContent=q.length?'데려올 손님: '+q.map(id=>DEX[id-1][1]).join(', '):'';$('#gc-iv-msg').textContent='손님 이름을 적어 줘. 열 장이면 데려올게.';$('#gc-iv-name').value='';$('#gc-ivw').hidden=false;SFX.pick();setTimeout(()=>$('#gc-iv-name').focus(),50);}
-function invGo(){const m=$('#gc-iv-msg'),raw=($('#gc-iv-name').value||'').replace(/\s/g,'');if(!raw){SFX.buzz();m.textContent='이름부터 적어 줘.';return;}
-const hit=DEX.find(d=>d[1].replace(/\s/g,'')===raw)||(raw==='해미'?DEX[0]:null);if(!hit){SFX.buzz();m.textContent=`"${raw}"? …그런 손님은 몰라.`;return;}
+function invList(){const q=invGet();$('#gc-iv-q').innerHTML=q.length?'받은 초대장: '+q.map((n,k)=>`<button class="gc-sv" data-ivre="${k}">🎫 ${n.replace(/</g,'&lt;')}</button>`).join(' '):'';}
+function invOpen(){$('#gc-iv-n').textContent=invLeft();invList();$('#gc-iv-msg').textContent='새 손님 이름을 적으면 가게로 데려오고, 있는 손님이면 다른 옷을 입혀 줄게.';$('#gc-iv-name').value='';$('#gc-ivw').hidden=false;SFX.pick();setTimeout(()=>$('#gc-iv-name').focus(),50);}
+function invGo(){const m=$('#gc-iv-msg'),nm=($('#gc-iv-name').value||'').trim(),raw=nm.replace(/\s/g,'');if(!raw){SFX.buzz();m.textContent='데려올 손님 이름부터 적어 줘.';return;}
+const hit=DEX.find(d=>d[1].replace(/\s/g,'')===raw)||(raw==='해미'?DEX[0]:null);
 if(invLeft()<10){SFX.buzz();m.textContent=`초대권이 모자라. 10장 필요한데 지금 ${invLeft()}장이야.`;return;}
-ls(INV_USED,ls(INV_USED)+10);const q=invGet();q.push(hit[0]);invSet(q);SFX.jingle();m.textContent=`알았어. 다음 영업 때 ${hit[1]} 꼭 데려올게.`;$('#gc-iv-n').textContent=invLeft();$('#gc-iv-q').textContent='데려올 손님: '+q.map(id=>DEX[id-1][1]).join(', ');$('#gc-iv-name').value='';gcRender();}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-inv],[data-ivgo],[data-ivclose]');if(!b)return;if(b.dataset.inv)invOpen();else if(b.dataset.ivgo)invGo();else $('#gc-ivw').hidden=true;});
+ls(INV_USED,ls(INV_USED)+10);const q=invGet();q.push(hit?'👗'+hit[1]:nm);invSet(q);SFX.jingle();$('#gc-iv-n').textContent=invLeft();invList();$('#gc-iv-name').value='';gcRender();$('#gc-ivw').hidden=true;cpInvite=q[q.length-1];cpOpen(4);}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-inv],[data-ivgo],[data-ivclose],[data-ivre]');if(!b)return;if(b.dataset.inv)invOpen();else if(b.dataset.ivgo)invGo();else if(b.dataset.ivre!=null){cpInvite=invGet()[+b.dataset.ivre];$('#gc-ivw').hidden=true;cpOpen(4);}else $('#gc-ivw').hidden=true;});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='gc-iv-name')invGo();});
+let cpInvite='';
 const cpImg=new Image();cpImg.src='images/love-mini.webp';let cpRank=1,cpNo='';
-function cpDraw(){const c=$('#gc-cv'),o=c.getContext('2d'),[r,n,ic,pc,cd]=GC[cpRank-1],nm=($('#gc-name').value||'').trim();
+function cpDraw(){const c=$('#gc-cv'),o=c.getContext('2d');let [r,n,ic,pc,cd]=GC[cpRank-1];const nm=($('#gc-name').value||'').trim();if(r===4){if(cpInvite.startsWith('👗')){n='손님 옷 갈아입히기권';cd=`${cpInvite.slice(2)} 님에게|다른 옷을 입혀 드려요`;}else{n='손님 초대장';cd=`${cpInvite} 님을|러브의 가게로 데려올게요`;}}
 const w=250,h=140,b=document.createElement('canvas');b.width=w;b.height=h;const g=b.getContext('2d');
 const PK='#ff6fae',PD='#c2306f',PL='#ffd3e6',BG='#ffeaf3',INK='#3a2a33';
 const R=(x,y,ww,hh,col)=>{g.fillStyle=col;g.fillRect(x,y,ww,hh);};
@@ -1552,11 +1554,10 @@ const heart=(x,y,col)=>HEART.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch===
 const T=(t,x,y,size,col,align='left',fam='Galmuri11')=>{const m=document.createElement('canvas');m.width=w;m.height=h;const q=m.getContext('2d');q.font=`${size}px ${fam}, monospace`;q.textAlign=align;q.textBaseline='alphabetic';q.fillStyle=col;q.fillText(t,x,y);const d=q.getImageData(0,0,w,h),a=d.data;for(let k=3;k<a.length;k+=4)a[k]=a[k]>110?255:0;q.putImageData(d,0,0);g.drawImage(m,0,0);};
 T("LOVE'S GACHA COUPON",X+20,Y+14,10,'#fff','left','Galmuri9');heart(X+8,Y+6,'#fff');heart(X+CW-15,Y+6,'#fff');
 T('No.'+cpNo,X+CW-20,Y+14,10,'#fff','right','Galmuri9');
-R(X+12,Y+26,34,13,PK);T(r+'등 당첨',X+29,Y+36,10,'#fff','center','Galmuri9');
+R(X+12,Y+26,42,13,PK);T(r+'등 당첨',X+33,Y+36,10,'#fff','center','Galmuri9');
 T(n,X+12,Y+57,15,INK,'left','Galmuri14');
-T(cd||'러브가 준비한 선물',X+12,Y+70,10,'#7a5566','left','Galmuri9');
-R(X+12,Y+78,150,1,PL);
-T(nm?'To. '+nm+' 님':'To. ______ 님',X+12,Y+97,12,PD);
+{const ls_=(cd||'러브가 준비한 선물').split('|');ls_.forEach((t,k)=>T(t,X+12,Y+70+k*11,10,'#7a5566','left','Galmuri9'));R(X+12,Y+78+(ls_.length-1)*8,150,1,PL);}
+T(nm?'To. '+nm+' 님':'To. ______ 님',X+12,Y+102,12,PD);
 const d=new Date();T(`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()} · Love Games`,X+12,Y+CH-8,10,'#c79ab0','left','Galmuri9');
 if(cpImg.complete&&cpImg.naturalWidth){const hh=78,ww=Math.round(hh*cpImg.naturalWidth/cpImg.naturalHeight);g.imageSmoothingEnabled=true;g.drawImage(cpImg,X+170+Math.round((62-ww)/2),Y+24,ww,hh);}
 heart(X+190,Y+CH-14,PK);heart(X+200,Y+CH-18,PL);heart(X+182,Y+CH-20,PL);
@@ -1623,7 +1624,7 @@ function showMode(){const b=bestGet(),open=b>=UNLOCK;$('#ck-best1').textContent=
 const m2=$('#ck-m2');m2.classList.toggle('lock',!open);$('#ck-lock2').textContent=open?`DAY ${ls(DAY_KEY)||1} · ${won(ls(MONEY_KEY))} · 손님 ${ls('lovegames-cake-served')}명`:`교실에서 ${UNLOCK}점 이상이면 열려요`;
 $$('#ck-mode .ck-ilove').forEach(i=>i.src=FACE.minime||'');['#ck-intro','#ck-ointro','#ck-judge'].forEach(x=>$(x).hidden=true);shopOff();$('#ck-mode').hidden=false;dexCount();}
 function shopOff(){$('#ck-shop').hidden=true;$('#cake').classList.remove('kit','ord');kitchen=false;}
-function newGuest(){const inQ=queue.map(o=>o.G.id);{const iv=invGet();if(iv.length&&!inQ.includes(iv[0])){const id=iv.shift();invSet(iv);const o=mkOrder(GUEST[id-1]);o.inv=1;return o;}}if(!inQ.includes(1)&&Math.random()<.55)return mkOrder(GUEST[0]);const pool=GUEST.filter(g=>!inQ.includes(g.id)&&g.id!==1&&(g.id!==17||Math.random()<.3));return mkOrder(pool[Math.random()*pool.length|0]);}
+function newGuest(){const inQ=queue.map(o=>o.G.id);if(!inQ.includes(1)&&Math.random()<.55)return mkOrder(GUEST[0]);const pool=GUEST.filter(g=>!inQ.includes(g.id)&&g.id!==1&&(g.id!==17||Math.random()<.3));return mkOrder(pool[Math.random()*pool.length|0]);}
 function enterShop(){mode=2;$('#cake').classList.add('ord');day=ls(DAY_KEY)||1;earn=0;oScores=[];queue=[];dayOver=false;
 $('#ck-oday').textContent=`DAY ${day}`;{const has=day>1||ls(MONEY_KEY)>0,f=$('#ck-ofresh');f.hidden=!has;delete f.dataset.ask;f.textContent='처음부터 하기 (기록 초기화)';$('#ck-ostart').textContent=has?`▶ 이어서 하기 · DAY ${day} · ${won(ls(MONEY_KEY))}`:'▶ 가게 문 열기';}$$('#ck-ointro .ck-ilove').forEach(i=>i.src=FACE.minime||'');['#ck-mode','#ck-judge','#ck-intro'].forEach(x=>$(x).hidden=true);$('#ck-ointro').hidden=false;dexCount();}
 $$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{const m=+b.dataset.mode;if(m===2&&bestGet()<UNLOCK){SFX.buzz();say(`교실에서 ${UNLOCK}점부터. 손님한테 연습작 줄 순 없잖아.`);return;}
@@ -1637,7 +1638,7 @@ function coupleAsk(o){const ids=queue.slice(1).map(q=>q.G.id);if(o.G.id===11&&id
 function showCounter(){const o=queue[0];shopPhase='order';kitchen=false;$('#cake').classList.remove('kit');$('#ck-order').hidden=true;['#ck-judge','#ck-write'].forEach(x=>$(x).hidden=true);
 const sh=$('#ck-shop');sh.hidden=false;sh.classList.remove('served');shStat();$('#sh-served').hidden=true;$('#sh-pay').hidden=true;drawQueue();
 const gi=$('#sh-g0');gi.classList.remove('in');void gi.offsetWidth;gi.classList.add('in');
-$('#sh-say').hidden=true;$('#sh-go').hidden=true;shSay((o.inv?'초대한 손님 왔다~ ':'')+(Array.isArray(o.G.lv)?R(o.G.lv):o.G.lv),'#sh-lsay');SFX.chime();
+$('#sh-say').hidden=true;$('#sh-go').hidden=true;shSay(Array.isArray(o.G.lv)?R(o.G.lv):o.G.lv,'#sh-lsay');SFX.chime();
 setTimeout(()=>{if(shopPhase!=='order')return;$('#sh-say').hidden=false;$('#sh-cake').hidden=false;cropTo($('#sh-cake'),o.T);shSay(coupleAsk(o)||R(ASK[o.G.id]));$('#sh-go').textContent='주문 받기 ▶';$('#sh-go').hidden=false;},700);}
 function toKitchen(){shopPhase='kitchen';kitchen=true;$('#cake').classList.add('kit');$('#sh-say').hidden=true;$('#sh-go').hidden=true;$('#sh-lsay').textContent='';
 st=blank();hist=[];held=null;done=false;decoP=1;cat=-1;sprinkleMode=false;cv.classList.remove('placing');renderTray();renderOrder();draw();SFX.swoosh();
