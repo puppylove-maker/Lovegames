@@ -402,6 +402,8 @@
 .gc-qty b span{margin:0}
 .gc-qty[hidden]{display:none}
 #gc-send:disabled{opacity:.6}
+.gc-txtbtn{display:block;margin:0 auto 8px;padding:0;border:0;background:none;font:inherit;font-size:10.5px;color:#b98aa0;text-decoration:underline;cursor:pointer}
+.gc-txtbtn:hover{color:#e2408a}
 #gc-cp-msg{min-height:14px;margin:0 0 8px}
 .gc-qty .ck-btn:disabled{opacity:.4}
 .gc-qty span{font-size:10px;color:#7a5566;margin-left:4px}
@@ -965,7 +967,7 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <div class="gc-btns"><button class="ck-btn main" data-gc="1">1회 뽑기 · ♥ 1,000</button><button class="ck-btn main" data-gc="10">10회 뽑기 · ♥ 9,000</button></div>
 <button class="ck-btn main ck-dexclose" data-gc="close">닫기</button>
 <div class="gc-res gc-cpw" id="gc-ivw" hidden><div class="gc-rbox"><p class="gc-rttl" id="gc-iv-t">🎫 손님 초대장</p><p class="gc-rsay">보유 <b id="gc-iv-n">0</b>장 · 1회 사용에 10장</p><div class="gc-cprow"><input id="gc-iv-name" maxlength="14" placeholder="손님 이름" autocomplete="off"></div><div class="gc-ivinfo" id="gc-iv-info"><p>새 손님이면 설정, 성격, 말투, 예시 문장을 적어 줘. <b>짧아도 괜찮아!</b></p><textarea id="gc-iv-f0" maxlength="800" rows="5" placeholder="설정 · 성격 · 말투 · 예시 문장&#10;(예: 꽃집 사장, 다정하고 덜렁댐, 반말, &quot;이거 진짜 예쁘다!&quot;)"></textarea></div><div class="gc-qty"><button class="ck-btn" data-ivq="-1">−</button><b><span id="gc-iv-k">1</span>회</b><button class="ck-btn" data-ivq="1">+</button><span id="gc-iv-kc"></span></div><div class="gc-cprow" id="gc-iv-btns"></div><p class="gc-rsay" id="gc-iv-msg"></p><p class="gc-rsay gc-ivq" id="gc-iv-q"></p><button class="ck-btn" data-ivclose="1">닫기</button></div></div>
-<div class="gc-res gc-cpw" id="gc-cpw" hidden><div class="gc-rbox"><p class="gc-rttl">🎟 쿠폰</p><canvas id="gc-cv" width="1000" height="560"></canvas><div class="gc-qty" id="gc-cp-qty" hidden><button class="ck-btn" data-cpq="-1">−</button><b><span id="gc-cp-k">1</span>장</b><button class="ck-btn" data-cpq="1">+</button><span id="gc-cp-kc"></span></div><div class="gc-cprow"><input id="gc-name" maxlength="14" placeholder="받는 사람 이름" autocomplete="off"><button class="ck-btn main" data-cpsave="1">이미지 저장</button><button class="ck-btn main" id="gc-send" data-cpsend="1">💌 보내기</button></div><p class="gc-rsay" id="gc-cp-msg"></p><button class="ck-btn" data-cpclose="1">닫기</button></div></div>
+<div class="gc-res gc-cpw" id="gc-cpw" hidden><div class="gc-rbox"><p class="gc-rttl">🎟 쿠폰</p><canvas id="gc-cv" width="1000" height="560"></canvas><div class="gc-qty" id="gc-cp-qty" hidden><button class="ck-btn" data-cpq="-1">−</button><b><span id="gc-cp-k">1</span>장</b><button class="ck-btn" data-cpq="1">+</button><span id="gc-cp-kc"></span></div><div class="gc-cprow"><input id="gc-name" maxlength="14" placeholder="받는 사람 이름" autocomplete="off"><button class="ck-btn main" id="gc-send" data-cpsend="1">💌 보내기</button></div><p class="gc-rsay" id="gc-cp-msg"></p><button class="gc-txtbtn" data-cpsave="1">이미지로 저장하기</button><button class="ck-btn" data-cpclose="1">닫기</button></div></div>
 <div class="gc-res" id="gc-res" hidden><div class="gc-rbox"><p class="gc-rttl" id="gc-rttl"></p><div class="gc-ritems" id="gc-ritems"></div><p class="gc-rsay" id="gc-rsay"></p><div class="gc-rcp" id="gc-rcp" hidden></div><button class="ck-btn main" data-gc="ok">확인</button></div></div>
 </div>
 </div>
