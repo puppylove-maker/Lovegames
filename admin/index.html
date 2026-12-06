@@ -30,7 +30,7 @@ main{max-width:760px;margin:0 auto;padding:16px}
 <main>
 <div class="box" id="login"><p>관리자 계정으로 로그인해 주세요.</p><button class="main" id="in">구글로 로그인</button><p id="msg"></p></div>
 <div id="app" hidden>
-<div class="bar"><input id="q" placeholder="쿠폰 번호 · 이름 · 상품 검색"><button class="tab on" data-f="all">전체</button><button class="tab" data-f="new">미사용</button><button class="tab" data-f="used">사용 완료</button><button id="re">↻</button></div>
+<div class="bar"><input id="q" placeholder="쿠폰 번호 · 이름 · 상품 검색"><button class="tab on" data-f="all">전체</button><button class="tab" data-f="new">접수</button><button class="tab" data-f="used">처리 완료</button><button id="re">↻</button></div>
 <p class="cnt" id="cnt"></p><div id="list"></div>
 </div>
 </main>
@@ -73,12 +73,12 @@ const fmt=d=>d?`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()} ${String(d.g
 async function load(){$('#list').innerHTML='<p class="empty">불러오는 중…</p>';try{const s=await getDocs(query(collection(db,'coupons'),orderBy('at','desc')));all=s.docs.map(d=>({id:d.id,...d.data(),at:d.data().at&&d.data().at.toDate?d.data().at.toDate():null}));render();}catch(e){$('#list').innerHTML='<p class="empty">불러오지 못했어요. ('+(e.code||e.message)+')</p>';}}
 function render(){const q=$('#q').value.trim().toLowerCase(),L=$('#list');L.innerHTML='';
 const rows=all.filter(c=>(filt==='all'||(filt==='used')===!!c.used)&&(!q||[c.no,c.to,c.title,c.desc].join(' ').toLowerCase().includes(q)));
-$('#cnt').textContent=`쿠폰 ${rows.length}장 · 전체 ${all.length}장 · 미사용 ${all.filter(c=>!c.used).length}장`;
+$('#cnt').textContent=`쿠폰 ${rows.length}장 · 전체 ${all.length}장 · 접수 ${all.filter(c=>!c.used).length}장`;
 if(!rows.length){L.innerHTML='<p class="empty">받은 쿠폰이 없어요.</p>';return;}
 rows.forEach(c=>{const el=document.createElement('div');el.className='cp'+(c.used?' used':'');const cv=document.createElement('canvas');cv.width=1000;cv.height=560;el.appendChild(cv);
 cpPaint(cv.getContext('2d'),{r:c.rank,n:c.title,cd:c.desc,nm:c.to,no:c.no,img,d:c.at});
-const m=document.createElement('div');m.className='meta';m.innerHTML=`<span class="tag${c.used?' u':''}">${c.used?'사용 완료':'미사용'}</span><span><b>${c.rank}등</b> ${c.title}</span><span>To. <b>${(c.to||'').replace(/</g,'&lt;')}</b></span><span>${fmt(c.at)}</span><span class="sp"></span>`;
-const u=document.createElement('button');u.textContent=c.used?'미사용으로':'사용 완료';u.onclick=async()=>{u.disabled=true;try{await updateDoc(doc(db,'coupons',c.id),{used:!c.used});c.used=!c.used;render();}catch(e){alert('실패: '+(e.code||e.message));u.disabled=false;}};
+const m=document.createElement('div');m.className='meta';m.innerHTML=`<span class="tag${c.used?' u':''}">${c.used?'처리 완료':'접수'}</span><span><b>${c.rank}등</b> ${c.title}</span><span>To. <b>${(c.to||'').replace(/</g,'&lt;')}</b></span><span>${fmt(c.at)}</span><span class="sp"></span>`;
+const u=document.createElement('button');u.textContent=c.used?'접수로 되돌리기':'처리 완료';u.onclick=async()=>{u.disabled=true;try{await updateDoc(doc(db,'coupons',c.id),{used:!c.used});c.used=!c.used;render();}catch(e){alert('실패: '+(e.code||e.message));u.disabled=false;}};
 const x=document.createElement('button');x.textContent='삭제';x.onclick=async()=>{if(!confirm(`${c.to} 님의 ${c.title} 쿠폰을 삭제할까요? 되돌릴 수 없어요.`))return;try{await deleteDoc(doc(db,'coupons',c.id));all=all.filter(a=>a.id!==c.id);render();}catch(e){alert('실패: '+(e.code||e.message));}};
 m.append(u,x);el.appendChild(m);if(c.info){const f=document.createElement('div');f.className='info';const esc=t=>(t||'-').replace(/</g,'&lt;');f.innerHTML=`<p><b>손님 정보</b></p><p>${esc(c.info.text)}</p>`+(c.info.prompt?`<p style="margin-top:6px"><b>프롬프트</b></p><p>${esc(c.info.prompt)}</p>`:'');el.appendChild(f);}L.appendChild(el);});}
 img.onload=()=>all.length&&render();try{document.fonts.load('10px Galmuri9').then(()=>all.length&&render());}catch(e){}
