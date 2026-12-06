@@ -370,6 +370,16 @@
 @keyframes gctap{50%{transform:scale(1.08) rotate(-4deg)}}
 .gc-cap{left:63px;right:auto!important;top:170px!important;width:24px!important;height:24px!important}
 </style>
+<style>
+#ck-mode .ck-modes{grid-template-columns:1fr 1fr 1fr!important}
+#ck-mode .ck-ibox{width:min(94%,540px)!important}
+.ck-street{border-image:none!important;border:3px solid #b48cff!important;background:#f3ecff!important;box-shadow:inset 0 0 0 2px #fff}
+.ck-street:hover{background:#ebe0ff!important}
+.ck-street b{color:#8a5ad8!important}
+.ck-street .ck-sn{color:#a07ad8!important}
+.ck-street em{color:#8a5ad8!important}
+.ck-street em::before{content:'📖 '}
+</style>
 </head>
 <body>
 <div class="os">
@@ -804,8 +814,8 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <div class="ck-modes">
 <button class="ck-mcard" data-mode="1"><span class="ck-sn">STAGE 1</span><b>케이크 교실</b><span>러브한테 기초부터<br>하나씩 배워요</span><em id="ck-best1"></em></button>
 <button class="ck-mcard" data-mode="2" id="ck-m2"><span class="ck-sn">STAGE 2</span><b>손님 주문</b><span>손님 3명의 주문대로<br>케이크 만들기</span><em id="ck-lock2"></em></button>
+<button class="ck-mcard ck-street" data-hub="open"><span class="ck-sn">SPECIAL</span><b>러브 스트리트</b><span>손님 도감 · 가챠<br>옷가게</span><em class="ck-dexn"></em></button>
 </div>
-<button class="ck-btn ck-dexbtn" data-hub="open">🎀 러브 스트리트</button>
 </div>
 </div>
 <!-- 손님 주문 설명 창 -->
