@@ -300,6 +300,56 @@
 .ck-dexclose{margin:10px auto 0!important;padding:2px 22px!important;font-size:11px!important}
 @media (max-width:620px){.ck-dexgrid{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.dx-card b{font-size:8px}.dx-txt b{font-size:15px}.dx-txt p{font-size:10px}.dx-pic>img{max-height:none}}
 </style>
+<style>
+.ck-extra{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.ck-extra .ck-dexbtn{margin:0!important}
+.ck-lockbtn{opacity:.55;filter:grayscale(.4)}
+.gc-box{width:min(94%,560px)!important;position:relative}
+.gc-wallet{font-size:11px;color:#7a5566;margin-left:6px}
+.gc-wallet.no{animation:gcno .4s}
+@keyframes gcno{25%{transform:translateX(-3px);color:#e2408a}75%{transform:translateX(3px)}}
+.gc-main{display:flex;gap:16px;align-items:center;justify-content:center;margin:4px 0 10px}
+.gc-mach{position:relative;flex:none;width:132px;height:176px}
+.gc-dome{position:absolute;left:6px;top:0;width:120px;height:110px;border-radius:50% 50% 8px 8px;background:radial-gradient(circle at 32% 26%,#fff 0 7%,transparent 8%),rgba(255,240,246,.85);border:4px solid #e2408a;box-shadow:inset -8px -6px 0 rgba(226,64,138,.12);overflow:hidden}
+.gc-dome i{position:absolute;width:26px;height:26px;border-radius:50%;border:2px solid rgba(60,20,40,.35);background:linear-gradient(#ff6fae 50%,#fff 50%)}
+.gc-dome i:nth-child(1){left:8px;bottom:4px}.gc-dome i:nth-child(2){left:34px;bottom:2px;background:linear-gradient(#ffd25a 50%,#fff 50%)}.gc-dome i:nth-child(3){left:60px;bottom:4px;background:linear-gradient(#8fd3ff 50%,#fff 50%)}.gc-dome i:nth-child(4){left:84px;bottom:6px;background:linear-gradient(#b48cff 50%,#fff 50%)}.gc-dome i:nth-child(5){left:20px;bottom:26px;background:linear-gradient(#7fe0b0 50%,#fff 50%)}.gc-dome i:nth-child(6){left:46px;bottom:24px}.gc-dome i:nth-child(7){left:72px;bottom:28px;background:linear-gradient(#ffd25a 50%,#fff 50%)}.gc-dome i:nth-child(8){left:32px;bottom:48px;background:linear-gradient(#b48cff 50%,#fff 50%)}.gc-dome i:nth-child(9){left:58px;bottom:50px;background:linear-gradient(#8fd3ff 50%,#fff 50%)}
+.gc-body{position:absolute;left:14px;top:104px;width:104px;height:70px;background:#ff6fae;border:4px solid #c2306f;box-shadow:inset 0 -8px 0 #e2408a}
+.gc-knob{position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid #c2306f}
+.gc-knob::after{content:"";position:absolute;left:11px;top:2px;width:4px;height:20px;background:#c2306f}
+.gc-slot{position:absolute;right:12px;top:22px;width:34px;height:26px;background:#3a2a33;border:3px solid #c2306f}
+.gc-mach.spin .gc-knob{animation:gcknob .9s ease-in-out}
+.gc-mach.spin .gc-dome i{animation:gcshake .25s 3 ease-in-out}
+.gc-mach.spin .gc-dome i:nth-child(even){animation-direction:reverse}
+@keyframes gcknob{to{transform:rotate(360deg)}}
+@keyframes gcshake{50%{transform:translate(4px,-8px) rotate(25deg)}}
+.gc-cap{position:absolute;right:26px;top:128px;width:22px;height:22px;border-radius:50%;opacity:0;border:2px solid rgba(60,20,40,.4);background:linear-gradient(#ff6fae 50%,#fff 50%)}
+.gc-cap.drop{animation:gcdrop .6s cubic-bezier(.3,1.6,.5,1) forwards}
+.gc-cap.r1{background:linear-gradient(#ffd25a 50%,#fff 50%);box-shadow:0 0 10px #ffd25a}.gc-cap.r2{background:linear-gradient(#b48cff 50%,#fff 50%)}.gc-cap.r3{background:linear-gradient(#8fd3ff 50%,#fff 50%)}.gc-cap.r4{background:linear-gradient(#7fe0b0 50%,#fff 50%)}
+@keyframes gcdrop{0%{opacity:1;transform:translateY(-14px) scale(.6)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.gc-list{list-style:none;margin:0;padding:0;flex:1;max-width:300px;display:flex;flex-direction:column;gap:4px;text-align:left}
+.gc-list li{display:flex;align-items:center;gap:6px;padding:4px 8px;background:#fff6fa;border:2px solid #f9b6d0;font-size:11px;color:#3a2a33}
+.gc-list li b{flex:none;width:30px;color:#e2408a}
+.gc-list li.r1{border-color:#ffc94a;background:#fff8e2}.gc-list li.r1 b{color:#d09000}
+.gc-list .ic{font-size:14px}
+.gc-list .nm{flex:1}
+.gc-list em{font-style:normal;font-size:9px;color:#b98aa0}
+.gc-list i{font-style:normal;font-size:9px;color:#e2408a;min-width:24px;text-align:right}
+.gc-btns{display:flex;justify-content:center;gap:10px}
+.gc-msg{margin:-4px 0 8px;font-size:10px;color:#7a5566}
+.gc-btns .ck-btn{font-size:11px!important;padding:3px 14px!important}
+.gc-res{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(255,220,236,.85)}
+.gc-res[hidden]{display:none}
+.gc-rbox{width:86%;padding:16px 14px 14px;text-align:center;background:#fff;border:4px solid #ff6fae;box-shadow:0 6px 0 #e2408a;animation:gcpop .4s cubic-bezier(.3,1.6,.5,1)}
+.gc-res.big .gc-rbox{border-color:#ffc94a;box-shadow:0 6px 0 #d09000,0 0 30px #ffe08a}
+@keyframes gcpop{from{transform:scale(.6);opacity:0}}
+.gc-rttl{margin:0 0 10px;font-size:18px;font-weight:700;color:#e2408a}
+.gc-res.big .gc-rttl{color:#d09000}
+.gc-ritems{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:10px}
+.gc-it{display:flex;flex-direction:column;align-items:center;width:74px;padding:4px 2px;background:#fff6fa;border:2px solid #f9b6d0;font-size:9px;color:#3a2a33}
+.gc-it b{color:#e2408a;font-size:10px}.gc-it i{font-style:normal;font-size:20px;line-height:1.3}.gc-it em{font-style:normal}
+.gc-it.r1{border-color:#ffc94a;background:#fff8e2}.gc-it.r1 b{color:#d09000}
+.gc-rsay{margin:0 0 10px;font-size:11px;color:#7a5566}
+</style>
 </head>
 <body>
 <div class="os">
@@ -735,7 +785,7 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <button class="ck-mcard" data-mode="1"><span class="ck-sn">STAGE 1</span><b>케이크 교실</b><span>러브한테 기초부터<br>하나씩 배워요</span><em id="ck-best1"></em></button>
 <button class="ck-mcard" data-mode="2" id="ck-m2"><span class="ck-sn">STAGE 2</span><b>손님 주문</b><span>손님 3명의 주문대로<br>케이크 만들기</span><em id="ck-lock2"></em></button>
 </div>
-<button class="ck-btn ck-dexbtn" data-dex="open">📖 손님 도감 <span class="ck-dexn"></span></button>
+<div class="ck-extra"><button class="ck-btn ck-dexbtn" data-dex="open">📖 손님 도감 <span class="ck-dexn"></span></button><button class="ck-btn ck-dexbtn" data-gc="open">🎁 가챠</button><button class="ck-btn ck-dexbtn ck-lockbtn" data-gc="shop">👗 옷가게 🔒</button></div>
 </div>
 </div>
 <!-- 손님 주문 설명 창 -->
@@ -762,6 +812,21 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <div class="dx-txt"><span class="dx-no" id="dx-no"></span><b id="dx-name"></b><em id="dx-tag"></em><p id="dx-desc"></p><p class="dx-line" id="dx-line"></p><p class="dx-stat" id="dx-stat"></p></div>
 </div>
 <button class="ck-btn main ck-dexclose" data-dex="close">닫기</button>
+</div>
+</div>
+<!-- 가챠 -->
+<div class="ck-intro" id="ck-gacha" hidden>
+<div class="win ck-ibox gc-box">
+<p class="ck-mtag">♥ LOVE'S GACHA ♥</p>
+<p class="ck-mttl">러브의 행운 뽑기 <span class="gc-wallet" id="gc-wallet"></span></p>
+<div class="gc-main">
+<div class="gc-mach" id="gc-mach"><div class="gc-dome"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="gc-body"><span class="gc-knob"></span><span class="gc-slot"></span></div><span class="gc-cap" id="gc-cap"></span></div>
+<ul class="gc-list" id="gc-list"></ul>
+</div>
+<p class="gc-msg" id="gc-msg">러브가 고른 상품이 들어 있어요. 1등을 노려 봐요♡</p>
+<div class="gc-btns"><button class="ck-btn main" data-gc="1">1회 뽑기 · ♥ 1,000</button><button class="ck-btn main" data-gc="10">10회 뽑기 · ♥ 9,000</button></div>
+<button class="ck-btn main ck-dexclose" data-gc="close">닫기</button>
+<div class="gc-res" id="gc-res" hidden><div class="gc-rbox"><p class="gc-rttl" id="gc-rttl"></p><div class="gc-ritems" id="gc-ritems"></div><p class="gc-rsay" id="gc-rsay"></p><button class="ck-btn main" data-gc="ok">확인</button></div></div>
 </div>
 </div>
 <!-- 글씨 쓰기 (확대) -->
@@ -1329,6 +1394,24 @@ const of=$('#dx-outfits');of.innerHTML='';if(G.imgs){G.imgs.forEach((u,k)=>{cons
 $('#ck-dexgrid').hidden=true;$('#ck-dexinfo').hidden=false;SFX.pick();}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-dex],.dx-card');if(!b)return;if(b.classList.contains('dx-card'))return dexShow(+b.dataset.id);const a=b.dataset.dex;if(a==='open')dexOpen();if(a==='list'){$('#ck-dexinfo').hidden=true;$('#ck-dexgrid').hidden=false;}if(a==='close'&&!$('#ck-dexinfo').hidden){$('#ck-dexinfo').hidden=true;$('#ck-dexgrid').hidden=false;return;}if(a==='close'){$('#ck-dex').hidden=true;if(dexFrom)$(dexFrom).hidden=false;}});
 dexCount();
+const GC=[[1,'러브의 친필 편지','💌',1],[2,'하트 케이크 토퍼','🎂',4],[3,'러브 폴라로이드','📸',10],[4,'리본 스티커','🎀',25],[5,'딸기 사탕','🍬',60]];
+const GC_KEY='lovegames-cake-gacha',GC_LINE={1:['…그거 내가 쓴 거야. 읽지 마. 아니, 읽어.','1등?! 자기 운 미쳤다… 나한테 쓴 거 아니고 너한테 쓴 거야.'],2:['오, 2등! 다음 케이크에 꽂아 줄게.'],3:['3등이네. …그 사진은 잘 나온 거니까 괜찮아.'],4:['리본 스티커~ 귀엽다.'],5:['사탕이다. 아- 해 봐.','꽝 아니야, 사탕이야. 맛있어.']};
+const gcGet=()=>{try{return JSON.parse(localStorage.getItem(GC_KEY))||{};}catch(e){return {};}};
+let gcBusy=false,gcFrom=null;
+function gcPick(){let r=Math.random()*100;for(const g of GC){if((r-=g[3])<0)return g;}return GC[GC.length-1];}
+function gcRender(){const h=gcGet();$('#gc-wallet').textContent=won(ls('lovegames-cake-money'));$('#gc-list').innerHTML=GC.map(([r,n,ic,pc])=>`<li class="r${r}"><b>${r}등</b><span class="ic">${ic}</span><span class="nm">${n}</span><em>${pc}%</em><i>${h[r]?'×'+h[r]:''}</i></li>`).join('');}
+function gcOpen(){gcFrom=['#ck-mode','#ck-ointro'].find(x=>!$(x).hidden)||null;if(gcFrom)$(gcFrom).hidden=true;gcRender();$('#gc-res').hidden=true;$('#ck-gacha').hidden=false;SFX.pick();}
+function gcDraw(n){if(gcBusy)return;const cost=n===10?9000:1000,m=ls('lovegames-cake-money');if(m<cost){SFX.buzz();$('#gc-msg').textContent=`하트가 모자라요. ${won(cost)} 필요해요. 가게에서 벌어 와요!`;$('#gc-wallet').classList.remove('no');void $('#gc-wallet').offsetWidth;$('#gc-wallet').classList.add('no');return;}
+ls('lovegames-cake-money',m-cost);gcBusy=true;$('#gc-msg').textContent='두근두근…';const res=[...Array(n)].map(gcPick),h=gcGet();res.forEach(g=>h[g[0]]=(h[g[0]]||0)+1);try{localStorage.setItem(GC_KEY,JSON.stringify(h));}catch(e){}
+const best=res.reduce((a,g)=>g[0]<a[0]?g:a,res[0]);gcRender();const mc=$('#gc-mach'),cap=$('#gc-cap');cap.className='gc-cap';mc.classList.remove('spin');void mc.offsetWidth;mc.classList.add('spin');SFX.swoosh();
+setTimeout(()=>{cap.className='gc-cap r'+best[0]+' drop';SFX.pon();},900);
+setTimeout(()=>{mc.classList.remove('spin');$('#gc-rttl').textContent=n===1?`${best[0]}등 당첨!`:`10회 결과 · 최고 ${best[0]}등!`;
+$('#gc-ritems').innerHTML=res.slice().sort((a,b)=>a[0]-b[0]).map(g=>`<span class="gc-it r${g[0]}"><b>${g[0]}등</b><i>${g[2]}</i><em>${g[1]}</em></span>`).join('');
+$('#gc-rsay').textContent=R(GC_LINE[best[0]]);const rb=$('#gc-res');rb.classList.toggle('big',best[0]<=2);rb.hidden=false;best[0]<=2?SFX.result('s'):SFX.jingle();gcBusy=false;},1700);}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gc]');if(!b)return;const a=b.dataset.gc;
+if(a==='open')gcOpen();else if(a==='shop'){SFX.buzz();say('옷가게는 아직 준비 중이야. 조금만 기다려.');}
+else if(a==='1'||a==='10')gcDraw(+a);else if(a==='ok'){$('#gc-res').hidden=true;$('#gc-cap').className='gc-cap';}
+else if(a==='close'&&!gcBusy){$('#ck-gacha').hidden=true;if(gcFrom)$(gcFrom).hidden=false;}});
 const MONEY_KEY='lovegames-cake-money',DAY_KEY='lovegames-cake-day';
 const ls=(k,v)=>{try{if(v===undefined)return +localStorage.getItem(k)||0;localStorage.setItem(k,String(v));}catch(e){return 0;}};
 let day=1,earn=0,shopPhase='';
