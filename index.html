@@ -373,11 +373,7 @@
 <style>
 #ck-mode .ck-modes{grid-template-columns:1fr 1fr 1fr!important}
 #ck-mode .ck-ibox{width:min(94%,540px)!important}
-.ck-street{border-image:none!important;border:3px solid #b48cff!important;background:#f3ecff!important;box-shadow:inset 0 0 0 2px #fff}
-.ck-street:hover{background:#ebe0ff!important}
-.ck-street b{color:#8a5ad8!important}
-.ck-street .ck-sn{color:#a07ad8!important}
-.ck-street em{color:#8a5ad8!important}
+.ck-street{filter:hue-rotate(-62deg) saturate(1.1)}
 .ck-street em::before{content:'📖 '}
 </style>
 <style>
@@ -1527,22 +1523,33 @@ setTimeout(()=>{mc.classList.remove('spin');$('#gc-rttl').textContent=n===1?`${b
 $('#gc-ritems').innerHTML=res.slice().sort((a,b)=>a[0]-b[0]).map(g=>`<span class="gc-it r${g[0]}"><b>${g[0]}등</b><i>${g[2]}</i><em>${g[1]}</em></span>`).join('');
 $('#gc-rsay').textContent=R(GC_LINE[best[0]]);const cps=[...new Set(res.filter(g=>g[4]).map(g=>g[0]))].sort();$('#gc-rcp').innerHTML=cps.map(r=>`<button class="ck-btn" data-cp="${r}">🎟 ${r}등 쿠폰 저장</button>`).join('');$('#gc-rcp').hidden=!cps.length;const rb=$('#gc-res');rb.classList.toggle('big',best[0]<=2);rb.hidden=false;best[0]<=2?SFX.result('s'):SFX.jingle();gcBusy=false;},1700);}
 const cpImg=new Image();cpImg.src='images/love-mini.webp';let cpRank=1,cpNo='';
-function cpDraw(){const c=$('#gc-cv'),o=c.getContext('2d'),W=1000,H=560,[r,n,ic,pc,cd]=GC[cpRank-1],nm=($('#gc-name').value||'').trim(),gold=r===1;
-o.clearRect(0,0,W,H);o.fillStyle=gold?'#fff4d6':'#ffeaf3';o.fillRect(0,0,W,H);o.fillStyle='rgba(255,255,255,.8)';for(let y=-40;y<H+40;y+=56)for(let x=-40;x<W+40;x+=56){[[0,0],[28,28]].forEach(([a,b])=>{o.beginPath();o.arc(x+a,y+b,9,0,7);o.fill();});}
-const X=40,Y=40,CW=920,CH=480,ac=gold?'#d8a020':'#ff6fae',dk=gold?'#9a6a00':'#c2306f';
-o.fillStyle='#fff';o.strokeStyle=ac;o.lineWidth=8;o.beginPath();o.rect(X,Y,CW,CH);o.fill();o.stroke();
-o.fillStyle=gold?'#fff4d6':'#ffeaf3';[[X,Y+CH/2],[X+CW,Y+CH/2]].forEach(([a,b])=>{o.beginPath();o.arc(a,b,34,0,7);o.fill();o.stroke();});
-o.setLineDash([14,12]);o.lineWidth=4;o.beginPath();o.moveTo(X+680,Y+20);o.lineTo(X+680,Y+CH-20);o.stroke();o.setLineDash([]);
-o.fillStyle=ac;o.fillRect(X,Y,CW,64);o.fillStyle='#fff';o.font='bold 26px Galmuri11, monospace';o.textAlign='left';o.fillText("♥ LOVE'S GACHA COUPON ♥",X+30,Y+42);o.textAlign='right';o.fillText('No. '+cpNo,X+CW-30,Y+42);
-o.textAlign='left';o.fillStyle=dk;o.font='bold 30px Galmuri11, monospace';o.fillText(r+'등 당첨',X+50,Y+124);
-o.fillStyle='#3a2a33';o.font='bold 54px Galmuri11, monospace';o.fillText(n,X+50,Y+198);
-o.fillStyle='#7a5566';o.font='26px Galmuri11, monospace';o.fillText(cd,X+50,Y+250);
-o.fillStyle=dk;o.font='bold 40px Galmuri11, monospace';o.fillText(nm?'To. '+nm+' 님':'To. ________ 님',X+50,Y+340);
-o.fillStyle='#b98aa0';o.font='20px Galmuri11, monospace';const d=new Date();o.fillText(`발행 ${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()} · Love Games 러브 스트리트`,X+50,Y+CH-36);
-o.imageSmoothingEnabled=false;if(cpImg.complete&&cpImg.naturalWidth){const h=260,w=h*cpImg.naturalWidth/cpImg.naturalHeight;o.drawImage(cpImg,X+680+(240-w)/2,Y+110,w,h);}
-o.font='64px serif';o.textAlign='center';o.fillText(ic,X+800,Y+CH-40);
-o.save();o.translate(X+590,Y+390);o.rotate(-.2);o.strokeStyle=gold?'rgba(216,160,32,.85)':'rgba(226,64,138,.8)';o.lineWidth=5;o.beginPath();o.arc(0,0,56,0,7);o.stroke();o.fillStyle=o.strokeStyle;o.font='bold 22px Galmuri11, monospace';o.fillText('LOVE',0,-4);o.font='bold 18px Galmuri11, monospace';o.fillText('APPROVED',0,22);o.restore();}
-function cpOpen(r){cpRank=r;cpNo=String(Date.now()).slice(-6)+'-'+r;$('#gc-cpw').hidden=false;cpDraw();SFX.pick();setTimeout(()=>$('#gc-name').focus(),50);}
+function cpDraw(){const c=$('#gc-cv'),o=c.getContext('2d'),[r,n,ic,pc,cd]=GC[cpRank-1],nm=($('#gc-name').value||'').trim();
+const w=250,h=140,b=document.createElement('canvas');b.width=w;b.height=h;const g=b.getContext('2d');
+const PK='#ff6fae',PD='#c2306f',PL='#ffd3e6',BG='#ffeaf3',INK='#3a2a33';
+const R=(x,y,ww,hh,col)=>{g.fillStyle=col;g.fillRect(x,y,ww,hh);};
+R(0,0,w,h,BG);for(let y=2;y<h;y+=10)for(let x=(y/10%2?7:2);x<w;x+=10)R(x,y,2,2,'#fff');
+const X=8,Y=8,CW=234,CH=124;
+R(X+2,Y,CW-4,CH,PD);R(X,Y+2,CW,CH-4,PD);R(X+2,Y+2,CW-4,CH-4,'#fff');
+R(X+2,Y+2,CW-4,16,PK);R(X+2,Y+18,CW-4,1,PD);
+const notch=(cx,cy)=>{for(let dy=-7;dy<=7;dy++){const hw=Math.round(Math.sqrt(49-dy*dy));R(cx-hw,cy+dy,hw*2+1,1,PD);}for(let dy=-5;dy<=5;dy++){const hw=Math.round(Math.sqrt(30-dy*dy));R(cx-hw,cy+dy,hw*2+1,1,BG);}};
+notch(X,Y+CH/2);notch(X+CW,Y+CH/2);
+for(let y=Y+24;y<Y+CH-6;y+=6)R(X+168,y,1,3,PK);
+const HEART=['.xx.xx.','xxxxxxx','xxxxxxx','.xxxxx.','..xxx..','...x...'];
+const heart=(x,y,col)=>HEART.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch==='x')R(x+i,y+j,1,1,col);}));
+const T=(t,x,y,size,col,align='left',fam='Galmuri11')=>{const m=document.createElement('canvas');m.width=w;m.height=h;const q=m.getContext('2d');q.font=`${size}px ${fam}, monospace`;q.textAlign=align;q.textBaseline='alphabetic';q.fillStyle=col;q.fillText(t,x,y);const d=q.getImageData(0,0,w,h),a=d.data;for(let k=3;k<a.length;k+=4)a[k]=a[k]>110?255:0;q.putImageData(d,0,0);g.drawImage(m,0,0);};
+T("LOVE'S GACHA COUPON",X+20,Y+14,10,'#fff','left','Galmuri9');heart(X+8,Y+6,'#fff');heart(X+CW-15,Y+6,'#fff');
+T('No.'+cpNo,X+CW-20,Y+14,10,'#fff','right','Galmuri9');
+R(X+12,Y+26,34,13,PK);T(r+'등 당첨',X+29,Y+36,10,'#fff','center','Galmuri9');
+T(n,X+12,Y+57,15,INK,'left','Galmuri14');
+T(cd||'러브가 준비한 선물',X+12,Y+70,10,'#7a5566','left','Galmuri9');
+R(X+12,Y+78,150,1,PL);
+T(nm?'To. '+nm+' 님':'To. ______ 님',X+12,Y+97,12,PD);
+const d=new Date();T(`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()} · Love Games`,X+12,Y+CH-8,10,'#c79ab0','left','Galmuri9');
+if(cpImg.complete&&cpImg.naturalWidth){const hh=78,ww=Math.round(hh*cpImg.naturalWidth/cpImg.naturalHeight);g.imageSmoothingEnabled=true;g.drawImage(cpImg,X+170+Math.round((62-ww)/2),Y+24,ww,hh);}
+heart(X+190,Y+CH-14,PK);heart(X+200,Y+CH-18,PL);heart(X+182,Y+CH-20,PL);
+const sx=X+146,sy=Y+96;g.globalAlpha=.85;for(let a=0;a<360;a+=4){const px=Math.round(sx+13*Math.cos(a*Math.PI/180)),py=Math.round(sy+13*Math.sin(a*Math.PI/180));R(px,py,1,1,PK);}T('LOVE',sx,sy-1,10,PK,'center','Galmuri9');T('OK♥',sx,sy+9,10,PK,'center','Galmuri9');g.globalAlpha=1;
+o.imageSmoothingEnabled=false;o.clearRect(0,0,1000,560);o.drawImage(b,0,0,1000,560);}
+function cpOpen(r){cpRank=r;cpNo=String(Date.now()).slice(-6)+'-'+r;$('#gc-cpw').hidden=false;cpDraw();try{Promise.all(['10px Galmuri9','12px Galmuri11','15px Galmuri14'].map(f=>document.fonts.load(f))).then(()=>{if(!$('#gc-cpw').hidden)cpDraw();});}catch(e){}SFX.pick();setTimeout(()=>$('#gc-name').focus(),50);}
 $('#gc-name').addEventListener('input',cpDraw);cpImg.onload=()=>{if(!$('#gc-cpw').hidden)cpDraw();};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cp],[data-cpsave],[data-cpclose]');if(!b)return;if(b.dataset.cp)cpOpen(+b.dataset.cp);else if(b.dataset.cpclose)$('#gc-cpw').hidden=true;else{const nm=($('#gc-name').value||'').trim();if(!nm){SFX.buzz();$('#gc-name').classList.remove('no');void $('#gc-name').offsetWidth;$('#gc-name').classList.add('no');$('#gc-name').focus();return;}cpDraw();const a=document.createElement('a');a.download=`coupon-${cpRank}-${nm.replace(/[\\/:*?"<>|]/g,'')}.png`;a.href=$('#gc-cv').toDataURL('image/png');a.click();SFX.jingle();}});
 let hubFrom=null;document.addEventListener('click',e=>{const b=e.target.closest('[data-hub]');if(!b)return;if(b.dataset.hub==='open'){hubFrom=['#ck-mode','#ck-ointro'].find(x=>!$(x).hidden)||null;if(hubFrom)$(hubFrom).hidden=true;dexCount();$('#ck-hub').hidden=false;SFX.pick();}else{$('#ck-hub').hidden=true;if(hubFrom)$(hubFrom).hidden=false;}});
