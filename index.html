@@ -877,7 +877,7 @@ const fade=$('#fade');
 const d=new Date();$('#tb-date').textContent=`${String(d.getMonth()+1).padStart(2,'0')}월${String(d.getDate()).padStart(2,'0')}일`;
 let cur='warn'; const TAB={gs:'게임',warn:'주의사항',title:'타이틀',adv:'대화',menu:'메뉴',cake:'케이크 만들기'};
 const stack=[];
-function go(id,cb,isBack){bnOutMsg();closeAll();if(id!==cur)SFX.swoosh();if(!isBack&&cur!==id)stack.push(cur);if(id==='title')stack.length=0;fade.classList.add('on');setTimeout(()=>{$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));bgmSwitch(id==='cake'?CAKE_VID:VID);cur=id;$('#back').hidden=(id==='lock'||id==='warn'||id==='title');$('#tb-tab').textContent=TAB[id];cb&&cb();fade.classList.remove('on');},420);}
+function go(id,cb,isBack){bnOutMsg();closeAll();if(id!==cur)SFX.swoosh();if(!isBack&&cur!==id)stack.push(cur);if(id==='title')stack.length=0;fade.classList.add('on');setTimeout(()=>{$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));bgmSwitch(id==='cake'?CAKE_VID:VID);cur=id;$('#back').hidden=(id==='lock'||id==='warn'||id==='title');$('#tb-tab').textContent=TAB[id];cb&&cb();try{var hh=id==='cake'?'#cake':location.pathname+location.search;if((id==='cake')!==(location.hash==='#cake'))history.replaceState(null,'',hh)}catch(_){}fade.classList.remove('on');},420);}
 const toTitle=()=>go('title',()=>setSel($('.t-menu'),0));
 function goBack(){const open=$$('.modal').find(m=>!m.hidden);if(open){open.hidden=true;return;}
 let prev=stack.pop();while(prev==='warn'||prev==='lock')prev=stack.pop();if(cur==='adv'){go('gs',refreshGs,true);return;}if(prev==='gs'){go('gs',refreshGs,true);return;}
@@ -1019,7 +1019,7 @@ function pwOk(){const inp=$('#lock-in');if(!inp)return true;try{if(sessionStorag
 try{if(sessionStorage.getItem('lg-ok')==='1'&&$('#pw-row'))$('#pw-row').hidden=true;}catch(e){}
 if($('#lock-in'))$('#lock-in').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#warn [data-act=agree]').click();}});
 $('#warn nav').addEventListener('click',e=>{const b=e.target.closest('.cmd');if(!b)return;
-if(b.dataset.act==='agree'){if(!pwOk())return;bgmStart();toTitle();}
+if(b.dataset.act==='agree'){if(!pwOk())return;bgmStart();if(location.hash==='#cake')openCake();else toTitle();}
 if(b.dataset.act==='leave'){history.length>1?history.back():toTitle();}});
 $$('.tl-cat').forEach(t=>t.addEventListener('click',()=>{
 $$('.tl-cat').forEach(x=>x.classList.toggle('sel',x===t));
@@ -1051,7 +1051,7 @@ seen.forEach(l=>{const d=document.createElement('div');d.className='log-item';
 if(l.name){const n=document.createElement('b');n.textContent=l.name;d.appendChild(n);}
 d.appendChild(document.createTextNode(l.text));L.appendChild(d);});
 closeAll();$('#log').hidden=false;}
-const openCake=()=>go('cake',()=>CK.open());
+const openCake=()=>go('cake',()=>CK.open());window.addEventListener('hashchange',()=>{if(location.hash==='#cake'&&cur!=='cake'&&cur!=='warn'&&cur!=='lock')openCake();});
 const CK=(()=>{
 const cv=$('#cake-cv'), g=cv.getContext('2d'), CX=64, PLATE=94, TIME=60;
 const FLAV={vanilla:['#f3d9a4','#d6b16e','#fbe9c4'],choco:['#7a4a38','#4f2e22','#94604a'],berry:['#f7a6c8','#d9719a','#fcd0e2'],black:['#3a3036','#1f191d','#5a4c55']};
