@@ -350,6 +350,26 @@
 .gc-it.r1{border-color:#ffc94a;background:#fff8e2}.gc-it.r1 b{color:#d09000}
 .gc-rsay{margin:0 0 10px;font-size:11px;color:#7a5566}
 </style>
+<style>
+.hub-box{width:min(94%,560px)!important}
+.hub-row{display:flex;justify-content:center;gap:12px;margin:4px 0 6px}
+.hub-it{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 8px;font:inherit;color:#3a2a33;background:#fff6fa;border:2px solid #f9b6d0;cursor:pointer;transition:transform .15s}
+.hub-it:hover{transform:translateY(-3px);border-color:#ff6fae}
+.hub-it svg{width:100%;height:150px;display:block}
+.hub-it b{font-size:12px;color:#e2408a}
+.hub-it span{font-size:9px;color:#b98aa0}
+.hub-it.lock svg{filter:grayscale(.35)}
+.hub-msg{margin:4px 0 0;font-size:10.5px;color:#7a5566;min-height:15px}
+.hub-msg.pop{animation:gcno .4s}
+.gc-mach{width:150px!important;height:210px!important}
+.gc-svg{width:100%;height:100%;display:block}
+.hub-it:hover .gc-caps,.gc-mach.spin .gc-caps{animation:gcjig .3s 3 ease-in-out}
+.gc-mach.spin .gc-knob{animation:gcknob .9s ease-in-out}
+@keyframes gcjig{25%{transform:translate(2px,-4px) rotate(3deg)}75%{transform:translate(-2px,-2px) rotate(-3deg)}}
+.gc-tap{animation:gctap 1.2s ease-in-out infinite;transform-origin:18px 138px}
+@keyframes gctap{50%{transform:scale(1.08) rotate(-4deg)}}
+.gc-cap{left:63px;right:auto!important;top:170px!important;width:24px!important;height:24px!important}
+</style>
 </head>
 <body>
 <div class="os">
@@ -785,7 +805,7 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <button class="ck-mcard" data-mode="1"><span class="ck-sn">STAGE 1</span><b>케이크 교실</b><span>러브한테 기초부터<br>하나씩 배워요</span><em id="ck-best1"></em></button>
 <button class="ck-mcard" data-mode="2" id="ck-m2"><span class="ck-sn">STAGE 2</span><b>손님 주문</b><span>손님 3명의 주문대로<br>케이크 만들기</span><em id="ck-lock2"></em></button>
 </div>
-<div class="ck-extra"><button class="ck-btn ck-dexbtn" data-dex="open">📖 손님 도감 <span class="ck-dexn"></span></button><button class="ck-btn ck-dexbtn" data-gc="open">🎁 가챠</button><button class="ck-btn ck-dexbtn ck-lockbtn" data-gc="shop">👗 옷가게 🔒</button></div>
+<button class="ck-btn ck-dexbtn" data-hub="open">🎀 러브 스트리트</button>
 </div>
 </div>
 <!-- 손님 주문 설명 창 -->
@@ -798,7 +818,7 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <p class="ck-rule">영업 시간은 <b>3분</b>! 그동안 손님이 계속 줄을 서요.<br>케이크마다 가격이 있고, 사진이랑 비슷할수록 하트(돈)와 팁을 더 받아요.<br>날이 갈수록 케이크가 화려해져요.</p>
 <button class="ck-btn main ck-start" id="ck-ostart">▶ 가게 문 열기</button>
 <button class="ck-btn ck-start ck-ofresh" id="ck-ofresh" hidden>처음부터 하기</button>
-<button class="ck-btn ck-dexbtn" data-dex="open">📖 손님 도감 <span class="ck-dexn"></span></button>
+<button class="ck-btn ck-dexbtn" data-hub="open">🎀 러브 스트리트</button>
 </div>
 </div>
 <!-- 손님 도감 -->
@@ -814,13 +834,85 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <button class="ck-btn main ck-dexclose" data-dex="close">닫기</button>
 </div>
 </div>
+<!-- 러브 스트리트 -->
+<div class="ck-intro" id="ck-hub" hidden>
+<div class="win ck-ibox hub-box">
+<p class="ck-mtag">♥ LOVE'S STREET ♥</p>
+<p class="ck-mttl">러브 스트리트</p>
+<div class="hub-row">
+<button class="hub-it" data-dex="open"><svg class="bk-svg" viewBox="0 0 120 176" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="60" cy="168" rx="40" ry="6" fill="rgba(90,58,72,.15)"/>
+<path d="M44 120L36 166M76 120L84 166M40 150H80" stroke="#5a3a48" stroke-width="3" stroke-linecap="round"/>
+<path d="M14 120L24 70Q42 62 60 74Q78 62 96 70L106 120Q80 110 60 122Q40 110 14 120Z" fill="#ff8cb4" stroke="#5a3a48" stroke-width="3" stroke-linejoin="round"/>
+<path d="M22 112L30 74Q45 68 58 78V116Q42 106 22 112Z" fill="#fff" stroke="#5a3a48" stroke-width="2"/>
+<path d="M98 112L90 74Q75 68 62 78V116Q78 106 98 112Z" fill="#fff" stroke="#5a3a48" stroke-width="2"/>
+<path d="M33 84H51M34 92H50M35 100H49" stroke="#f7a3b8" stroke-width="2"/>
+<path d="M78 104C70 98 68 92 72 89C75 87 78 89 78 91C78 89 81 87 84 89C88 92 86 98 78 104Z" fill="#ff6fae" stroke="#5a3a48" stroke-width="1.5"/>
+<rect x="34" y="34" width="52" height="20" rx="4" fill="#fff" stroke="#5a3a48" stroke-width="2"/>
+<text x="60" y="48" text-anchor="middle" font-size="9" font-weight="900" fill="#e2408a" font-family="sans-serif">GUEST</text>
+</svg><b>손님 도감</b><span class="ck-dexn"></span></button>
+<button class="hub-it" data-gc="open"><svg class="gc-svg" viewBox="0 0 120 176" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+<ellipse cx="60" cy="168" rx="46" ry="6" fill="rgba(90,58,72,.15)"/>
+<rect x="38" y="16" width="44" height="12" rx="3" fill="#f58fa8" stroke="#5a3a48" stroke-width="2.5"/>
+<rect x="30" y="26" width="60" height="10" rx="3" fill="#f7a3b8" stroke="#5a3a48" stroke-width="2.5"/>
+<circle cx="60" cy="11" r="6" fill="#e2607a" stroke="#5a3a48" stroke-width="2.5"/>
+<circle cx="60" cy="82" r="47" fill="#fff" stroke="#5a3a48" stroke-width="3"/>
+<clipPath id="gcclip2"><circle cx="60" cy="82" r="45"/></clipPath>
+<g clip-path="url(#gcclip2)"><rect x="10" y="30" width="100" height="100" fill="#f3fbff"/><g class="gc-caps"><g class="gc-c" transform="translate(44 86)"><circle r="13" fill="#fff" stroke="#5a3a48" stroke-width="2"/><path d="M-13 0A13 13 0 0 1 13 0Z" fill="#8fd3ff" stroke="#5a3a48" stroke-width="2"/><rect x="-6" y="-1" width="12" height="8" fill="#fff" stroke="#5a3a48" stroke-width="1.5"/><path d="M-6-1L0 4L6-1" fill="none" stroke="#5a3a48" stroke-width="1.5"/><path d="M-7.15 -8.06A10.4 10.4 0 0 1 1.3 -10.4" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/></g><g class="gc-c" transform="translate(71 90)"><circle r="13" fill="#fff" stroke="#5a3a48" stroke-width="2"/><path d="M-13 0A13 13 0 0 1 13 0Z" fill="#ffd25a" stroke="#5a3a48" stroke-width="2"/><rect x="-5" y="-1" width="10" height="7" fill="#ffe8c2" stroke="#5a3a48" stroke-width="1.3"/><path d="M-5-1H5" stroke="#ff6fae" stroke-width="2.5"/><path d="M0-1V-5" stroke="#5a3a48" stroke-width="1.3"/><path d="M-7.15 -8.06A10.4 10.4 0 0 1 1.3 -10.4" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/></g><g class="gc-c" transform="translate(58 64)"><circle r="13" fill="#fff" stroke="#5a3a48" stroke-width="2"/><path d="M-13 0A13 13 0 0 1 13 0Z" fill="#7fe0b0" stroke="#5a3a48" stroke-width="2"/><path d="M0-6L1.8-1.8L6-1.5L2.8 1.3L3.8 5.5L0 3.2L-3.8 5.5L-2.8 1.3L-6-1.5L-1.8-1.8Z" fill="#ffd25a" stroke="#5a3a48" stroke-width="1.3"/><path d="M-7.15 -8.06A10.4 10.4 0 0 1 1.3 -10.4" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/></g><g class="gc-c" transform="translate(84 66)"><circle r="13" fill="#fff" stroke="#5a3a48" stroke-width="2"/><path d="M-13 0A13 13 0 0 1 13 0Z" fill="#ff8cc0" stroke="#5a3a48" stroke-width="2"/><path d="M0 1L-7-3L-7 5ZM0 1L7-3L7 5Z" fill="#ff8cc0" stroke="#5a3a48" stroke-width="1.3"/><circle cy="1" r="1.8" fill="#e2408a"/><path d="M-7.15 -8.06A10.4 10.4 0 0 1 1.3 -10.4" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/></g><g class="gc-c" transform="translate(36 62)"><circle r="13" fill="#fff" stroke="#5a3a48" stroke-width="2"/><path d="M-13 0A13 13 0 0 1 13 0Z" fill="#b48cff" stroke="#5a3a48" stroke-width="2"/><circle r="3.5" fill="#ff8cc0" stroke="#5a3a48" stroke-width="1.3"/><path d="M-3.5 0L-7-3L-7 3ZM3.5 0L7-3L7 3Z" fill="#ffc6de" stroke="#5a3a48" stroke-width="1.2"/><path d="M-7.15 -8.06A10.4 10.4 0 0 1 1.3 -10.4" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/></g><g class="gc-c" transform="translate(62 108)"><circle r="13" fill="#fff" stroke="#5a3a48" stroke-width="2"/><path d="M-13 0A13 13 0 0 1 13 0Z" fill="#ffb3cf" stroke="#5a3a48" stroke-width="2"/><path d="M0 7C-6 2-7-2-4-4C-2-5 0-4 0-2C0-4 2-5 4-4C7-2 6 2 0 7Z" fill="#ff6fae" stroke="#5a3a48" stroke-width="1.5"/><path d="M-7.15 -8.06A10.4 10.4 0 0 1 1.3 -10.4" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/></g></g><path d="M84 44L100 60L100 76L76 44Z" fill="#fff" opacity=".7"/></g>
+<path d="M30 52A38 38 0 0 1 52 38" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M36 124H84L100 162H20Z" fill="#f28a9a" stroke="#5a3a48" stroke-width="3" stroke-linejoin="round"/>
+<rect x="40" y="122" width="40" height="8" rx="2" fill="#f7a3b8" stroke="#5a3a48" stroke-width="2.5"/>
+<rect x="46" y="134" width="28" height="18" rx="2" fill="#fff" stroke="#5a3a48" stroke-width="2"/>
+<g class="gc-knob" style="transform-origin:60px 143px"><circle cx="60" cy="143" r="7" fill="#f58fa8" stroke="#5a3a48" stroke-width="2"/><path d="M53 141H67M53 145H67" stroke="#c2306f" stroke-width="2"/></g>
+<path d="M48 162V158A12 12 0 0 1 72 158V162Z" fill="#c94a6a" stroke="#5a3a48" stroke-width="2.5"/>
+<rect x="14" y="160" width="92" height="6" rx="3" fill="#f7a3b8" stroke="#5a3a48" stroke-width="2.5"/>
+<g class="gc-tap"><path d="M2 128Q2 116 18 116Q34 116 34 128Q34 138 20 138L26 146L14 138Q2 138 2 128Z" fill="#fff" stroke="#5a3a48" stroke-width="2"/><text x="18" y="131" text-anchor="middle" font-size="10" font-weight="900" fill="#e2607a" font-family="sans-serif">TAP!</text></g>
+</svg><b>가챠</b><span>♥ 1,000</span></button>
+<button class="hub-it lock" data-gc="shop"><svg class="st-svg" viewBox="0 0 140 176" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="70" cy="168" rx="62" ry="6" fill="rgba(90,58,72,.15)"/>
+<rect x="12" y="38" width="116" height="128" fill="#ffe3ec" stroke="#5a3a48" stroke-width="3"/>
+<rect x="22" y="10" width="96" height="22" rx="4" fill="#fff" stroke="#5a3a48" stroke-width="2.5"/>
+<text x="70" y="26" text-anchor="middle" font-size="12" font-weight="900" fill="#e2408a" font-family="sans-serif" letter-spacing="1">DRESS ♥</text>
+<path d="M6 38H134V52A7.25 6 0 0 1 118.0 52A7.25 6 0 0 1 102.0 52A7.25 6 0 0 1 86.0 52A7.25 6 0 0 1 70.0 52A7.25 6 0 0 1 54.0 52A7.25 6 0 0 1 38.0 52A7.25 6 0 0 1 22.0 52A7.25 6 0 0 1 6.0 52Z" fill="#ff8cb4" stroke="#5a3a48" stroke-width="2.5"/>
+<path d="M6 38H14V52H6Z" fill="#fff" opacity=".85"/><path d="M22 38H30V52H22Z" fill="#fff" opacity=".85"/><path d="M38 38H46V52H38Z" fill="#fff" opacity=".85"/><path d="M54 38H62V52H54Z" fill="#fff" opacity=".85"/><path d="M70 38H78V52H70Z" fill="#fff" opacity=".85"/><path d="M86 38H94V52H86Z" fill="#fff" opacity=".85"/><path d="M102 38H110V52H102Z" fill="#fff" opacity=".85"/><path d="M118 38H126V52H118Z" fill="#fff" opacity=".85"/>
+<rect x="20" y="64" width="62" height="70" fill="#f3fbff" stroke="#5a3a48" stroke-width="2.5"/>
+<image href="images/shop-dress.webp" x="27" y="68" width="48" height="57" style="image-rendering:pixelated"/>
+<path d="M24 68L36 68L24 82Z" fill="#fff" opacity=".7"/>
+<rect x="18" y="134" width="66" height="6" fill="#f7a3b8" stroke="#5a3a48" stroke-width="2"/>
+<rect x="90" y="70" width="30" height="96" fill="#c94a6a" stroke="#5a3a48" stroke-width="2.5"/>
+<circle cx="114" cy="120" r="2.5" fill="#ffd25a" stroke="#5a3a48" stroke-width="1"/>
+<path d="M97 82L105 74L113 82" fill="none" stroke="#5a3a48" stroke-width="1.5"/>
+<rect x="93" y="82" width="24" height="12" rx="2" fill="#fff" stroke="#5a3a48" stroke-width="1.5"/>
+<text x="105" y="91" text-anchor="middle" font-size="6.5" font-weight="900" fill="#c94a6a" font-family="sans-serif">CLOSED</text>
+</svg><b>옷가게 🔒</b><span>준비 중</span></button>
+</div>
+<p class="hub-msg" id="hub-msg">어디 갈래? 골라 봐♡</p>
+<button class="ck-btn main ck-dexclose" data-hub="close">닫기</button>
+</div>
+</div>
 <!-- 가챠 -->
 <div class="ck-intro" id="ck-gacha" hidden>
 <div class="win ck-ibox gc-box">
 <p class="ck-mtag">♥ LOVE'S GACHA ♥</p>
 <p class="ck-mttl">러브의 행운 뽑기 <span class="gc-wallet" id="gc-wallet"></span></p>
 <div class="gc-main">
-<div class="gc-mach" id="gc-mach"><div class="gc-dome"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="gc-body"><span class="gc-knob"></span><span class="gc-slot"></span></div><span class="gc-cap" id="gc-cap"></span></div>
+<div class="gc-mach" id="gc-mach"><svg class="gc-svg" viewBox="0 0 120 176" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+<ellipse cx="60" cy="168" rx="46" ry="6" fill="rgba(90,58,72,.15)"/>
+<rect x="38" y="16" width="44" height="12" rx="3" fill="#f58fa8" stroke="#5a3a48" stroke-width="2.5"/>
+<rect x="30" y="26" width="60" height="10" rx="3" fill="#f7a3b8" stroke="#5a3a48" stroke-width="2.5"/>
+<circle cx="60" cy="11" r="6" fill="#e2607a" stroke="#5a3a48" stroke-width="2.5"/>
+<circle cx="60" cy="82" r="47" fill="#fff" stroke="#5a3a48" stroke-width="3"/>
+<clipPath id="gcclip"><circle cx="60" cy="82" r="45"/></clipPath>
+<g clip-path="url(#gcclip)"><rect x="10" y="30" width="100" height="100" fill="#f3fbff"/><g class="gc-caps"><g class="gc-c" transform="translate(44 86)"><circle r="13" fill="#fff" stroke="#5a3a48" stroke-width="2"/><path d="M-13 0A13 13 0 0 1 13 0Z" fill="#8fd3ff" stroke="#5a3a48" stroke-width="2"/><rect x="-6" y="-1" width="12" height="8" fill="#fff" stroke="#5a3a48" stroke-width="1.5"/><path d="M-6-1L0 4L6-1" fill="none" stroke="#5a3a48" stroke-width="1.5"/><path d="M-7.15 -8.06A10.4 10.4 0 0 1 1.3 -10.4" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/></g><g class="gc-c" transform="translate(71 90)"><circle r="13" fill="#fff" stroke="#5a3a48" stroke-width="2"/><path d="M-13 0A13 13 0 0 1 13 0Z" fill="#ffd25a" stroke="#5a3a48" stroke-width="2"/><rect x="-5" y="-1" width="10" height="7" fill="#ffe8c2" stroke="#5a3a48" stroke-width="1.3"/><path d="M-5-1H5" stroke="#ff6fae" stroke-width="2.5"/><path d="M0-1V-5" stroke="#5a3a48" stroke-width="1.3"/><path d="M-7.15 -8.06A10.4 10.4 0 0 1 1.3 -10.4" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/></g><g class="gc-c" transform="translate(58 64)"><circle r="13" fill="#fff" stroke="#5a3a48" stroke-width="2"/><path d="M-13 0A13 13 0 0 1 13 0Z" fill="#7fe0b0" stroke="#5a3a48" stroke-width="2"/><path d="M0-6L1.8-1.8L6-1.5L2.8 1.3L3.8 5.5L0 3.2L-3.8 5.5L-2.8 1.3L-6-1.5L-1.8-1.8Z" fill="#ffd25a" stroke="#5a3a48" stroke-width="1.3"/><path d="M-7.15 -8.06A10.4 10.4 0 0 1 1.3 -10.4" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/></g><g class="gc-c" transform="translate(84 66)"><circle r="13" fill="#fff" stroke="#5a3a48" stroke-width="2"/><path d="M-13 0A13 13 0 0 1 13 0Z" fill="#ff8cc0" stroke="#5a3a48" stroke-width="2"/><path d="M0 1L-7-3L-7 5ZM0 1L7-3L7 5Z" fill="#ff8cc0" stroke="#5a3a48" stroke-width="1.3"/><circle cy="1" r="1.8" fill="#e2408a"/><path d="M-7.15 -8.06A10.4 10.4 0 0 1 1.3 -10.4" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/></g><g class="gc-c" transform="translate(36 62)"><circle r="13" fill="#fff" stroke="#5a3a48" stroke-width="2"/><path d="M-13 0A13 13 0 0 1 13 0Z" fill="#b48cff" stroke="#5a3a48" stroke-width="2"/><circle r="3.5" fill="#ff8cc0" stroke="#5a3a48" stroke-width="1.3"/><path d="M-3.5 0L-7-3L-7 3ZM3.5 0L7-3L7 3Z" fill="#ffc6de" stroke="#5a3a48" stroke-width="1.2"/><path d="M-7.15 -8.06A10.4 10.4 0 0 1 1.3 -10.4" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/></g><g class="gc-c" transform="translate(62 108)"><circle r="13" fill="#fff" stroke="#5a3a48" stroke-width="2"/><path d="M-13 0A13 13 0 0 1 13 0Z" fill="#ffb3cf" stroke="#5a3a48" stroke-width="2"/><path d="M0 7C-6 2-7-2-4-4C-2-5 0-4 0-2C0-4 2-5 4-4C7-2 6 2 0 7Z" fill="#ff6fae" stroke="#5a3a48" stroke-width="1.5"/><path d="M-7.15 -8.06A10.4 10.4 0 0 1 1.3 -10.4" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/></g></g><path d="M84 44L100 60L100 76L76 44Z" fill="#fff" opacity=".7"/></g>
+<path d="M30 52A38 38 0 0 1 52 38" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M36 124H84L100 162H20Z" fill="#f28a9a" stroke="#5a3a48" stroke-width="3" stroke-linejoin="round"/>
+<rect x="40" y="122" width="40" height="8" rx="2" fill="#f7a3b8" stroke="#5a3a48" stroke-width="2.5"/>
+<rect x="46" y="134" width="28" height="18" rx="2" fill="#fff" stroke="#5a3a48" stroke-width="2"/>
+<g class="gc-knob" style="transform-origin:60px 143px"><circle cx="60" cy="143" r="7" fill="#f58fa8" stroke="#5a3a48" stroke-width="2"/><path d="M53 141H67M53 145H67" stroke="#c2306f" stroke-width="2"/></g>
+<path d="M48 162V158A12 12 0 0 1 72 158V162Z" fill="#c94a6a" stroke="#5a3a48" stroke-width="2.5"/>
+<rect x="14" y="160" width="92" height="6" rx="3" fill="#f7a3b8" stroke="#5a3a48" stroke-width="2.5"/>
+<g class="gc-tap"><path d="M2 128Q2 116 18 116Q34 116 34 128Q34 138 20 138L26 146L14 138Q2 138 2 128Z" fill="#fff" stroke="#5a3a48" stroke-width="2"/><text x="18" y="131" text-anchor="middle" font-size="10" font-weight="900" fill="#e2607a" font-family="sans-serif">TAP!</text></g>
+</svg><span class="gc-cap" id="gc-cap"></span></div>
 <ul class="gc-list" id="gc-list"></ul>
 </div>
 <p class="gc-msg" id="gc-msg">러브가 고른 상품이 들어 있어요. 1등을 노려 봐요♡</p>
@@ -1383,7 +1475,7 @@ const dexGet=()=>{try{return JSON.parse(localStorage.getItem(DEX_KEY))||{};}catc
 function dexAdd(id,sc){const d=dexGet(),r=d[id]||{n:0,b:0};r.n++;r.b=Math.max(r.b,sc);d[id]=r;try{localStorage.setItem(DEX_KEY,JSON.stringify(d));}catch(e){}dexCount();}
 function dexCount(){const n=Object.keys(dexGet()).length;$$('.ck-dexn').forEach(e=>e.textContent=n+'/'+DEX.length);}
 let dexFrom=null;
-function dexOpen(){dexFrom=['#ck-mode','#ck-ointro'].find(x=>!$(x).hidden)||null;if(dexFrom)$(dexFrom).hidden=true;const d=dexGet(),gr=$('#ck-dexgrid');gr.innerHTML='';
+function dexOpen(){dexFrom=['#ck-hub','#ck-mode','#ck-ointro'].find(x=>!$(x).hidden)||null;if(dexFrom)$(dexFrom).hidden=true;const d=dexGet(),gr=$('#ck-dexgrid');gr.innerHTML='';
 DEX.forEach(([id,nm])=>{const met=!!d[id],b=document.createElement('button');b.className='dx-card'+(met?'':' lock');b.dataset.id=id;b.innerHTML=`<span class="dx-ph"><img src="${GUEST[id-1].img}" alt="" draggable="false"></span><i>No.${String(id).padStart(2,'0')}</i><b>${met?nm:'???'}</b>`;gr.appendChild(b);});
 $('#ck-dexcnt').textContent=`${Object.keys(d).length}/${DEX.length}`;gr.hidden=false;$('#ck-dexinfo').hidden=true;$('#ck-dex').hidden=false;SFX.pick();}
 function dexShow(id){const d=dexGet(),r=d[id];if(!r){SFX.buzz();say('아직 안 온 손님이야. 가게 열고 기다려 보자.');return;}const [,nm,tag,desc]=DEX[id-1],G=GUEST[id-1];
@@ -1400,7 +1492,7 @@ const gcGet=()=>{try{return JSON.parse(localStorage.getItem(GC_KEY))||{};}catch(
 let gcBusy=false,gcFrom=null;
 function gcPick(){let r=Math.random()*100;for(const g of GC){if((r-=g[3])<0)return g;}return GC[GC.length-1];}
 function gcRender(){const h=gcGet();$('#gc-wallet').textContent=won(ls('lovegames-cake-money'));$('#gc-list').innerHTML=GC.map(([r,n,ic,pc])=>`<li class="r${r}"><b>${r}등</b><span class="ic">${ic}</span><span class="nm">${n}</span><em>${pc}%</em><i>${h[r]?'×'+h[r]:''}</i></li>`).join('');}
-function gcOpen(){gcFrom=['#ck-mode','#ck-ointro'].find(x=>!$(x).hidden)||null;if(gcFrom)$(gcFrom).hidden=true;gcRender();$('#gc-res').hidden=true;$('#ck-gacha').hidden=false;SFX.pick();}
+function gcOpen(){gcFrom=['#ck-hub','#ck-mode','#ck-ointro'].find(x=>!$(x).hidden)||null;if(gcFrom)$(gcFrom).hidden=true;gcRender();$('#gc-res').hidden=true;$('#ck-gacha').hidden=false;SFX.pick();}
 function gcDraw(n){if(gcBusy)return;const cost=n===10?9000:1000,m=ls('lovegames-cake-money');if(m<cost){SFX.buzz();$('#gc-msg').textContent=`하트가 모자라요. ${won(cost)} 필요해요. 가게에서 벌어 와요!`;$('#gc-wallet').classList.remove('no');void $('#gc-wallet').offsetWidth;$('#gc-wallet').classList.add('no');return;}
 ls('lovegames-cake-money',m-cost);gcBusy=true;$('#gc-msg').textContent='두근두근…';const res=[...Array(n)].map(gcPick),h=gcGet();res.forEach(g=>h[g[0]]=(h[g[0]]||0)+1);try{localStorage.setItem(GC_KEY,JSON.stringify(h));}catch(e){}
 const best=res.reduce((a,g)=>g[0]<a[0]?g:a,res[0]);gcRender();const mc=$('#gc-mach'),cap=$('#gc-cap');cap.className='gc-cap';mc.classList.remove('spin');void mc.offsetWidth;mc.classList.add('spin');SFX.swoosh();
@@ -1408,8 +1500,9 @@ setTimeout(()=>{cap.className='gc-cap r'+best[0]+' drop';SFX.pon();},900);
 setTimeout(()=>{mc.classList.remove('spin');$('#gc-rttl').textContent=n===1?`${best[0]}등 당첨!`:`10회 결과 · 최고 ${best[0]}등!`;
 $('#gc-ritems').innerHTML=res.slice().sort((a,b)=>a[0]-b[0]).map(g=>`<span class="gc-it r${g[0]}"><b>${g[0]}등</b><i>${g[2]}</i><em>${g[1]}</em></span>`).join('');
 $('#gc-rsay').textContent=R(GC_LINE[best[0]]);const rb=$('#gc-res');rb.classList.toggle('big',best[0]<=2);rb.hidden=false;best[0]<=2?SFX.result('s'):SFX.jingle();gcBusy=false;},1700);}
+let hubFrom=null;document.addEventListener('click',e=>{const b=e.target.closest('[data-hub]');if(!b)return;if(b.dataset.hub==='open'){hubFrom=['#ck-mode','#ck-ointro'].find(x=>!$(x).hidden)||null;if(hubFrom)$(hubFrom).hidden=true;dexCount();$('#ck-hub').hidden=false;SFX.pick();}else{$('#ck-hub').hidden=true;if(hubFrom)$(hubFrom).hidden=false;}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gc]');if(!b)return;const a=b.dataset.gc;
-if(a==='open')gcOpen();else if(a==='shop'){SFX.buzz();say('옷가게는 아직 준비 중이야. 조금만 기다려.');}
+if(a==='open')gcOpen();else if(a==='shop'){SFX.buzz();const h=$('#hub-msg');h.textContent='옷가게는 아직 준비 중이야. 조금만 기다려.';h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop');}
 else if(a==='1'||a==='10')gcDraw(+a);else if(a==='ok'){$('#gc-res').hidden=true;$('#gc-cap').className='gc-cap';}
 else if(a==='close'&&!gcBusy){$('#ck-gacha').hidden=true;if(gcFrom)$(gcFrom).hidden=false;}});
 const MONEY_KEY='lovegames-cake-money',DAY_KEY='lovegames-cake-day';
