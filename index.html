@@ -452,7 +452,7 @@
 /* 캐릭터 */
 .pz-p{position:absolute;padding:0;margin:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pz-b{display:block;width:100%;height:100%;transform-origin:50% 100%}
-.pz-b img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;pointer-events:none}
+.pz-b{position:relative}.pz-b img{position:absolute;left:50%;bottom:0;display:block;height:100%;width:auto;max-width:none;transform:translateX(-50%);pointer-events:none}
 .pz-p.flip .pz-b{transform:scaleX(-1)}
 .pz-p.walk .pz-b{animation:pzbob .42s steps(2) infinite}
 .pz-p.flip.walk .pz-b{animation:pzbobf .42s steps(2) infinite}
@@ -606,9 +606,9 @@
 .ds-cur::after{content:'';position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,#fff 0 6px,#ffd3e6 6px 12px);border-bottom:2px solid #3a2a33}
 .ds-mir{position:absolute;right:58px;top:22px;width:34px;height:60px;border:3px solid #fff;outline:2px solid #3a2a33;border-radius:18px 18px 4px 4px;background:linear-gradient(135deg,#ffe9f2,#fff 40%,#ffe9f2);z-index:1}
 .ds-sign{position:absolute;left:50%;top:6px;transform:translateX(-50%);margin:0;padding:1px 8px;font-size:9px;letter-spacing:2px;color:#fff;background:#e2408a;border:2px solid #3a2a33;z-index:3}
-.ds-stage{position:absolute;left:46px;right:46px;bottom:6px;top:26px;display:flex;justify-content:center;align-items:flex-end;gap:2px;z-index:2}
-.ds-fig{position:relative;height:100%;max-width:26%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
-.ds-fig img{height:88%;width:auto;max-width:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 3px 0 rgba(90,58,72,.18))}
+.ds-stage{position:absolute;left:46px;right:46px;bottom:6px;top:26px;display:flex;justify-content:center;align-items:flex-end;gap:0;z-index:2}
+.ds-fig{position:relative;height:100%;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.ds-fig img{height:88%;width:auto;filter:drop-shadow(0 3px 0 rgba(90,58,72,.18))}
 .ds-fig b{font-size:9px;color:#fff;background:rgba(43,35,41,.7);padding:0 5px;margin-top:1px;white-space:nowrap}
 .ds-empty{margin:auto auto 40px;text-align:center;font-size:11px;color:#b98aa0;line-height:1.6}.ds-empty small{font-size:9.5px}
 .ds-cards{flex:1;min-height:0;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 4px}
@@ -1896,12 +1896,12 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-cpsend]')){cpSe
 let dsFrom=null,dsAsk=null;
 const dsCandy=p=>{const m=ls(MONEY_KEY);return m>=p?0:Math.ceil((p-m)/100);};
 function dsOpen(){dsFrom=['#ck-hub','#ck-mode','#ck-ointro'].find(x=>!$(x).hidden)||null;if(dsFrom)$(dsFrom).hidden=true;dsAsk=null;$('#ds-msg').textContent='옷 카드를 누르면 피팅룸에서 미리 입어 봐요.';dsTry={};dsRender();$('#ck-dress').hidden=false;SFX.pick();}
-let dsSel=[],dsTry={};$('#ds-cards').addEventListener('wheel',e=>{const c=e.currentTarget;if(c.scrollWidth>c.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){c.scrollLeft+=e.deltaY;e.preventDefault();}},{passive:false});
+let dsSel=[],dsTry={};function dsFit(){const st=$('#ds-stage'),f=[...st.querySelectorAll('.ds-fig')];if(!f.length)return;f.forEach(x=>x.style.height='100%');const tw=f.reduce((a,x)=>a+x.offsetWidth,0),aw=st.clientWidth;if(tw>aw)f.forEach(x=>x.style.height=(aw/tw*100)+'%');}$('#ds-cards').addEventListener('wheel',e=>{const c=e.currentTarget;if(c.scrollWidth>c.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){c.scrollLeft+=e.deltaY;e.preventDefault();}},{passive:false});
 function dsRender(){const d=dexGet(),own=skOwn(),w=wearGet();$('#ds-wallet').textContent=won(ls(MONEY_KEY))+' · 🍬 '+candyLeft();
 dsSel=dsSel.filter(k=>k===0||d[k]);const gI=k=>k?GUEST[k-1].img:LOVE_IMG,gN=k=>k?DEX[k-1][1]:'러브';
 $('#ds-gl').innerHTML=[LOVE_DEX,...DEX].map(([k,nm])=>{const met=k===0||!!d[k],n=SKINS.filter(x=>x.k===k).length,on=dsSel.includes(k);
 return `<button type="button" class="ds-g${met?'':' lock'}${on?' on':''}" data-ds="pick" data-k="${k}"${met?'':' disabled'}><span><img src="${gI(k)}" alt="" draggable="false"></span><b>${met?nm:'???'}</b><small>${n?'👗 '+n:'준비 중'}</small></button>`;}).join('');
-$('#ds-stage').innerHTML=dsSel.length?dsSel.map(k=>`<span class="ds-fig"><img src="${dsTry[k]||wearOf(k)}" alt="" draggable="false"><b>${gN(k)}</b></span>`).join(''):'<p class="ds-empty">왼쪽에서 손님을 골라 봐요<br><small>여러 명 같이 골라도 돼요</small></p>';
+$('#ds-stage').innerHTML=dsSel.length?dsSel.map(k=>`<span class="ds-fig"><img src="${dsTry[k]||wearOf(k)}" alt="" draggable="false"><b>${gN(k)}</b></span>`).join(''):'<p class="ds-empty">왼쪽에서 손님을 골라 봐요<br><small>여러 명 같이 골라도 돼요</small></p>';$$('#ds-stage img').forEach(i=>{if(i.complete)dsFit();else i.onload=dsFit;});dsFit();
 $('#ds-cards').innerHTML=dsSel.map(k=>{const G={img:gI(k)},nm=gN(k),cur=dsTry[k]||wearOf(k),list=SKINS.filter(x=>x.k===k);
 const base=`<div class="ds-it${cur===G.img?' try':''}" data-ds="try" data-k="${k}" data-u="${G.img}"><span class="ds-ph"><img src="${G.img}" alt="" draggable="false"></span><b>${nm}</b><small>기본</small>${w[k]?`<button class="ck-btn" data-ds="wear" data-k="${k}">기본으로 입기</button>`:'<button class="ck-btn" disabled>입는 중</button>'}</div>`;
 return base+list.map(x=>{const has=own.includes(x.id),on=w[x.k]===x.img;
@@ -2206,7 +2206,7 @@ el.addEventListener('wheel',e=>{if(e.target.closest('.pz-pop,.pz-gbox,.hm'))retu
 $('#pz-l').addEventListener('click',e=>{e.stopPropagation();camT=Math.max(0,cam-W*.7);});
 $('#pz-r').addEventListener('click',e=>{e.stopPropagation();camT=Math.min(WW-W,cam+W*.7);});
 /* ===== 걷기 ===== */
-function place(){ppl.forEach(p=>{const f=(p.y-Y0)/(Y1-Y0),h=H*(.115+.045*f)*(p.fixed?1.1:1),e=p.el;e.style.height=h+'px';e.style.width=h*.95+'px';
+function place(){ppl.forEach(p=>{const f=(p.y-Y0)/(Y1-Y0),h=H*(.115+.045*f),e=p.el;e.style.height=h+'px';e.style.width=h*.95+'px';
 e.style.left=(p.x*WW-h*.475)+'px';e.style.top=(p.y*H-h)+'px';e.style.zIndex=10+Math.round(p.y*100);e.classList.toggle('flip',p.flip);});}
 function step(t){if(el.hidden||cur!=='cake'){raf=0;return;}const dt=Math.min(.05,(t-last)/1000||0);last=t;
 if(!hm.hidden){homeStep(dt);drawFx(dt,hfxc,hfxcv,hm);raf=requestAnimationFrame(step);return;}
