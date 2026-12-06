@@ -1819,7 +1819,7 @@ const of=$('#dx-outfits');of.innerHTML='';const OL=[...new Set([...(G.imgs||[G.i
 $('#ck-dexgrid').hidden=true;$('#ck-dexinfo').hidden=false;SFX.pick();}
 document.addEventListener('click',e=>{const bb=e.target.closest('#dx-buy');if(bb){dexBuy(+bb.dataset.id);return;}const b=e.target.closest('[data-dex],.dx-card');if(!b)return;if(b.classList.contains('dx-card'))return dexShow(+b.dataset.id);const a=b.dataset.dex;if(a==='open')dexOpen();if(a==='list'){$('#ck-dexinfo').hidden=true;$('#ck-dexgrid').hidden=false;}if(a==='close'&&!$('#ck-dexinfo').hidden){$('#ck-dexinfo').hidden=true;$('#ck-dexgrid').hidden=false;return;}if(a==='close'){$('#ck-dex').hidden=true;if(dexFrom)$(dexFrom).hidden=false;}});
 dexCount();
-const GC=[[1,'드림 의상 디자인권','👗',0.2,'여러분의 드림 의상을|만들어 드릴게요'],[2,'컨셉 짤뽑','🖼️',1,'정해진 컨셉에 맞추어|짤뽑을 드려요'],[3,'손님 초대장','🎫',5,''],[4,'손님 선택권','💝',15,''],[5,'딸기 사탕','🍬',78.8,'']];
+const GC=[[1,'드림 의상 디자인권','👗',0.5,'여러분의 드림 의상을|만들어 드릴게요'],[2,'컨셉 짤뽑','🖼️',2,'정해진 컨셉에 맞추어|짤뽑을 드려요'],[3,'손님 초대장','🎫',10,''],[4,'손님 선택권','💝',25,''],[5,'딸기 사탕','🍬',62.5,'']];
 const GC_KEY='lovegames-cake-gacha',GC_LINE={1:['1등?! 드림 의상이다… 이름 꼭 적어서 가져가.','대박. 1등이야. 쿠폰 저장하는 거 잊지 마.'],2:['2등! 컨셉 짤뽑이다. 이름 적고 저장해.'],3:['3등! 초대장 한 장. 열 장 모이면 쓸 수 있어.','초대장이다~ 열 장 모아서 누구 부를지 생각해 둬.'],4:['4등~ 선택권 한 장. 열 장 모이면 손님 하나 골라.'],5:['사탕이다. 아- 해 봐.','꽝 아니야, 사탕이야. 맛있어.']};
 const gcGet=()=>{try{return JSON.parse(localStorage.getItem(GC_KEY))||{};}catch(e){return {};}};
 let gcBusy=false,gcFrom=null;
