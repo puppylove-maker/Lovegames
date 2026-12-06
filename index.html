@@ -758,7 +758,7 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <div class="ck-dexgrid" id="ck-dexgrid"></div>
 <div class="ck-dexinfo" id="ck-dexinfo" hidden>
 <div class="dx-pic"><img id="dx-img" src="" alt="" draggable="false"><div class="dx-outfits" id="dx-outfits"></div></div>
-<div class="dx-txt"><span class="dx-no" id="dx-no"></span><b id="dx-name"></b><em id="dx-tag"></em><p id="dx-desc"></p><p class="dx-line" id="dx-line"></p><p class="dx-stat" id="dx-stat"></p><button class="ck-btn" data-dex="list">◀ 목록</button></div>
+<div class="dx-txt"><span class="dx-no" id="dx-no"></span><b id="dx-name"></b><em id="dx-tag"></em><p id="dx-desc"></p><p class="dx-line" id="dx-line"></p><p class="dx-stat" id="dx-stat"></p></div>
 </div>
 <button class="ck-btn main ck-dexclose" data-dex="close">닫기</button>
 </div>
@@ -1326,7 +1326,7 @@ $('#dx-line').textContent=r.b>=80?'“'+G.hi+'”':'“'+(G.mid||'')+'”';
 $('#dx-stat').innerHTML=`방문 <b>${r.n}</b>번 · 최고 <b>${r.b}</b>점`;
 const of=$('#dx-outfits');of.innerHTML='';if(G.imgs){G.imgs.forEach((u,k)=>{const t=document.createElement('img');t.src=u;t.alt='';t.draggable=false;t.className=k?'':'on';t.onclick=()=>{$('#dx-img').src=u;$$('img',of).forEach(x=>x.classList.toggle('on',x===t));};of.appendChild(t);});}of.hidden=!G.imgs;
 $('#ck-dexgrid').hidden=true;$('#ck-dexinfo').hidden=false;SFX.pick();}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-dex],.dx-card');if(!b)return;if(b.classList.contains('dx-card'))return dexShow(+b.dataset.id);const a=b.dataset.dex;if(a==='open')dexOpen();if(a==='list'){$('#ck-dexinfo').hidden=true;$('#ck-dexgrid').hidden=false;}if(a==='close'){$('#ck-dex').hidden=true;if(dexFrom)$(dexFrom).hidden=false;}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dex],.dx-card');if(!b)return;if(b.classList.contains('dx-card'))return dexShow(+b.dataset.id);const a=b.dataset.dex;if(a==='open')dexOpen();if(a==='list'){$('#ck-dexinfo').hidden=true;$('#ck-dexgrid').hidden=false;}if(a==='close'&&!$('#ck-dexinfo').hidden){$('#ck-dexinfo').hidden=true;$('#ck-dexgrid').hidden=false;return;}if(a==='close'){$('#ck-dex').hidden=true;if(dexFrom)$(dexFrom).hidden=false;}});
 dexCount();
 const MONEY_KEY='lovegames-cake-money',DAY_KEY='lovegames-cake-day';
 const ls=(k,v)=>{try{if(v===undefined)return +localStorage.getItem(k)||0;localStorage.setItem(k,String(v));}catch(e){return 0;}};
