@@ -1565,7 +1565,7 @@ const invInfo=()=>{try{return JSON.parse(localStorage.getItem('lovegames-cake-in
 let ivMode=3,ivQty=1;
 const ivMax=()=>Math.max(1,Math.floor(tkLeft(ivMode)/TK_COST));
 function ivQtyShow(){ivQty=Math.min(Math.max(1,ivQty),ivMax());$('#gc-iv-k').textContent=ivQty;$('#gc-iv-kc').textContent=`${TK_COST*ivQty}장 사용 · 최대 ${ivMax()}회`;}
-function invList(){const q=invGet();$('#gc-iv-q').innerHTML=(q.length?'받은 쿠폰: '+q.map((v,k)=>{const o=invParse(v);return `<button class="gc-sv" data-ivre="${k}">${o.t==='d'?'👗':o.t==='l'?'💬':'🎫'} ${o.nm.replace(/</g,'&lt;')}${o.k>1?' ×'+o.k:''}</button>`;}).join(' '):'');}
+function invList(){$('#gc-iv-q').innerHTML='';}
 function invOpen(r){ivMode=r;ivQty=1;$('#gc-iv-info').hidden=r!==3;$('#gc-iv-t').textContent=r===3?'🎫 손님 초대장':'💝 손님 선택권';$('#gc-iv-n').textContent=tkLeft(r);
 $('#gc-iv-name').placeholder=r===3?'손님 이름':'가게 손님 이름';
 $('#gc-iv-btns').innerHTML=r===3?'<button class="ck-btn main" data-ivgo="inv">쓰기</button>':'<button class="ck-btn main" data-ivgo="pick">💝 픽업 확률 UP</button><button class="ck-btn main" data-ivgo="dress">👗 다른 옷 입히기</button>';
