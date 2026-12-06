@@ -1317,7 +1317,7 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 </div>
 <button class="backbtn" id="back" hidden>◂ 뒤로</button>
 <div id="fade"></div>
-<div class="bgm" data-video="HjQLzcvMlpI" data-cake-video="5A9MwDa_ZdA" data-cake-next="VaQVYVum6Gg" data-volume="40" aria-hidden="true"><div id="bgm-yt"></div></div>
+<div class="bgm" data-video="HjQLzcvMlpI" data-cake-video="5A9MwDa_ZdA" data-cake-list="PL3EusihFVvrxfqzF9YrIyYh7Cdhtf9uQz" data-volume="40" aria-hidden="true"><div id="bgm-yt"></div></div>
 </div>
 
 <!-- 작업표시줄 -->
@@ -1384,17 +1384,17 @@ let prev=stack.pop();while(prev==='warn'||prev==='lock')prev=stack.pop();if(cur=
 if(!prev||prev==='title'){toTitle();return;}
 go(prev,null,true);}
 $('#back').addEventListener('click',e=>{e.stopPropagation();goBack();});
-const bgmEl=$('.bgm'), VID=bgmEl.dataset.video, CAKE_VID=bgmEl.dataset.cakeVideo,CAKE_LIST=[CAKE_VID,...(bgmEl.dataset.cakeNext||'').split(',').filter(Boolean)], VOL=+bgmEl.dataset.volume||40;
-let yt=null, bgmOn=true, apiLoading=false, curVid=VID, ytReady=false;
+const bgmEl=$('.bgm'), VID=bgmEl.dataset.video, CAKE_VID=bgmEl.dataset.cakeVideo,CAKE_PL=bgmEl.dataset.cakeList||'', VOL=+bgmEl.dataset.volume||40;
+let inPL=false;let yt=null, bgmOn=true, apiLoading=false, curVid=VID, ytReady=false;
 function bgmStart(){ if(!bgmOn)return;
 if(ytReady){yt.playVideo();return;}
 if(apiLoading)return; apiLoading=true;
 window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('bgm-yt',{width:200,height:120,videoId:curVid,
 playerVars:{autoplay:1,controls:0,playsinline:1},
 events:{onReady:e=>{ytReady=true;e.target.setVolume(VOL);if(bgmOn)e.target.playVideo();},
-onStateChange:e=>{if(e.data===0){const i=CAKE_LIST.indexOf(curVid);if(i>=0&&CAKE_LIST.length>1){curVid=CAKE_LIST[(i+1)%CAKE_LIST.length];yt.loadVideoById(curVid);}else{yt.seekTo(0);yt.playVideo();}}}}});};
+onStateChange:e=>{if(e.data!==0)return;if(inPL){let i=-1,n=0;try{i=yt.getPlaylistIndex();n=(yt.getPlaylist()||[]).length;}catch(x){}if(i>=0&&i<n-1){yt.nextVideo();return;}inPL=false;yt.loadVideoById(curVid);return;}if(curVid===CAKE_VID&&CAKE_PL){inPL=true;yt.loadPlaylist({list:CAKE_PL,listType:'playlist',index:0});return;}yt.seekTo(0);yt.playVideo();}}});};
 const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);}
-function bgmSwitch(id){if(!id||id===curVid||(id===CAKE_VID&&CAKE_LIST.includes(curVid)))return;curVid=id;
+function bgmSwitch(id){if(!id||(id===curVid&&!(inPL&&id!==CAKE_VID)))return;inPL=false;curVid=id;
 if(ytReady){bgmOn?yt.loadVideoById(id):yt.cueVideoById(id);}}
 function bgmStop(){yt&&yt.pauseVideo&&yt.pauseVideo();}
 const FACE={},STAND={};$$('#chars img[data-c]').forEach(i=>{if(i.getAttribute('src'))FACE[i.dataset.c]=i.getAttribute('src');});if(!FACE.minime)FACE.minime=FACE.love;$$('#chars img[data-st]').forEach(i=>STAND[i.dataset.st]=i.getAttribute('src'));
