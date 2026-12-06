@@ -269,7 +269,7 @@
 .ck-dexn{font-size:9px;opacity:.8;margin-left:4px}
 .ck-dexbox{width:min(94%,560px)!important;max-height:92%;display:flex;flex-direction:column}
 .ck-dexbox .ck-mttl span{font-size:10px;color:#7a5566;margin-left:4px}
-.ck-dexgrid{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;overflow-y:auto;min-height:0;padding:2px}
+.ck-dexgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;overflow-y:auto;min-height:0;padding:2px}
 .ck-dexgrid[hidden]{display:none}
 .dx-card{display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 2px 5px;font:inherit;color:#3a2a33;background:#fff6fa;border:2px solid #f9b6d0;cursor:pointer}
 .dx-card:hover{border-color:#ff6fae;background:#ffe9f2}
@@ -297,7 +297,7 @@
 .dx-txt .dx-stat{font-size:10px;color:#7a5566}.dx-stat b{font-size:11px;color:#e2408a}
 .dx-txt .ck-btn{align-self:flex-start;margin-top:auto;font-size:10px!important;padding:2px 10px!important}
 .ck-dexclose{margin:10px auto 0!important;padding:2px 22px!important;font-size:11px!important}
-@media (max-width:620px){.ck-dexgrid{grid-template-columns:repeat(9,1fr);gap:4px}.dx-card b{font-size:8px}.dx-txt b{font-size:15px}.dx-txt p{font-size:10px}.dx-pic>img{max-height:150px}}
+@media (max-width:620px){.ck-dexgrid{grid-template-columns:repeat(10,1fr);gap:4px}.dx-card b{font-size:8px}.dx-txt b{font-size:15px}.dx-txt p{font-size:10px}.dx-pic>img{max-height:150px}}
 </style>
 </head>
 <body>
@@ -1288,7 +1288,8 @@ const GUEST=[
 {id:15,lv:'어서 오세요~ …껄렁한 손님이다.',who:'안경 손님',img:'images/guest15.webp',why:'',hi:'사장 양반 손 좀 쓰는데?',mid:'너나 처먹어.',lo:'씨발 이딴 걸 나보고 처먹으라고 준 거야?'},
 {id:16,lv:'어서 오세요~ …왠지 상담받는 기분이네. 자세 바로 하자.',who:'머리띠 손님',img:'images/guest16.webp',why:'',hi:'정성이 보이네요. 감사합니다. …박하사탕, 하나 드릴까요?',mid:'괜찮아요. 조금 서두르셨나 봐요.',lo:'…음. 오늘 많이 지치셨어요? 이야기는 언제든 들어 드릴게요.'},
 {id:17,lv:'어서 오세요~ …장난치기 전에 얼른 해 주자.',who:'까만 단발 손님',img:'images/guest17.webp',why:'',hi:'우와, 대박! 이거 진짜 제가 먹어도 돼요? 잘 먹을게요!',mid:'오, 그럴 수 있지! 맛있으면 됐죠 뭐~',lo:'음~ 이건 좀 다르긴 한데… 뭐, 그럴 수 있지! 대신 다음엔 초콜릿 듬뿍?'},
-{id:18,lv:'어서 오세요~ …각 잡힌 손님이다. 주문서대로 정확하게 가자.',who:'파란 니트 손님',img:'images/guest18.webp',why:'',hi:'완벽하다. 프로토콜 이상의 결과다. 감사하다.',mid:'허용 오차 범위 내다. 수령하겠다.',lo:'주문 사항과 불일치한다. 재확인 프로토콜이 필요하다.'}];
+{id:18,lv:'어서 오세요~ …각 잡힌 손님이다. 주문서대로 정확하게 가자.',who:'파란 니트 손님',img:'images/guest18.webp',why:'',hi:'완벽하다. 프로토콜 이상의 결과다. 감사하다.',mid:'허용 오차 범위 내다. 수령하겠다.',lo:'주문 사항과 불일치한다. 재확인 프로토콜이 필요하다.'},
+{id:19,lv:'어서 오세요~ …단정한 손님이다. 깔끔하게 만들어 주자.',who:'검은 드레스 손님',img:'images/guest19.webp',why:'',hi:'정말 예쁘네요. 사진보다 더요. 재현이랑 같이 먹을게요.',mid:'조금 다르지만, 이것도 단정하니 좋네요. 감사합니다.',lo:'…음, 제가 주문한 거랑은 조금 다른 것 같아요. 그래도 감사합니다.'}];
 const DEX=[
 [1,'해미','그레모리 · 센티넬 · 피어리스','러브의 자기이자 강아지. 무뚝뚝한 반말에 차분한 편. 가게에 제일 자주 들르는 손님.'],
 [2,'소피아','','밝지만 살짝 소심한 존댓말 손님. 캘런 오코너의 여자친구.'],
@@ -1307,7 +1308,8 @@ const DEX=[
 [15,'휴스턴','','껄렁대는 양아치. 주인을 “사장”이라 부른다.'],
 [16,'안시','레저 · 현장작전총국 현장운영국 심리평가관','레저 본부 B2F 면담실의 심리평가관. 데드존에서 돌아온 요원이 마지막으로 거치는 방을 지킨다. 차분한 존댓말. 면담이 끝나면 박하사탕을 건네지만, 받는 사람은 별로 없다.'],
 [17,'블랑','아크 · S급 얼음속성 센티넬','25살 · 162cm · 왼손잡이. 호기심 많은 장난꾸러기지만 멘탈은 강철, 생각은 은근 현실파. 독서랑 게임을 좋아하고, 초콜릿이라면 못 참는다.'],
-[18,'바이퍼','피어리스 · S급 센티넬','미나진이 찾는 바로 그 오빠. 말끝은 무조건 “~다.” 각 잡힌 FM 군인 말투에, 입만 열면 프로토콜.']];
+[18,'바이퍼','피어리스 · S급 센티넬','미나진이 찾는 바로 그 오빠. 말끝은 무조건 “~다.” 각 잡힌 FM 군인 말투에, 입만 열면 프로토콜.'],
+[19,'류도연','피아니스트 · 한예종 피아노전공(휴학)','반 클라이번 콩쿠르 2위의 피아니스트. 단정하고 이성적이지만 말투는 부드럽다. 소꿉친구 차재현과 4년째 연애 중. 취미는 디저트 카페 탐방.']];
 const DEX_KEY='lovegames-cake-dex';
 const dexGet=()=>{try{return JSON.parse(localStorage.getItem(DEX_KEY))||{};}catch(e){return {};}};
 function dexAdd(id,sc){const d=dexGet(),r=d[id]||{n:0,b:0};r.n++;r.b=Math.max(r.b,sc);d[id]=r;try{localStorage.setItem(DEX_KEY,JSON.stringify(d));}catch(e){}dexCount();}
@@ -1385,7 +1387,7 @@ SFX.pick();$('#ck-mode').hidden=true;if(m===1){mode=1;shopOff();$('#ck-order').h
 // ----- counter (shop) -----
 const shT={};function shSay(t,el='#sh-txt'){const b=$(el),ch=Array.from(t);let k=0;b.textContent='';clearInterval(shT[el]);shT[el]=setInterval(()=>{k++;b.textContent=ch.slice(0,k).join('');if(k%2&&ch[k-1]!==' ')SFX.blip();if(k>=ch.length)clearInterval(shT[el]);},30);}
 function shStat(){$('#sh-stat').innerHTML=`<b>DAY ${day}</b><span>⏱ ${Math.floor(Math.max(0,left)/60)}:${String(Math.max(0,left)%60).padStart(2,'0')}</span><span>오늘 ${won(earn)}</span>`;}
-const ASK={1:['이거.','이걸로.','...이거 줘.'],2:['저... 이거 주세요...!','저기, 이거... 부탁드려도 될까요?'],3:['이거 주세요.','이걸로 주세요.'],4:['안녕하세요! 음, 이거... 아니, 이거? 이걸로 할게요!','와, 다 예쁘다... 고민되는데... 이거 주세요!'],5:['음... 이거, 주세요.','어, 저... 이걸로요.'],6:['이거 하나 주세요.','이걸로 부탁드려요. 사진이랑 똑같이요.'],7:['저기, 그러니까... 이거... 주세요...','그러니까... 이걸로... 괜찮을까요...?'],8:['이거요! 딱 이거 아니면 안 돼요~','이거 주세요. 똑같이요, 완전 똑같이!'],9:['우와 다 맛있겠다! 이거 주세요 ㅎㅎ','헐 이거 너무 예뻐요! 이걸로 할게요!'],10:['이거 하나.','이걸로 줄래?'],11:['이거 하나 줘.'],12:['이거 주세요~'],13:['이거.','이걸로. 빨리.'],14:['안녕하세요! 이거 주세요! 이거 오빠가 좋아하는 거예요!','저 이거요! 오빠랑 같이 먹을 거예요! 예쁘게 해 주실 거죠?!'],15:['어이 사장. 이거 하나 줘.'],16:['이걸로 부탁드릴게요.','이 케이크로 주시겠어요? 천천히 하셔도 괜찮아요.'],17:['안녕하세요! 이거요, 이거! 초콜릿 들어가면 더 좋고요~','오, 이거 뭐예요? 궁금하다! 이걸로 주세요!'],18:['주문한다. 이 케이크 하나다.','이것으로 결정했다. 수령 프로토콜에 따라 대기하겠다.']};
+const ASK={1:['이거.','이걸로.','...이거 줘.'],2:['저... 이거 주세요...!','저기, 이거... 부탁드려도 될까요?'],3:['이거 주세요.','이걸로 주세요.'],4:['안녕하세요! 음, 이거... 아니, 이거? 이걸로 할게요!','와, 다 예쁘다... 고민되는데... 이거 주세요!'],5:['음... 이거, 주세요.','어, 저... 이걸로요.'],6:['이거 하나 주세요.','이걸로 부탁드려요. 사진이랑 똑같이요.'],7:['저기, 그러니까... 이거... 주세요...','그러니까... 이걸로... 괜찮을까요...?'],8:['이거요! 딱 이거 아니면 안 돼요~','이거 주세요. 똑같이요, 완전 똑같이!'],9:['우와 다 맛있겠다! 이거 주세요 ㅎㅎ','헐 이거 너무 예뻐요! 이걸로 할게요!'],10:['이거 하나.','이걸로 줄래?'],11:['이거 하나 줘.'],12:['이거 주세요~'],13:['이거.','이걸로. 빨리.'],14:['안녕하세요! 이거 주세요! 이거 오빠가 좋아하는 거예요!','저 이거요! 오빠랑 같이 먹을 거예요! 예쁘게 해 주실 거죠?!'],15:['어이 사장. 이거 하나 줘.'],16:['이걸로 부탁드릴게요.','이 케이크로 주시겠어요? 천천히 하셔도 괜찮아요.'],17:['안녕하세요! 이거요, 이거! 초콜릿 들어가면 더 좋고요~','오, 이거 뭐예요? 궁금하다! 이걸로 주세요!'],18:['주문한다. 이 케이크 하나다.','이것으로 결정했다. 수령 프로토콜에 따라 대기하겠다.'],19:['안녕하세요. 이 케이크로 부탁드려도 될까요?','이걸로 주세요. 사진이 예뻐서 꼭 먹어 보고 싶었어요.']};
 function drawQueue(){[0,1,2].forEach(k=>{const im=$('#sh-g'+k),o=queue[k],w=k?$('#sh-w'+k):im;if(!o){w.hidden=true;return;}w.hidden=false;if(im.getAttribute('src')!==o.G.img)im.src=o.G.img;if(k){const t=w.querySelector('i');t.style.webkitMaskImage=t.style.maskImage=`url(${o.G.img})`;w.classList.toggle('unk',!dexGet()[o.G.id]);}});}
 function coupleAsk(o){const ids=queue.slice(1).map(q=>q.G.id);if(o.G.id===11&&ids.includes(2))return '이거. ...뒤에 쟤, 내 여친이야. 걔 것도 신경 써라.';if(o.G.id===2&&ids.includes(11))return '저... 이거 주세요...! 아, 뒤에 그 사람... 제 남자친구예요...!';if(o.G.id===14&&ids.includes(18))return '어?! 오빠!! 뒤에 있었어요?! 이거 오빠가 좋아하는 거예요! 이거 주세요!';if(o.G.id===18&&ids.includes(14))return '이것 하나다. …후방에 미나진 확인했다. 대응 프로토콜을 검토하겠다.';return '';}
 function showCounter(){const o=queue[0];shopPhase='order';kitchen=false;$('#cake').classList.remove('kit');$('#ck-order').hidden=true;['#ck-judge','#ck-write'].forEach(x=>$(x).hidden=true);
