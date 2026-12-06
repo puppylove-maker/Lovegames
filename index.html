@@ -282,6 +282,9 @@
 .ck-dexinfo{display:flex;gap:14px;align-items:stretch;text-align:left;min-height:0}
 .ck-dexinfo[hidden]{display:none}
 .dx-pic{flex:none;width:40%;align-self:flex-start;display:flex;flex-direction:column;align-items:center;gap:4px;background:repeating-radial-gradient(circle at 0 0,#ffe3ef 0 2px,#fff6fa 2px 8px);border:2px solid #f9b6d0;padding:4px}
+.dx-pic>img.lock{filter:brightness(0) opacity(.28)}
+.dx-buy{align-self:flex-start;font-size:11px!important;padding:3px 14px!important}
+.dx-buy[hidden]{display:none}
 .dx-pic>img{width:100%;aspect-ratio:1;height:auto;object-fit:contain;object-position:50% 50%;pointer-events:none}
 .dx-outfits{display:flex;flex-wrap:wrap;justify-content:center;gap:3px}
 .dx-outfits[hidden]{display:none}
@@ -851,7 +854,7 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <div class="ck-dexgrid" id="ck-dexgrid"></div>
 <div class="ck-dexinfo" id="ck-dexinfo" hidden>
 <div class="dx-pic"><img id="dx-img" src="" alt="" draggable="false"><div class="dx-outfits" id="dx-outfits"></div></div>
-<div class="dx-txt"><span class="dx-no" id="dx-no"></span><b id="dx-name"></b><em id="dx-tag"></em><p id="dx-desc"></p><p class="dx-line" id="dx-line"></p><p class="dx-stat" id="dx-stat"></p></div>
+<div class="dx-txt"><span class="dx-no" id="dx-no"></span><b id="dx-name"></b><em id="dx-tag"></em><p id="dx-desc"></p><p class="dx-line" id="dx-line"></p><p class="dx-stat" id="dx-stat"></p><button class="ck-btn main dx-buy" id="dx-buy" hidden></button></div>
 </div>
 <button class="ck-btn main ck-dexclose" data-dex="close">닫기</button>
 </div>
@@ -1502,13 +1505,16 @@ let dexFrom=null;
 function dexOpen(){dexFrom=['#ck-hub','#ck-mode','#ck-ointro'].find(x=>!$(x).hidden)||null;if(dexFrom)$(dexFrom).hidden=true;const d=dexGet(),gr=$('#ck-dexgrid');gr.innerHTML='';
 DEX.forEach(([id,nm])=>{const met=!!d[id],b=document.createElement('button');b.className='dx-card'+(met?'':' lock');b.dataset.id=id;b.innerHTML=`<span class="dx-ph"><img src="${GUEST[id-1].img}" alt="" draggable="false"></span><i>No.${String(id).padStart(2,'0')}</i><b>${met?nm:'???'}</b>`;gr.appendChild(b);});
 $('#ck-dexcnt').textContent=`${Object.keys(d).length}/${DEX.length}`;gr.hidden=false;$('#ck-dexinfo').hidden=true;$('#ck-dex').hidden=false;SFX.pick();}
-function dexShow(id){const d=dexGet(),r=d[id];if(!r){SFX.buzz();say('아직 안 온 손님이야. 가게 열고 기다려 보자.');return;}const [,nm,tag,desc]=DEX[id-1],G=GUEST[id-1];
+const CANDY_COST=5,candyLeft=()=>(gcGet()[5]||0)-ls('lovegames-cake-candy-used');
+function dexLocked(id){const G=GUEST[id-1];$('#dx-img').src=G.img;$('#dx-img').classList.add('lock');$('#dx-no').textContent='No.'+String(id).padStart(2,'0');$('#dx-name').textContent='???';$('#dx-tag').hidden=true;$('#dx-desc').textContent='아직 가게에 안 온 손님이야. 영업하면서 기다리거나, 딸기 사탕으로 먼저 만나 볼 수 있어.';$('#dx-line').textContent='🍬 딸기 사탕 '+candyLeft()+'개 보유 · 해금 '+CANDY_COST+'개';$('#dx-stat').innerHTML='';$('#dx-outfits').hidden=true;const bb=$('#dx-buy');bb.hidden=false;bb.dataset.id=id;bb.textContent=`🍬 ${CANDY_COST}개로 해금하기`;$('#ck-dexgrid').hidden=true;$('#ck-dexinfo').hidden=false;SFX.pick();}
+function dexBuy(id){if(candyLeft()<CANDY_COST){SFX.buzz();$('#dx-line').textContent=`🍬 사탕이 모자라. ${CANDY_COST}개 필요한데 지금 ${candyLeft()}개야. 가챠 5등에서 모아 와.`;return;}ls('lovegames-cake-candy-used',ls('lovegames-cake-candy-used')+CANDY_COST);const d=dexGet();d[id]={n:0,b:0};try{localStorage.setItem(DEX_KEY,JSON.stringify(d));}catch(e){}dexCount();SFX.jingle();const c=$(`.dx-card[data-id="${id}"]`);if(c){c.classList.remove('lock');c.querySelector('b').textContent=DEX[id-1][1];}$('#ck-dexcnt').textContent=`${Object.keys(d).length}/${DEX.length}`;dexShow(id);}
+function dexShow(id){const d=dexGet(),r=d[id];if(!r){$('#dx-line').hidden=false;return dexLocked(id);}$('#dx-img').classList.remove('lock');$('#dx-buy').hidden=true;const [,nm,tag,desc]=DEX[id-1],G=GUEST[id-1];
 $('#dx-img').src=G.img;$('#dx-no').textContent='No.'+String(id).padStart(2,'0');$('#dx-name').textContent=nm;$('#dx-tag').textContent=tag;$('#dx-tag').hidden=!tag;$('#dx-desc').textContent=desc;
 $('#dx-line').textContent=r.b>=80?'“'+G.hi+'”':'“'+(G.mid||'')+'”';
-$('#dx-stat').innerHTML=`방문 <b>${r.n}</b>번 · 최고 <b>${r.b}</b>점`;
+$('#dx-stat').innerHTML=r.n?`방문 <b>${r.n}</b>번 · 최고 <b>${r.b}</b>점`:'🍬 사탕으로 먼저 만난 손님';$('#dx-line').hidden=!r.n;
 const of=$('#dx-outfits');of.innerHTML='';if(G.imgs){G.imgs.forEach((u,k)=>{const t=document.createElement('button');t.type='button';t.className=k?'':'on';t.innerHTML=`<img src="${u}" alt="" draggable="false">`;t.onclick=()=>{$('#dx-img').src=u;$$('button',of).forEach(x=>x.classList.toggle('on',x===t));SFX.pick();};of.appendChild(t);});}of.hidden=!G.imgs;
 $('#ck-dexgrid').hidden=true;$('#ck-dexinfo').hidden=false;SFX.pick();}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-dex],.dx-card');if(!b)return;if(b.classList.contains('dx-card'))return dexShow(+b.dataset.id);const a=b.dataset.dex;if(a==='open')dexOpen();if(a==='list'){$('#ck-dexinfo').hidden=true;$('#ck-dexgrid').hidden=false;}if(a==='close'&&!$('#ck-dexinfo').hidden){$('#ck-dexinfo').hidden=true;$('#ck-dexgrid').hidden=false;return;}if(a==='close'){$('#ck-dex').hidden=true;if(dexFrom)$(dexFrom).hidden=false;}});
+document.addEventListener('click',e=>{const bb=e.target.closest('#dx-buy');if(bb){dexBuy(+bb.dataset.id);return;}const b=e.target.closest('[data-dex],.dx-card');if(!b)return;if(b.classList.contains('dx-card'))return dexShow(+b.dataset.id);const a=b.dataset.dex;if(a==='open')dexOpen();if(a==='list'){$('#ck-dexinfo').hidden=true;$('#ck-dexgrid').hidden=false;}if(a==='close'&&!$('#ck-dexinfo').hidden){$('#ck-dexinfo').hidden=true;$('#ck-dexgrid').hidden=false;return;}if(a==='close'){$('#ck-dex').hidden=true;if(dexFrom)$(dexFrom).hidden=false;}});
 dexCount();
 const GC=[[1,'드림 의상 디자인권','👗',1,'여러분의 드림 의상을|만들어 드릴게요'],[2,'컨셉 짤뽑','🖼️',4,'정해진 컨셉에 맞추어|짤뽑을 드려요'],[3,'손님 초대장','🎫',10,''],[4,'손님 선택권','💝',25,''],[5,'딸기 사탕','🍬',60,'']];
 const GC_KEY='lovegames-cake-gacha',GC_LINE={1:['1등?! 드림 의상이다… 이름 꼭 적어서 가져가.','대박. 1등이야. 쿠폰 저장하는 거 잊지 마.'],2:['2등! 컨셉 짤뽑이다. 이름 적고 저장해.'],3:['3등! 손님 초대장이다. 누구 데려올지 적어 줘.','초대장이다~ 새 손님 오면 나도 반가울 것 같아.'],4:['4등~ 좋아하는 손님 하나 골라. 자주 오게 하거나 옷 바꿔 줄게.'],5:['사탕이다. 아- 해 봐.','꽝 아니야, 사탕이야. 맛있어.']};
