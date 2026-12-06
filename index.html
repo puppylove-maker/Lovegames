@@ -943,7 +943,7 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <p class="gc-msg" id="gc-msg">러브가 고른 상품이 들어 있어요. 1등을 노려 봐요♡</p>
 <div class="gc-btns"><button class="ck-btn main" data-gc="1">1회 뽑기 · ♥ 1,000</button><button class="ck-btn main" data-gc="10">10회 뽑기 · ♥ 9,000</button></div>
 <button class="ck-btn main ck-dexclose" data-gc="close">닫기</button>
-<div class="gc-res gc-cpw" id="gc-ivw" hidden><div class="gc-rbox"><p class="gc-rttl" id="gc-iv-t">🎫 손님 초대장</p><p class="gc-rsay">보유 <b id="gc-iv-n">0</b>장</p><div class="gc-cprow"><input id="gc-iv-name" maxlength="14" placeholder="손님 이름" autocomplete="off"></div><div class="gc-cprow" id="gc-iv-btns"></div><p class="gc-rsay" id="gc-iv-msg"></p><p class="gc-rsay gc-ivq" id="gc-iv-q"></p><button class="ck-btn" data-ivclose="1">닫기</button></div></div>
+<div class="gc-res gc-cpw" id="gc-ivw" hidden><div class="gc-rbox"><p class="gc-rttl" id="gc-iv-t">🎫 손님 초대장</p><p class="gc-rsay">보유 <b id="gc-iv-n">0</b>장 · 1회 사용에 10장</p><div class="gc-cprow"><input id="gc-iv-name" maxlength="14" placeholder="손님 이름" autocomplete="off"></div><div class="gc-cprow" id="gc-iv-btns"></div><p class="gc-rsay" id="gc-iv-msg"></p><p class="gc-rsay gc-ivq" id="gc-iv-q"></p><button class="ck-btn" data-ivclose="1">닫기</button></div></div>
 <div class="gc-res gc-cpw" id="gc-cpw" hidden><div class="gc-rbox"><p class="gc-rttl">🎟 쿠폰 저장</p><canvas id="gc-cv" width="1000" height="560"></canvas><div class="gc-cprow"><input id="gc-name" maxlength="14" placeholder="받는 사람 이름" autocomplete="off"><button class="ck-btn main" data-cpsave="1">이미지 저장</button></div><button class="ck-btn" data-cpclose="1">닫기</button></div></div>
 <div class="gc-res" id="gc-res" hidden><div class="gc-rbox"><p class="gc-rttl" id="gc-rttl"></p><div class="gc-ritems" id="gc-ritems"></div><p class="gc-rsay" id="gc-rsay"></p><div class="gc-rcp" id="gc-rcp" hidden></div><button class="ck-btn main" data-gc="ok">확인</button></div></div>
 </div>
@@ -1517,11 +1517,11 @@ $('#ck-dexgrid').hidden=true;$('#ck-dexinfo').hidden=false;SFX.pick();}
 document.addEventListener('click',e=>{const bb=e.target.closest('#dx-buy');if(bb){dexBuy(+bb.dataset.id);return;}const b=e.target.closest('[data-dex],.dx-card');if(!b)return;if(b.classList.contains('dx-card'))return dexShow(+b.dataset.id);const a=b.dataset.dex;if(a==='open')dexOpen();if(a==='list'){$('#ck-dexinfo').hidden=true;$('#ck-dexgrid').hidden=false;}if(a==='close'&&!$('#ck-dexinfo').hidden){$('#ck-dexinfo').hidden=true;$('#ck-dexgrid').hidden=false;return;}if(a==='close'){$('#ck-dex').hidden=true;if(dexFrom)$(dexFrom).hidden=false;}});
 dexCount();
 const GC=[[1,'드림 의상 디자인권','👗',1,'여러분의 드림 의상을|만들어 드릴게요'],[2,'컨셉 짤뽑','🖼️',4,'정해진 컨셉에 맞추어|짤뽑을 드려요'],[3,'손님 초대장','🎫',10,''],[4,'손님 선택권','💝',25,''],[5,'딸기 사탕','🍬',60,'']];
-const GC_KEY='lovegames-cake-gacha',GC_LINE={1:['1등?! 드림 의상이다… 이름 꼭 적어서 가져가.','대박. 1등이야. 쿠폰 저장하는 거 잊지 마.'],2:['2등! 컨셉 짤뽑이다. 이름 적고 저장해.'],3:['3등! 손님 초대장이다. 누구 데려올지 적어 줘.','초대장이다~ 새 손님 오면 나도 반가울 것 같아.'],4:['4등~ 좋아하는 손님 하나 골라. 자주 오게 하거나 옷 바꿔 줄게.'],5:['사탕이다. 아- 해 봐.','꽝 아니야, 사탕이야. 맛있어.']};
+const GC_KEY='lovegames-cake-gacha',GC_LINE={1:['1등?! 드림 의상이다… 이름 꼭 적어서 가져가.','대박. 1등이야. 쿠폰 저장하는 거 잊지 마.'],2:['2등! 컨셉 짤뽑이다. 이름 적고 저장해.'],3:['3등! 초대장 한 장. 열 장 모이면 쓸 수 있어.','초대장이다~ 열 장 모아서 누구 부를지 생각해 둬.'],4:['4등~ 선택권 한 장. 열 장 모이면 손님 하나 골라.'],5:['사탕이다. 아- 해 봐.','꽝 아니야, 사탕이야. 맛있어.']};
 const gcGet=()=>{try{return JSON.parse(localStorage.getItem(GC_KEY))||{};}catch(e){return {};}};
 let gcBusy=false,gcFrom=null;
 function gcPick(){let r=Math.random()*100;for(const g of GC){if((r-=g[3])<0)return g;}return GC[GC.length-1];}
-function gcRender(){const h=gcGet();$('#gc-wallet').textContent=won(ls('lovegames-cake-money'));$('#gc-list').innerHTML=GC.map(([r,n,ic,pc,cd])=>`<li class="r${r}"><b>${r}등</b><span class="ic">${ic}</span><span class="nm">${n}</span><em>${pc}%</em><i>${h[r]?'×'+h[r]:''}</i>${h[r]&&cd?`<button class="gc-sv" data-cp="${r}">🎟</button>`:''}${r===3||r===4?`<button class="gc-sv" data-inv="${r}">${r===3?'🎫':'💝'} ${tkLeft(r)}</button>`:''}</li>`).join('');}
+function gcRender(){const h=gcGet();$('#gc-wallet').textContent=won(ls('lovegames-cake-money'));$('#gc-list').innerHTML=GC.map(([r,n,ic,pc,cd])=>`<li class="r${r}"><b>${r}등</b><span class="ic">${ic}</span><span class="nm">${n}</span><em>${pc}%</em><i>${h[r]?'×'+h[r]:''}</i>${h[r]&&cd?`<button class="gc-sv" data-cp="${r}">🎟</button>`:''}${r===3||r===4?`<button class="gc-sv" data-inv="${r}">${r===3?'🎫':'💝'} ${tkLeft(r)}/10</button>`:''}</li>`).join('');}
 function gcOpen(){gcFrom=['#ck-hub','#ck-mode','#ck-ointro'].find(x=>!$(x).hidden)||null;if(gcFrom)$(gcFrom).hidden=true;gcRender();$('#gc-res').hidden=true;$('#ck-gacha').hidden=false;SFX.pick();}
 function gcDraw(n){if(gcBusy)return;const cost=n===10?9000:1000,m=ls('lovegames-cake-money');if(m<cost){SFX.buzz();$('#gc-msg').textContent=`하트가 모자라요. ${won(cost)} 필요해요. 가게에서 벌어 와요!`;$('#gc-wallet').classList.remove('no');void $('#gc-wallet').offsetWidth;$('#gc-wallet').classList.add('no');return;}
 ls('lovegames-cake-money',m-cost);gcBusy=true;$('#gc-msg').textContent='두근두근…';const res=[...Array(n)].map(gcPick),h=gcGet();res.forEach(g=>h[g[0]]=(h[g[0]]||0)+1);try{localStorage.setItem(GC_KEY,JSON.stringify(h));}catch(e){}
@@ -1529,10 +1529,10 @@ const best=res.reduce((a,g)=>g[0]<a[0]?g:a,res[0]);gcRender();const mc=$('#gc-ma
 setTimeout(()=>{cap.className='gc-cap r'+best[0]+' drop';SFX.pon();},900);
 setTimeout(()=>{mc.classList.remove('spin');$('#gc-rttl').textContent=n===1?`${best[0]}등 당첨!`:`10회 결과 · 최고 ${best[0]}등!`;
 $('#gc-ritems').innerHTML=res.slice().sort((a,b)=>a[0]-b[0]).map(g=>`<span class="gc-it r${g[0]}"><b>${g[0]}등</b><i>${g[2]}</i><em>${g[1]}</em></span>`).join('');
-$('#gc-rsay').textContent=R(GC_LINE[best[0]]);const cps=[...new Set(res.filter(g=>g[4]).map(g=>g[0]))].sort();$('#gc-rcp').innerHTML=cps.map(r=>`<button class="ck-btn" data-cp="${r}">🎟 ${r}등 쿠폰 저장</button>`).join('');const t3=res.some(g=>g[0]===3),t4=res.some(g=>g[0]===4);if(t3)$('#gc-rcp').innerHTML+=`<button class="ck-btn" data-inv="3">🎫 초대장 쓰기 · ${tkLeft(3)}장</button>`;if(t4)$('#gc-rcp').innerHTML+=`<button class="ck-btn" data-inv="4">💝 선택권 쓰기 · ${tkLeft(4)}장</button>`;$('#gc-rcp').hidden=!cps.length&&!t3&&!t4;const rb=$('#gc-res');rb.classList.toggle('big',best[0]<=2);rb.hidden=false;best[0]<=2?SFX.result('s'):SFX.jingle();gcBusy=false;},1700);}
+$('#gc-rsay').textContent=R(GC_LINE[best[0]]);const cps=[...new Set(res.filter(g=>g[4]).map(g=>g[0]))].sort();$('#gc-rcp').innerHTML=cps.map(r=>`<button class="ck-btn" data-cp="${r}">🎟 ${r}등 쿠폰 저장</button>`).join('');const t3=res.some(g=>g[0]===3),t4=res.some(g=>g[0]===4);if(t3)$('#gc-rcp').innerHTML+=`<button class="ck-btn" data-inv="3">🎫 초대장 ${tkLeft(3)}/10장</button>`;if(t4)$('#gc-rcp').innerHTML+=`<button class="ck-btn" data-inv="4">💝 선택권 ${tkLeft(4)}/10장</button>`;$('#gc-rcp').hidden=!cps.length&&!t3&&!t4;const rb=$('#gc-res');rb.classList.toggle('big',best[0]<=2);rb.hidden=false;best[0]<=2?SFX.result('s'):SFX.jingle();gcBusy=false;},1700);}
 const INV_Q='lovegames-cake-invite',PICK_KEY='lovegames-cake-pickup';
 const tkLeft=r=>(gcGet()[r]||0)-ls('lovegames-cake-t'+r+'-used');
-const tkUse=r=>ls('lovegames-cake-t'+r+'-used',ls('lovegames-cake-t'+r+'-used')+1);
+const TK_COST=10,tkUse=r=>ls('lovegames-cake-t'+r+'-used',ls('lovegames-cake-t'+r+'-used')+TK_COST);
 const invGet=()=>{try{return JSON.parse(localStorage.getItem(INV_Q))||[];}catch(e){return [];}};
 const invSet=a=>{try{localStorage.setItem(INV_Q,JSON.stringify(a));}catch(e){}};
 const pickGet=()=>{try{return JSON.parse(localStorage.getItem(PICK_KEY))||[];}catch(e){return [];}};
@@ -1546,7 +1546,7 @@ $('#gc-iv-msg').textContent=r===3?'새 손님 이름이면 데려오고, 있는 
 invList();$('#gc-iv-name').value='';$('#gc-ivw').hidden=false;SFX.pick();setTimeout(()=>$('#gc-iv-name').focus(),50);}
 function invGo(kind){const m=$('#gc-iv-msg'),nm=($('#gc-iv-name').value||'').trim(),raw=nm.replace(/\s/g,'');if(!raw){SFX.buzz();m.textContent='손님 이름부터 적어 줘.';return;}
 const hit=DEX.find(d=>d[1].replace(/\s/g,'')===raw)||(raw==='해미'?DEX[0]:null);
-if(tkLeft(ivMode)<1){SFX.buzz();m.textContent=ivMode===3?'초대장이 없어. 3등을 뽑아 와.':'선택권이 없어. 4등을 뽑아 와.';return;}
+if(tkLeft(ivMode)<TK_COST){SFX.buzz();m.textContent=`${ivMode===3?'초대장':'선택권'}이 모자라. 한 번 쓰는 데 10장인데 지금 ${tkLeft(ivMode)}장이야.`;return;}
 if(kind!=='inv'&&!hit){SFX.buzz();m.textContent=`"${nm}"? 우리 가게엔 그런 손님 없어.`;return;}
 tkUse(ivMode);
 if(kind==='pick'){const pk=pickGet();if(!pk.includes(hit[0]))pk.push(hit[0]);pickSet(pk);SFX.jingle();m.textContent=`알았어. 다음 영업 때 ${hit[1]} 자주 오게 할게.`;$('#gc-iv-n').textContent=tkLeft(ivMode);invList();gcRender();return;}
