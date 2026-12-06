@@ -285,8 +285,9 @@
 .dx-pic>img{width:100%;aspect-ratio:1;height:auto;object-fit:contain;object-position:50% 50%;pointer-events:none}
 .dx-outfits{display:flex;flex-wrap:wrap;justify-content:center;gap:3px}
 .dx-outfits[hidden]{display:none}
-.dx-outfits img{width:26px;height:26px;object-fit:cover;object-position:50% 8%;border:2px solid #f9b6d0;background:#fff;cursor:pointer}
-.dx-outfits img.on{border-color:#ff6fae}
+.dx-outfits button{width:30px;height:30px;padding:0;border:2px solid #f9b6d0;background:#fff;cursor:pointer;overflow:hidden}
+.dx-outfits button img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;display:block}
+.dx-outfits button.on{border-color:#ff6fae;background:#ffe3ef}
 .dx-txt{flex:1;display:flex;flex-direction:column;gap:5px;min-width:0}
 .dx-no{font-size:9px;color:#c78aa5;letter-spacing:.2em}
 .dx-txt b{font-size:18px;color:#e2408a}
@@ -1324,7 +1325,7 @@ function dexShow(id){const d=dexGet(),r=d[id];if(!r){SFX.buzz();say('아직 안 
 $('#dx-img').src=G.img;$('#dx-no').textContent='No.'+String(id).padStart(2,'0');$('#dx-name').textContent=nm;$('#dx-tag').textContent=tag;$('#dx-tag').hidden=!tag;$('#dx-desc').textContent=desc;
 $('#dx-line').textContent=r.b>=80?'“'+G.hi+'”':'“'+(G.mid||'')+'”';
 $('#dx-stat').innerHTML=`방문 <b>${r.n}</b>번 · 최고 <b>${r.b}</b>점`;
-const of=$('#dx-outfits');of.innerHTML='';if(G.imgs){G.imgs.forEach((u,k)=>{const t=document.createElement('img');t.src=u;t.alt='';t.draggable=false;t.className=k?'':'on';t.onclick=()=>{$('#dx-img').src=u;$$('img',of).forEach(x=>x.classList.toggle('on',x===t));};of.appendChild(t);});}of.hidden=!G.imgs;
+const of=$('#dx-outfits');of.innerHTML='';if(G.imgs){G.imgs.forEach((u,k)=>{const t=document.createElement('button');t.type='button';t.className=k?'':'on';t.innerHTML=`<img src="${u}" alt="" draggable="false">`;t.onclick=()=>{$('#dx-img').src=u;$$('button',of).forEach(x=>x.classList.toggle('on',x===t));SFX.pick();};of.appendChild(t);});}of.hidden=!G.imgs;
 $('#ck-dexgrid').hidden=true;$('#ck-dexinfo').hidden=false;SFX.pick();}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-dex],.dx-card');if(!b)return;if(b.classList.contains('dx-card'))return dexShow(+b.dataset.id);const a=b.dataset.dex;if(a==='open')dexOpen();if(a==='list'){$('#ck-dexinfo').hidden=true;$('#ck-dexgrid').hidden=false;}if(a==='close'&&!$('#ck-dexinfo').hidden){$('#ck-dexinfo').hidden=true;$('#ck-dexgrid').hidden=false;return;}if(a==='close'){$('#ck-dex').hidden=true;if(dexFrom)$(dexFrom).hidden=false;}});
 dexCount();
