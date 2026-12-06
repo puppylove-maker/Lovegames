@@ -380,6 +380,21 @@
 .ck-street em{color:#8a5ad8!important}
 .ck-street em::before{content:'📖 '}
 </style>
+<style>
+.gc-rcp{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 10px}
+.gc-rcp[hidden]{display:none}
+.gc-rcp .ck-btn{font-size:10.5px!important;padding:2px 10px!important}
+.gc-sv{flex:none;padding:0 4px;font-size:11px;line-height:16px;background:#fff;border:2px solid #f9b6d0;cursor:pointer}
+.gc-sv:hover{border-color:#ff6fae}
+.gc-cpw{z-index:7}
+.gc-cpw .gc-rbox{width:94%}
+#gc-cv{width:100%;height:auto;display:block;margin:0 auto 10px;border:2px solid #f9b6d0}
+.gc-cprow{display:flex;gap:6px;justify-content:center;margin-bottom:8px}
+#gc-name{flex:1;max-width:220px;padding:4px 8px;font:inherit;font-size:12px;border:2px solid #f9b6d0;outline:0;user-select:text;-webkit-user-select:text}
+#gc-name:focus{border-color:#ff6fae}
+#gc-name.no{animation:gcno .4s;border-color:#e2408a}
+.gc-list .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
 </head>
 <body>
 <div class="os">
@@ -928,7 +943,8 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <p class="gc-msg" id="gc-msg">러브가 고른 상품이 들어 있어요. 1등을 노려 봐요♡</p>
 <div class="gc-btns"><button class="ck-btn main" data-gc="1">1회 뽑기 · ♥ 1,000</button><button class="ck-btn main" data-gc="10">10회 뽑기 · ♥ 9,000</button></div>
 <button class="ck-btn main ck-dexclose" data-gc="close">닫기</button>
-<div class="gc-res" id="gc-res" hidden><div class="gc-rbox"><p class="gc-rttl" id="gc-rttl"></p><div class="gc-ritems" id="gc-ritems"></div><p class="gc-rsay" id="gc-rsay"></p><button class="ck-btn main" data-gc="ok">확인</button></div></div>
+<div class="gc-res gc-cpw" id="gc-cpw" hidden><div class="gc-rbox"><p class="gc-rttl">🎟 쿠폰 저장</p><canvas id="gc-cv" width="1000" height="560"></canvas><div class="gc-cprow"><input id="gc-name" maxlength="14" placeholder="받는 사람 이름" autocomplete="off"><button class="ck-btn main" data-cpsave="1">이미지 저장</button></div><button class="ck-btn" data-cpclose="1">닫기</button></div></div>
+<div class="gc-res" id="gc-res" hidden><div class="gc-rbox"><p class="gc-rttl" id="gc-rttl"></p><div class="gc-ritems" id="gc-ritems"></div><p class="gc-rsay" id="gc-rsay"></p><div class="gc-rcp" id="gc-rcp" hidden></div><button class="ck-btn main" data-gc="ok">확인</button></div></div>
 </div>
 </div>
 <!-- 글씨 쓰기 (확대) -->
@@ -1496,12 +1512,12 @@ const of=$('#dx-outfits');of.innerHTML='';if(G.imgs){G.imgs.forEach((u,k)=>{cons
 $('#ck-dexgrid').hidden=true;$('#ck-dexinfo').hidden=false;SFX.pick();}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-dex],.dx-card');if(!b)return;if(b.classList.contains('dx-card'))return dexShow(+b.dataset.id);const a=b.dataset.dex;if(a==='open')dexOpen();if(a==='list'){$('#ck-dexinfo').hidden=true;$('#ck-dexgrid').hidden=false;}if(a==='close'&&!$('#ck-dexinfo').hidden){$('#ck-dexinfo').hidden=true;$('#ck-dexgrid').hidden=false;return;}if(a==='close'){$('#ck-dex').hidden=true;if(dexFrom)$(dexFrom).hidden=false;}});
 dexCount();
-const GC=[[1,'러브의 친필 편지','💌',1],[2,'하트 케이크 토퍼','🎂',4],[3,'러브 폴라로이드','📸',10],[4,'리본 스티커','🎀',25],[5,'딸기 사탕','🍬',60]];
-const GC_KEY='lovegames-cake-gacha',GC_LINE={1:['…그거 내가 쓴 거야. 읽지 마. 아니, 읽어.','1등?! 자기 운 미쳤다… 나한테 쓴 거 아니고 너한테 쓴 거야.'],2:['오, 2등! 다음 케이크에 꽂아 줄게.'],3:['3등이네. …그 사진은 잘 나온 거니까 괜찮아.'],4:['리본 스티커~ 귀엽다.'],5:['사탕이다. 아- 해 봐.','꽝 아니야, 사탕이야. 맛있어.']};
+const GC=[[1,'드림 의상 디자인권','👗',1,'여러분의 드림 의상을 만들어 드릴게요'],[2,'드림 SS 써 드림권','✍️',4,'드림 짧은 글을 한 편 써 드릴게요'],[3,'최애 영업 들어 드림권','📢',10,'최애 자랑, 끝까지 들어 드릴게요'],[4,'러브의 한마디권','💌',25,'러브가 당신 이름을 불러 줄게요'],[5,'딸기 사탕','🍬',60,'']];
+const GC_KEY='lovegames-cake-gacha',GC_LINE={1:['1등?! 드림 의상이다… 이름 꼭 적어서 가져가.','대박. 1등이야. 쿠폰 저장하는 거 잊지 마.'],2:['2등! 드림 글 쿠폰이다. 이름 적고 저장해.'],3:['3등~ 최애 얘기 실컷 해도 된대.'],4:['4등. 내가 이름 불러 줄게. 저장해 둬.'],5:['사탕이다. 아- 해 봐.','꽝 아니야, 사탕이야. 맛있어.']};
 const gcGet=()=>{try{return JSON.parse(localStorage.getItem(GC_KEY))||{};}catch(e){return {};}};
 let gcBusy=false,gcFrom=null;
 function gcPick(){let r=Math.random()*100;for(const g of GC){if((r-=g[3])<0)return g;}return GC[GC.length-1];}
-function gcRender(){const h=gcGet();$('#gc-wallet').textContent=won(ls('lovegames-cake-money'));$('#gc-list').innerHTML=GC.map(([r,n,ic,pc])=>`<li class="r${r}"><b>${r}등</b><span class="ic">${ic}</span><span class="nm">${n}</span><em>${pc}%</em><i>${h[r]?'×'+h[r]:''}</i></li>`).join('');}
+function gcRender(){const h=gcGet();$('#gc-wallet').textContent=won(ls('lovegames-cake-money'));$('#gc-list').innerHTML=GC.map(([r,n,ic,pc,cd])=>`<li class="r${r}"><b>${r}등</b><span class="ic">${ic}</span><span class="nm">${n}</span><em>${pc}%</em><i>${h[r]?'×'+h[r]:''}</i>${h[r]&&cd?`<button class="gc-sv" data-cp="${r}">🎟</button>`:''}</li>`).join('');}
 function gcOpen(){gcFrom=['#ck-hub','#ck-mode','#ck-ointro'].find(x=>!$(x).hidden)||null;if(gcFrom)$(gcFrom).hidden=true;gcRender();$('#gc-res').hidden=true;$('#ck-gacha').hidden=false;SFX.pick();}
 function gcDraw(n){if(gcBusy)return;const cost=n===10?9000:1000,m=ls('lovegames-cake-money');if(m<cost){SFX.buzz();$('#gc-msg').textContent=`하트가 모자라요. ${won(cost)} 필요해요. 가게에서 벌어 와요!`;$('#gc-wallet').classList.remove('no');void $('#gc-wallet').offsetWidth;$('#gc-wallet').classList.add('no');return;}
 ls('lovegames-cake-money',m-cost);gcBusy=true;$('#gc-msg').textContent='두근두근…';const res=[...Array(n)].map(gcPick),h=gcGet();res.forEach(g=>h[g[0]]=(h[g[0]]||0)+1);try{localStorage.setItem(GC_KEY,JSON.stringify(h));}catch(e){}
@@ -1509,7 +1525,26 @@ const best=res.reduce((a,g)=>g[0]<a[0]?g:a,res[0]);gcRender();const mc=$('#gc-ma
 setTimeout(()=>{cap.className='gc-cap r'+best[0]+' drop';SFX.pon();},900);
 setTimeout(()=>{mc.classList.remove('spin');$('#gc-rttl').textContent=n===1?`${best[0]}등 당첨!`:`10회 결과 · 최고 ${best[0]}등!`;
 $('#gc-ritems').innerHTML=res.slice().sort((a,b)=>a[0]-b[0]).map(g=>`<span class="gc-it r${g[0]}"><b>${g[0]}등</b><i>${g[2]}</i><em>${g[1]}</em></span>`).join('');
-$('#gc-rsay').textContent=R(GC_LINE[best[0]]);const rb=$('#gc-res');rb.classList.toggle('big',best[0]<=2);rb.hidden=false;best[0]<=2?SFX.result('s'):SFX.jingle();gcBusy=false;},1700);}
+$('#gc-rsay').textContent=R(GC_LINE[best[0]]);const cps=[...new Set(res.filter(g=>g[4]).map(g=>g[0]))].sort();$('#gc-rcp').innerHTML=cps.map(r=>`<button class="ck-btn" data-cp="${r}">🎟 ${r}등 쿠폰 저장</button>`).join('');$('#gc-rcp').hidden=!cps.length;const rb=$('#gc-res');rb.classList.toggle('big',best[0]<=2);rb.hidden=false;best[0]<=2?SFX.result('s'):SFX.jingle();gcBusy=false;},1700);}
+const cpImg=new Image();cpImg.src='images/love-mini.webp';let cpRank=1,cpNo='';
+function cpDraw(){const c=$('#gc-cv'),o=c.getContext('2d'),W=1000,H=560,[r,n,ic,pc,cd]=GC[cpRank-1],nm=($('#gc-name').value||'').trim(),gold=r===1;
+o.clearRect(0,0,W,H);o.fillStyle=gold?'#fff4d6':'#ffeaf3';o.fillRect(0,0,W,H);o.fillStyle='rgba(255,255,255,.8)';for(let y=-40;y<H+40;y+=56)for(let x=-40;x<W+40;x+=56){[[0,0],[28,28]].forEach(([a,b])=>{o.beginPath();o.arc(x+a,y+b,9,0,7);o.fill();});}
+const X=40,Y=40,CW=920,CH=480,ac=gold?'#d8a020':'#ff6fae',dk=gold?'#9a6a00':'#c2306f';
+o.fillStyle='#fff';o.strokeStyle=ac;o.lineWidth=8;o.beginPath();o.rect(X,Y,CW,CH);o.fill();o.stroke();
+o.fillStyle=gold?'#fff4d6':'#ffeaf3';[[X,Y+CH/2],[X+CW,Y+CH/2]].forEach(([a,b])=>{o.beginPath();o.arc(a,b,34,0,7);o.fill();o.stroke();});
+o.setLineDash([14,12]);o.lineWidth=4;o.beginPath();o.moveTo(X+680,Y+20);o.lineTo(X+680,Y+CH-20);o.stroke();o.setLineDash([]);
+o.fillStyle=ac;o.fillRect(X,Y,CW,64);o.fillStyle='#fff';o.font='bold 26px Galmuri11, monospace';o.textAlign='left';o.fillText("♥ LOVE'S GACHA COUPON ♥",X+30,Y+42);o.textAlign='right';o.fillText('No. '+cpNo,X+CW-30,Y+42);
+o.textAlign='left';o.fillStyle=dk;o.font='bold 30px Galmuri11, monospace';o.fillText(r+'등 당첨',X+50,Y+124);
+o.fillStyle='#3a2a33';o.font='bold 54px Galmuri11, monospace';o.fillText(n,X+50,Y+198);
+o.fillStyle='#7a5566';o.font='26px Galmuri11, monospace';o.fillText(cd,X+50,Y+250);
+o.fillStyle=dk;o.font='bold 40px Galmuri11, monospace';o.fillText(nm?'To. '+nm+' 님':'To. ________ 님',X+50,Y+340);
+o.fillStyle='#b98aa0';o.font='20px Galmuri11, monospace';const d=new Date();o.fillText(`발행 ${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()} · Love Games 러브 스트리트`,X+50,Y+CH-36);
+o.imageSmoothingEnabled=false;if(cpImg.complete&&cpImg.naturalWidth){const h=260,w=h*cpImg.naturalWidth/cpImg.naturalHeight;o.drawImage(cpImg,X+680+(240-w)/2,Y+110,w,h);}
+o.font='64px serif';o.textAlign='center';o.fillText(ic,X+800,Y+CH-40);
+o.save();o.translate(X+590,Y+390);o.rotate(-.2);o.strokeStyle=gold?'rgba(216,160,32,.85)':'rgba(226,64,138,.8)';o.lineWidth=5;o.beginPath();o.arc(0,0,56,0,7);o.stroke();o.fillStyle=o.strokeStyle;o.font='bold 22px Galmuri11, monospace';o.fillText('LOVE',0,-4);o.font='bold 18px Galmuri11, monospace';o.fillText('APPROVED',0,22);o.restore();}
+function cpOpen(r){cpRank=r;cpNo=String(Date.now()).slice(-6)+'-'+r;$('#gc-cpw').hidden=false;cpDraw();SFX.pick();setTimeout(()=>$('#gc-name').focus(),50);}
+$('#gc-name').addEventListener('input',cpDraw);cpImg.onload=()=>{if(!$('#gc-cpw').hidden)cpDraw();};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cp],[data-cpsave],[data-cpclose]');if(!b)return;if(b.dataset.cp)cpOpen(+b.dataset.cp);else if(b.dataset.cpclose)$('#gc-cpw').hidden=true;else{const nm=($('#gc-name').value||'').trim();if(!nm){SFX.buzz();$('#gc-name').classList.remove('no');void $('#gc-name').offsetWidth;$('#gc-name').classList.add('no');$('#gc-name').focus();return;}cpDraw();const a=document.createElement('a');a.download=`coupon-${cpRank}-${nm.replace(/[\\/:*?"<>|]/g,'')}.png`;a.href=$('#gc-cv').toDataURL('image/png');a.click();SFX.jingle();}});
 let hubFrom=null;document.addEventListener('click',e=>{const b=e.target.closest('[data-hub]');if(!b)return;if(b.dataset.hub==='open'){hubFrom=['#ck-mode','#ck-ointro'].find(x=>!$(x).hidden)||null;if(hubFrom)$(hubFrom).hidden=true;dexCount();$('#ck-hub').hidden=false;SFX.pick();}else{$('#ck-hub').hidden=true;if(hubFrom)$(hubFrom).hidden=false;}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gc]');if(!b)return;const a=b.dataset.gc;
 if(a==='open')gcOpen();else if(a==='shop'){SFX.buzz();const h=$('#hub-msg');h.textContent='옷가게는 아직 준비 중이야. 조금만 기다려.';h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop');}
