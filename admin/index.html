@@ -23,6 +23,7 @@ main{max-width:760px;margin:0 auto;padding:16px}
 .meta b{color:#c2306f}.meta .sp{flex:1}
 .tag{padding:1px 8px;background:#ff6fae;color:#fff;font-size:11px}.tag.u{background:#b9a3ad}
 .empty{text-align:center;color:#b98aa0;padding:30px 0}
+.info{margin-top:8px;padding:8px 10px;background:#fff6fa;border-left:3px solid #ff6fae;font-size:12px}.info p{margin:2px 0;white-space:pre-wrap;word-break:keep-all}.info b{color:#c2306f;margin-right:6px}
 #msg{color:#c2306f;font-size:12px;min-height:16px}
 </style></head><body>
 <header><h1>♥ LOVE'S 쿠폰함</h1><span id="who" style="font-size:11px"></span><button id="out" hidden>로그아웃</button></header>
@@ -79,7 +80,7 @@ cpPaint(cv.getContext('2d'),{r:c.rank,n:c.title,cd:c.desc,nm:c.to,no:c.no,img,d:
 const m=document.createElement('div');m.className='meta';m.innerHTML=`<span class="tag${c.used?' u':''}">${c.used?'사용 완료':'미사용'}</span><span><b>${c.rank}등</b> ${c.title}</span><span>To. <b>${(c.to||'').replace(/</g,'&lt;')}</b></span><span>${fmt(c.at)}</span><span class="sp"></span>`;
 const u=document.createElement('button');u.textContent=c.used?'미사용으로':'사용 완료';u.onclick=async()=>{u.disabled=true;try{await updateDoc(doc(db,'coupons',c.id),{used:!c.used});c.used=!c.used;render();}catch(e){alert('실패: '+(e.code||e.message));u.disabled=false;}};
 const x=document.createElement('button');x.textContent='삭제';x.onclick=async()=>{if(!confirm(`${c.to} 님의 ${c.title} 쿠폰을 삭제할까요? 되돌릴 수 없어요.`))return;try{await deleteDoc(doc(db,'coupons',c.id));all=all.filter(a=>a.id!==c.id);render();}catch(e){alert('실패: '+(e.code||e.message));}};
-m.append(u,x);el.appendChild(m);L.appendChild(el);});}
+m.append(u,x);el.appendChild(m);if(c.info){const f=document.createElement('div');f.className='info';const esc=t=>(t||'-').replace(/</g,'&lt;');f.innerHTML=`<p><b>설정</b> ${esc(c.info.setting)}</p><p><b>성격</b> ${esc(c.info.personality)}</p><p><b>말투</b> ${esc(c.info.tone)}</p><p><b>예시 문장</b> ${esc(c.info.example)}</p>`;el.appendChild(f);}L.appendChild(el);});}
 img.onload=()=>all.length&&render();try{document.fonts.load('10px Galmuri9').then(()=>all.length&&render());}catch(e){}
 $('#q').oninput=render;$('#re').onclick=load;
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===b));render();});

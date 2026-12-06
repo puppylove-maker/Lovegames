@@ -384,6 +384,12 @@
 .gc-rcp[hidden]{display:none}
 .gc-rcp .ck-btn{font-size:10.5px!important;padding:2px 10px!important}
 .gc-ivq{color:#e2408a!important}
+.gc-cpw .gc-rbox{max-height:96%;overflow-y:auto}
+.gc-ivinfo{display:flex;flex-direction:column;gap:4px;margin:0 auto 8px;max-width:360px;text-align:left}
+.gc-ivinfo[hidden]{display:none}
+.gc-ivinfo p{margin:0 0 2px;font-size:10.5px;color:#7a5566}.gc-ivinfo b{color:#e2408a}
+.gc-ivinfo textarea{font:inherit;font-size:11px;padding:4px 6px;border:2px solid #f9b6d0;outline:0;resize:vertical;user-select:text;-webkit-user-select:text}
+.gc-ivinfo textarea:focus{border-color:#ff6fae}
 .gc-qty{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 8px;font-size:12px;color:#3a2a33}
 .gc-qty .ck-btn{padding:0 10px!important;font-size:13px!important}
 .gc-qty b{min-width:18px;text-align:center;color:#e2408a}
@@ -951,7 +957,7 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <p class="gc-msg" id="gc-msg">러브가 고른 상품이 들어 있어요. 1등을 노려 봐요♡</p>
 <div class="gc-btns"><button class="ck-btn main" data-gc="1">1회 뽑기 · ♥ 1,000</button><button class="ck-btn main" data-gc="10">10회 뽑기 · ♥ 9,000</button></div>
 <button class="ck-btn main ck-dexclose" data-gc="close">닫기</button>
-<div class="gc-res gc-cpw" id="gc-ivw" hidden><div class="gc-rbox"><p class="gc-rttl" id="gc-iv-t">🎫 손님 초대장</p><p class="gc-rsay">보유 <b id="gc-iv-n">0</b>장 · 1회 사용에 10장</p><div class="gc-cprow"><input id="gc-iv-name" maxlength="14" placeholder="손님 이름" autocomplete="off"></div><div class="gc-qty"><button class="ck-btn" data-ivq="-1">−</button><b id="gc-iv-k">1</b>회<button class="ck-btn" data-ivq="1">+</button><span id="gc-iv-kc"></span></div><div class="gc-cprow" id="gc-iv-btns"></div><p class="gc-rsay" id="gc-iv-msg"></p><p class="gc-rsay gc-ivq" id="gc-iv-q"></p><button class="ck-btn" data-ivclose="1">닫기</button></div></div>
+<div class="gc-res gc-cpw" id="gc-ivw" hidden><div class="gc-rbox"><p class="gc-rttl" id="gc-iv-t">🎫 손님 초대장</p><p class="gc-rsay">보유 <b id="gc-iv-n">0</b>장 · 1회 사용에 10장</p><div class="gc-cprow"><input id="gc-iv-name" maxlength="14" placeholder="손님 이름" autocomplete="off"></div><div class="gc-ivinfo" id="gc-iv-info"><p>새 손님이면 아래도 적어 줘. <b>짧아도 괜찮아!</b></p><textarea id="gc-iv-f0" maxlength="300" rows="2" placeholder="설정 (예: 꽃집 사장, 20대, 고양이 키움)"></textarea><textarea id="gc-iv-f1" maxlength="300" rows="2" placeholder="성격 (예: 다정함, 덜렁댐)"></textarea><textarea id="gc-iv-f2" maxlength="300" rows="2" placeholder="말투 (예: 반말, ~했어? 자주 씀)"></textarea><textarea id="gc-iv-f3" maxlength="300" rows="2" placeholder="예시 문장 (예: 이거 진짜 예쁘다!)"></textarea></div><div class="gc-qty"><button class="ck-btn" data-ivq="-1">−</button><b id="gc-iv-k">1</b>회<button class="ck-btn" data-ivq="1">+</button><span id="gc-iv-kc"></span></div><div class="gc-cprow" id="gc-iv-btns"></div><p class="gc-rsay" id="gc-iv-msg"></p><p class="gc-rsay gc-ivq" id="gc-iv-q"></p><button class="ck-btn" data-ivclose="1">닫기</button></div></div>
 <div class="gc-res gc-cpw" id="gc-cpw" hidden><div class="gc-rbox"><p class="gc-rttl">🎟 쿠폰</p><canvas id="gc-cv" width="1000" height="560"></canvas><div class="gc-qty" id="gc-cp-qty" hidden><button class="ck-btn" data-cpq="-1">−</button><b id="gc-cp-k">1</b>장<button class="ck-btn" data-cpq="1">+</button><span id="gc-cp-kc"></span></div><div class="gc-cprow"><input id="gc-name" maxlength="14" placeholder="받는 사람 이름" autocomplete="off"><button class="ck-btn main" data-cpsave="1">이미지 저장</button><button class="ck-btn main" id="gc-send" data-cpsend="1">💌 보내기</button></div><p class="gc-rsay" id="gc-cp-msg"></p><button class="ck-btn" data-cpclose="1">닫기</button></div></div>
 <div class="gc-res" id="gc-res" hidden><div class="gc-rbox"><p class="gc-rttl" id="gc-rttl"></p><div class="gc-ritems" id="gc-ritems"></div><p class="gc-rsay" id="gc-rsay"></p><div class="gc-rcp" id="gc-rcp" hidden></div><button class="ck-btn main" data-gc="ok">확인</button></div></div>
 </div>
@@ -1546,11 +1552,12 @@ const invSet=a=>{try{localStorage.setItem(INV_Q,JSON.stringify(a));}catch(e){}};
 const invParse=v=>{const t=v.startsWith('👗')?'d':v.startsWith('💬')?'l':'i',body=t==='i'?v:v.slice(2),[nm,k]=body.split('|');return {t,nm,k:+k||1};};
 const pickGet=()=>{try{return (JSON.parse(localStorage.getItem(PICK_KEY))||[]).map(x=>typeof x==='number'?{id:x,d:1}:x);}catch(e){return [];}};
 const pickSet=a=>{try{localStorage.setItem(PICK_KEY,JSON.stringify(a));}catch(e){}};
+const invInfo=()=>{try{return JSON.parse(localStorage.getItem('lovegames-cake-invite-info'))||{};}catch(e){return {};}};
 let ivMode=3,ivQty=1;
 const ivMax=()=>Math.max(1,Math.floor(tkLeft(ivMode)/TK_COST));
 function ivQtyShow(){ivQty=Math.min(Math.max(1,ivQty),ivMax());$('#gc-iv-k').textContent=ivQty;$('#gc-iv-kc').textContent=`${TK_COST*ivQty}장 사용 · 최대 ${ivMax()}회`;}
 function invList(){const q=invGet(),pk=pickGet();$('#gc-iv-q').innerHTML=(q.length?'받은 쿠폰: '+q.map((v,k)=>{const o=invParse(v);return `<button class="gc-sv" data-ivre="${k}">${o.t==='d'?'👗':o.t==='l'?'💬':'🎫'} ${o.nm.replace(/</g,'&lt;')}${o.k>1?' ×'+o.k:''}</button>`;}).join(' '):'')+(pk.length?`<br>픽업 중: ${pk.map(x=>DEX[x.id-1][1]+'('+x.d+'일)').join(', ')}`:'');}
-function invOpen(r){ivMode=r;ivQty=1;$('#gc-iv-t').textContent=r===3?'🎫 손님 초대장':'💝 손님 선택권';$('#gc-iv-n').textContent=tkLeft(r);
+function invOpen(r){ivMode=r;ivQty=1;$('#gc-iv-info').hidden=r!==3;$('#gc-iv-t').textContent=r===3?'🎫 손님 초대장':'💝 손님 선택권';$('#gc-iv-n').textContent=tkLeft(r);
 $('#gc-iv-name').placeholder=r===3?'손님 이름':'가게 손님 이름';
 $('#gc-iv-btns').innerHTML=r===3?'<button class="ck-btn main" data-ivgo="inv">쓰기</button>':'<button class="ck-btn main" data-ivgo="pick">💝 픽업 확률 UP</button><button class="ck-btn main" data-ivgo="dress">👗 다른 옷 입히기</button>';
 $('#gc-iv-msg').textContent=r===3?'새 손님 이름이면 데려오고, 있는 손님이면 1회당 대사 5종을 추가해 줄게.':'1회당 픽업은 영업 하루, 옷은 한 벌이야.';
@@ -1562,7 +1569,7 @@ if(tkLeft(ivMode)<TK_COST*k){SFX.buzz();m.textContent=`${ivMode===3?'초대장':
 if(kind!=='inv'&&!hit){SFX.buzz();m.textContent=`"${nm}"? 우리 가게엔 그런 손님 없어.`;return;}
 tkUse(ivMode,k);
 if(kind==='pick'){const pk=pickGet(),e=pk.find(x=>x.id===hit[0]);if(e)e.d+=k;else pk.push({id:hit[0],d:k});pickSet(pk);SFX.jingle();m.textContent=`알았어. 앞으로 영업 ${k}일 동안 ${hit[1]} 자주 오게 할게.`;$('#gc-iv-n').textContent=tkLeft(ivMode);invList();ivQtyShow();gcRender();return;}
-const v=kind==='dress'?'👗'+hit[1]+'|'+k:hit?'💬'+hit[1]+'|'+k:nm;const q=invGet();q.push(v);invSet(q);SFX.jingle();$('#gc-iv-name').value='';gcRender();$('#gc-ivw').hidden=true;cpInvite=v;cpOpen(kind==='dress'?4:3);}
+const v=kind==='dress'?'👗'+hit[1]+'|'+k:hit?'💬'+hit[1]+'|'+k:nm;if(kind==='inv'&&!hit){const I=invInfo();I[nm]=[0,1,2,3].map(i=>($('#gc-iv-f'+i).value||'').trim());try{localStorage.setItem('lovegames-cake-invite-info',JSON.stringify(I));}catch(e){}[0,1,2,3].forEach(i=>$('#gc-iv-f'+i).value='');}const q=invGet();q.push(v);invSet(q);SFX.jingle();$('#gc-iv-name').value='';gcRender();$('#gc-ivw').hidden=true;cpInvite=v;cpOpen(kind==='dress'?4:3);}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-inv],[data-ivgo],[data-ivclose],[data-ivre],[data-ivq]');if(!b)return;if(b.dataset.ivq){ivQty+=+b.dataset.ivq;ivQtyShow();SFX.pick();return;}if(b.dataset.inv)invOpen(+b.dataset.inv);else if(b.dataset.ivgo)invGo(b.dataset.ivgo);else if(b.dataset.ivre!=null){cpInvite=invGet()[+b.dataset.ivre];$('#gc-ivw').hidden=true;cpOpen(cpInvite.startsWith('👗')?4:3);}else $('#gc-ivw').hidden=true;});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='gc-iv-name')invGo(ivMode===3?'inv':'pick');});
 let cpInvite='';
@@ -1603,9 +1610,9 @@ async function cpSend(){const msg=$('#gc-cp-msg'),bt=$('#gc-send'),nm=($('#gc-na
 if(!nm){SFX.buzz();$('#gc-name').classList.remove('no');void $('#gc-name').offsetWidth;$('#gc-name').classList.add('no');$('#gc-name').focus();return;}
 if(cpRank===2&&!cpPaid){if(t2Left()<cpQty){SFX.buzz();$('#gc-cp-kc').textContent=`짤뽑 쿠폰이 모자라. 지금 ${t2Left()}장이야.`;return;}ls('lovegames-cake-t2-used',ls('lovegames-cake-t2-used')+cpQty);cpPaid=true;cpQtyShow();gcRender();}
 cpDraw();const d=cpData;bt.disabled=true;bt.textContent='보내는 중…';
-const F={no:{stringValue:d.no},rank:{integerValue:String(d.r)},title:{stringValue:d.n},desc:{stringValue:d.cd},to:{stringValue:nm.slice(0,20)},at:{timestampValue:new Date().toISOString()},used:{booleanValue:false}};
+const iv=cpRank===3?invParse(cpInvite):null,inf=iv&&iv.t==='i'?invInfo()[iv.nm]:null;const F={no:{stringValue:d.no},rank:{integerValue:String(d.r)},title:{stringValue:d.n},desc:{stringValue:d.cd},to:{stringValue:nm.slice(0,20)},at:{timestampValue:new Date().toISOString()},used:{booleanValue:false}};if(inf)F.info={mapValue:{fields:{setting:{stringValue:(inf[0]||'').slice(0,300)},personality:{stringValue:(inf[1]||'').slice(0,300)},tone:{stringValue:(inf[2]||'').slice(0,300)},example:{stringValue:(inf[3]||'').slice(0,300)}}}};
 try{const res=await fetch(`https://firestore.googleapis.com/v1/projects/${FB.pid}/databases/(default)/documents/coupons?key=${FB.key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:F})});if(!res.ok)throw new Error(res.status);
-cpSent=true;$('#gc-name').readOnly=true;bt.textContent='보냈어 ✓';msg.textContent='러브한테 쿠폰 보냈어! 확인하고 연락 줄게♡';SFX.jingle();}
+cpSent=true;$('#gc-name').readOnly=true;bt.textContent='보냈어 ✓';msg.textContent='쿠폰 보냈어! 확인하고 연락 줄게♡';SFX.jingle();}
 catch(e){bt.disabled=false;bt.textContent='💌 보내기';msg.textContent='전송에 실패했어. 인터넷 연결을 확인하고 다시 눌러 줘.';SFX.buzz();}}
 function cpOpen(r){cpRank=r;cpSent=false;$('#gc-name').readOnly=false;{const bt=$('#gc-send');bt.disabled=false;bt.textContent='💌 보내기';$('#gc-cp-msg').textContent='';}$('#gc-cp-qty').hidden=r!==2;if(r===2){cpQty=1;cpPaid=false;cpQtyShow();}cpNo=String(Date.now()).slice(-6)+'-'+r;$('#gc-cpw').hidden=false;cpDraw();try{Promise.all(['10px Galmuri9','12px Galmuri11','15px Galmuri14'].map(f=>document.fonts.load(f))).then(()=>{if(!$('#gc-cpw').hidden)cpDraw();});}catch(e){}SFX.pick();setTimeout(()=>$('#gc-name').focus(),50);}
 $('#gc-name').addEventListener('input',cpDraw);cpImg.onload=()=>{if(!$('#gc-cpw').hidden)cpDraw();};
