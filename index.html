@@ -384,6 +384,7 @@
 .gc-rcp[hidden]{display:none}
 .gc-rcp .ck-btn{font-size:10.5px!important;padding:2px 10px!important}
 .gc-ivq{color:#e2408a!important}
+.sh-pick{color:#e2408a;font-size:.9em}
 .gc-cpw .gc-rbox{max-height:96%;overflow-y:auto}
 .gc-ivinfo{display:flex;flex-direction:column;gap:4px;margin:0 auto 8px;max-width:360px;text-align:left}
 .gc-ivinfo[hidden]{display:none}
@@ -1556,7 +1557,7 @@ const invInfo=()=>{try{return JSON.parse(localStorage.getItem('lovegames-cake-in
 let ivMode=3,ivQty=1;
 const ivMax=()=>Math.max(1,Math.floor(tkLeft(ivMode)/TK_COST));
 function ivQtyShow(){ivQty=Math.min(Math.max(1,ivQty),ivMax());$('#gc-iv-k').textContent=ivQty;$('#gc-iv-kc').textContent=`${TK_COST*ivQty}장 사용 · 최대 ${ivMax()}회`;}
-function invList(){const q=invGet(),pk=pickGet();$('#gc-iv-q').innerHTML=(q.length?'받은 쿠폰: '+q.map((v,k)=>{const o=invParse(v);return `<button class="gc-sv" data-ivre="${k}">${o.t==='d'?'👗':o.t==='l'?'💬':'🎫'} ${o.nm.replace(/</g,'&lt;')}${o.k>1?' ×'+o.k:''}</button>`;}).join(' '):'')+(pk.length?`<br>픽업 중: ${pk.map(x=>DEX[x.id-1][1]+'('+x.d+'일)').join(', ')}`:'');}
+function invList(){const q=invGet();$('#gc-iv-q').innerHTML=(q.length?'받은 쿠폰: '+q.map((v,k)=>{const o=invParse(v);return `<button class="gc-sv" data-ivre="${k}">${o.t==='d'?'👗':o.t==='l'?'💬':'🎫'} ${o.nm.replace(/</g,'&lt;')}${o.k>1?' ×'+o.k:''}</button>`;}).join(' '):'');}
 function invOpen(r){ivMode=r;ivQty=1;$('#gc-iv-info').hidden=r!==3;$('#gc-iv-t').textContent=r===3?'🎫 손님 초대장':'💝 손님 선택권';$('#gc-iv-n').textContent=tkLeft(r);
 $('#gc-iv-name').placeholder=r===3?'손님 이름':'가게 손님 이름';
 $('#gc-iv-btns').innerHTML=r===3?'<button class="ck-btn main" data-ivgo="inv">쓰기</button>':'<button class="ck-btn main" data-ivgo="pick">💝 픽업 확률 UP</button><button class="ck-btn main" data-ivgo="dress">👗 다른 옷 입히기</button>';
@@ -1682,7 +1683,7 @@ $$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{const m=+b.dataset.
 SFX.pick();$('#ck-mode').hidden=true;if(m===1){mode=1;shopOff();$('#ck-order').hidden=true;$('#ck-intro').hidden=false;}else enterShop();}));
 // ----- counter (shop) -----
 const shT={};function shSay(t,el='#sh-txt'){const b=$(el),ch=Array.from(t);let k=0;b.textContent='';clearInterval(shT[el]);shT[el]=setInterval(()=>{k++;b.textContent=ch.slice(0,k).join('');if(k%2&&ch[k-1]!==' ')SFX.blip();if(k>=ch.length)clearInterval(shT[el]);},30);}
-function shStat(){$('#sh-stat').innerHTML=`<b>DAY ${day}</b><span>⏱ ${Math.floor(Math.max(0,left)/60)}:${String(Math.max(0,left)%60).padStart(2,'0')}</span><span>오늘 ${won(earn)}</span>`;}
+function shStat(){$('#sh-stat').innerHTML=`<b>DAY ${day}</b><span>⏱ ${Math.floor(Math.max(0,left)/60)}:${String(Math.max(0,left)%60).padStart(2,'0')}</span><span>오늘 ${won(earn)}</span>${(()=>{const pk=pickGet();return pk.length?`<span class="sh-pick">💝 ${pk.map(x=>DEX[x.id-1][1]+' '+x.d+'일').join(', ')}</span>`:'';})()}`;}
 const ASK={1:['이거.','이걸로.','...이거 줘.'],2:['저... 이거 주세요...!','저기, 이거... 부탁드려도 될까요?'],3:['이거 주세요.','이걸로 주세요.'],4:['안녕하세요! 음, 이거... 아니, 이거? 이걸로 할게요!','와, 다 예쁘다... 고민되는데... 이거 주세요!'],5:['음... 이거, 주세요.','어, 저... 이걸로요.'],6:['이거 하나 주세요.','이걸로 부탁드려요. 사진이랑 똑같이요.'],7:['저기, 그러니까... 이거... 주세요...','그러니까... 이걸로... 괜찮을까요...?'],8:['이거요! 딱 이거 아니면 안 돼요~','이거 주세요. 똑같이요, 완전 똑같이!'],9:['우와 다 맛있겠다! 이거 주세요 ㅎㅎ','헐 이거 너무 예뻐요! 이걸로 할게요!'],10:['이거 하나.','이걸로 줄래?'],11:['이거 하나 줘.'],12:['이거 주세요~'],13:['이거.','이걸로. 빨리.'],14:['안녕하세요! 이거 주세요! 이거 오빠가 좋아하는 거예요!','저 이거요! 오빠랑 같이 먹을 거예요! 예쁘게 해 주실 거죠?!'],15:['어이 사장. 이거 하나 줘.'],16:['이걸로 부탁드릴게요.','이 케이크로 주시겠어요? 천천히 하셔도 괜찮아요.'],17:['안녕하세요! 이거요, 이거! 초콜릿 들어가면 더 좋고요~','오, 이거 뭐예요? 궁금하다! 이걸로 주세요!'],18:['주문한다. 이 케이크 하나다.','이것으로 결정했다. 수령 프로토콜에 따라 대기하겠다.'],19:['안녕하세요. 이 케이크로 부탁드려도 될까요?','이걸로 주세요. 사진이 예뻐서 꼭 먹어 보고 싶었어요.'],20:['…이거.','(말없이 사진을 가리킨다)']};
 function drawQueue(){[0,1,2].forEach(k=>{const im=$('#sh-g'+k),o=queue[k],w=k?$('#sh-w'+k):im;if(!o){w.hidden=true;return;}w.hidden=false;if(im.getAttribute('src')!==o.G.img)im.src=o.G.img;if(k){const t=w.querySelector('i');t.style.webkitMaskImage=t.style.maskImage=`url(${o.G.img})`;w.classList.toggle('unk',!dexGet()[o.G.id]);}});}
 function coupleAsk(o){const ids=queue.slice(1).map(q=>q.G.id);if(o.G.id===11&&ids.includes(2))return '이거. ...뒤에 쟤, 내 여친이야. 걔 것도 신경 써라.';if(o.G.id===2&&ids.includes(11))return '저... 이거 주세요...! 아, 뒤에... 선수 님...?! 저, 절대 같이 온 거 아니에요!';if(o.G.id===14&&ids.includes(18))return '어?! 오빠!! 뒤에 있었어요?! 이거 오빠가 좋아하는 거예요! 이거 주세요!';if(o.G.id===18&&ids.includes(14))return '이것 하나다. …후방에 미나진 확인했다. 대응 프로토콜을 검토하겠다.';return '';}
