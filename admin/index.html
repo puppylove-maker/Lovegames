@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Love Games · 쿠폰함</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Galmuri11,'Galmuri9',monospace;background:#ffeaf3 radial-gradient(#fff 2px,transparent 3px) 0 0/24px 24px;color:#3a2a33;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:#ff6fae;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 3px 0 #c2306f}
+header h1{margin:0;font-size:16px;letter-spacing:.1em;flex:1}
+button{font:inherit;cursor:pointer;border:2px solid #c2306f;background:#fff;color:#c2306f;padding:4px 12px}
+button.main{background:#ff6fae;color:#fff}button:disabled{opacity:.5}
+header button{border-color:#fff;background:transparent;color:#fff;font-size:12px}
+main{max-width:760px;margin:0 auto;padding:16px}
+.box{background:#fff;border:3px solid #ff6fae;padding:18px;text-align:center}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
+.bar input{flex:1;min-width:150px;font:inherit;padding:6px 8px;border:2px solid #f9b6d0;outline:0}
+.bar input:focus{border-color:#ff6fae}
+.tab.on{background:#ff6fae;color:#fff}
+.cnt{font-size:12px;color:#7a5566;margin:0 0 10px}
+.cp{background:#fff;border:2px solid #f9b6d0;padding:10px;margin-bottom:12px}
+.cp.used{opacity:.55}
+.cp canvas{width:100%;height:auto;display:block;image-rendering:pixelated}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px;margin-top:8px;color:#7a5566}
+.meta b{color:#c2306f}.meta .sp{flex:1}
+.tag{padding:1px 8px;background:#ff6fae;color:#fff;font-size:11px}.tag.u{background:#b9a3ad}
+.empty{text-align:center;color:#b98aa0;padding:30px 0}
+#msg{color:#c2306f;font-size:12px;min-height:16px}
+</style></head><body>
+<header><h1>♥ LOVE'S 쿠폰함</h1><span id="who" style="font-size:11px"></span><button id="out" hidden>로그아웃</button></header>
+<main>
+<div class="box" id="login"><p>관리자 계정으로 로그인해 주세요.</p><button class="main" id="in">구글로 로그인</button><p id="msg"></p></div>
+<div id="app" hidden>
+<div class="bar"><input id="q" placeholder="쿠폰 번호 · 이름 · 상품 검색"><button class="tab on" data-f="all">전체</button><button class="tab" data-f="new">미사용</button><button class="tab" data-f="used">사용 완료</button><button id="re">↻</button></div>
+<p class="cnt" id="cnt"></p><div id="list"></div>
+</div>
+</main>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getFirestore,collection,getDocs,query,orderBy,updateDoc,deleteDoc,doc} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+const app=initializeApp({apiKey:'AIzaSyBhW5nmM9xK_3CGuXiPQXYfiVBllX3ks38',authDomain:'lovegames-a208c.firebaseapp.com',projectId:'lovegames-a208c',storageBucket:'lovegames-a208c.firebasestorage.app',messagingSenderId:'889245494369',appId:'1:889245494369:web:b32c31522566ccbb910e20'});
+const ADMIN='j03243619@gmail.com',auth=getAuth(app),db=getFirestore(app),$=s=>document.querySelector(s);
+const img=new Image();img.src='../images/love-mini.webp';
+function cpPaint(o,P){const {r,n,cd,nm,no:cpNo,img:cpImg}=P;
+const w=250,h=140,b=document.createElement('canvas');b.width=w;b.height=h;const g=b.getContext('2d');
+const PK='#ff6fae',PD='#c2306f',PL='#ffd3e6',BG='#ffeaf3',INK='#3a2a33';
+const R=(x,y,ww,hh,col)=>{g.fillStyle=col;g.fillRect(x,y,ww,hh);};
+R(0,0,w,h,BG);for(let y=2;y<h;y+=10)for(let x=(y/10%2?7:2);x<w;x+=10)R(x,y,2,2,'#fff');
+const X=8,Y=8,CW=234,CH=124;
+R(X+2,Y,CW-4,CH,PD);R(X,Y+2,CW,CH-4,PD);R(X+2,Y+2,CW-4,CH-4,'#fff');
+R(X+2,Y+2,CW-4,16,PK);R(X+2,Y+18,CW-4,1,PD);
+const notch=(cx,cy)=>{for(let dy=-7;dy<=7;dy++){const hw=Math.round(Math.sqrt(49-dy*dy));R(cx-hw,cy+dy,hw*2+1,1,PD);}for(let dy=-5;dy<=5;dy++){const hw=Math.round(Math.sqrt(30-dy*dy));R(cx-hw,cy+dy,hw*2+1,1,BG);}};
+notch(X,Y+CH/2);notch(X+CW,Y+CH/2);
+for(let y=Y+24;y<Y+CH-6;y+=6)R(X+168,y,1,3,PK);
+const HEART=['.xx.xx.','xxxxxxx','xxxxxxx','.xxxxx.','..xxx..','...x...'];
+const heart=(x,y,col)=>HEART.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch==='x')R(x+i,y+j,1,1,col);}));
+const T=(t,x,y,size,col,align='left',fam='Galmuri11')=>{const m=document.createElement('canvas');m.width=w;m.height=h;const q=m.getContext('2d');q.font=`${size}px ${fam}, monospace`;q.textAlign=align;q.textBaseline='alphabetic';q.fillStyle=col;q.fillText(t,x,y);const d=q.getImageData(0,0,w,h),a=d.data;for(let k=3;k<a.length;k+=4)a[k]=a[k]>110?255:0;q.putImageData(d,0,0);g.drawImage(m,0,0);};
+T("LOVE'S GACHA COUPON",X+20,Y+14,10,'#fff','left','Galmuri9');heart(X+8,Y+6,'#fff');heart(X+CW-15,Y+6,'#fff');
+T('No.'+cpNo,X+CW-20,Y+14,10,'#fff','right','Galmuri9');
+R(X+12,Y+26,42,13,PK);T(r+'등 당첨',X+33,Y+36,10,'#fff','center','Galmuri9');
+T(n,X+12,Y+57,15,INK,'left','Galmuri14');
+{const ls_=(cd||'러브가 준비한 선물').split('|');ls_.forEach((t,k)=>T(t,X+12,Y+70+k*11,10,'#7a5566','left','Galmuri9'));R(X+12,Y+78+(ls_.length-1)*8,150,1,PL);}
+T(nm?'To. '+nm+' 님':'To. ______ 님',X+12,Y+102,12,PD);
+const d=P.d||new Date();T(`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()} · Love Games`,X+12,Y+CH-8,10,'#c79ab0','left','Galmuri9');
+if(cpImg.complete&&cpImg.naturalWidth){const hh=78,ww=Math.round(hh*cpImg.naturalWidth/cpImg.naturalHeight);g.imageSmoothingEnabled=true;g.drawImage(cpImg,X+170+Math.round((62-ww)/2),Y+24,ww,hh);}
+heart(X+190,Y+CH-14,PK);heart(X+200,Y+CH-18,PL);heart(X+182,Y+CH-20,PL);
+const sx=X+146,sy=Y+96;g.globalAlpha=.85;for(let a=0;a<360;a+=4){const px=Math.round(sx+13*Math.cos(a*Math.PI/180)),py=Math.round(sy+13*Math.sin(a*Math.PI/180));R(px,py,1,1,PK);}T('LOVE',sx,sy-1,10,PK,'center','Galmuri9');T('OK♥',sx,sy+9,10,PK,'center','Galmuri9');g.globalAlpha=1;
+o.imageSmoothingEnabled=false;o.clearRect(0,0,1000,560);o.drawImage(b,0,0,1000,560);}
+
+
+let all=[],filt='all';
+const fmt=d=>d?`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`:'';
+async function load(){$('#list').innerHTML='<p class="empty">불러오는 중…</p>';try{const s=await getDocs(query(collection(db,'coupons'),orderBy('at','desc')));all=s.docs.map(d=>({id:d.id,...d.data(),at:d.data().at&&d.data().at.toDate?d.data().at.toDate():null}));render();}catch(e){$('#list').innerHTML='<p class="empty">불러오지 못했어요. ('+(e.code||e.message)+')</p>';}}
+function render(){const q=$('#q').value.trim().toLowerCase(),L=$('#list');L.innerHTML='';
+const rows=all.filter(c=>(filt==='all'||(filt==='used')===!!c.used)&&(!q||[c.no,c.to,c.title,c.desc].join(' ').toLowerCase().includes(q)));
+$('#cnt').textContent=`쿠폰 ${rows.length}장 · 전체 ${all.length}장 · 미사용 ${all.filter(c=>!c.used).length}장`;
+if(!rows.length){L.innerHTML='<p class="empty">받은 쿠폰이 없어요.</p>';return;}
+rows.forEach(c=>{const el=document.createElement('div');el.className='cp'+(c.used?' used':'');const cv=document.createElement('canvas');cv.width=1000;cv.height=560;el.appendChild(cv);
+cpPaint(cv.getContext('2d'),{r:c.rank,n:c.title,cd:c.desc,nm:c.to,no:c.no,img,d:c.at});
+const m=document.createElement('div');m.className='meta';m.innerHTML=`<span class="tag${c.used?' u':''}">${c.used?'사용 완료':'미사용'}</span><span><b>${c.rank}등</b> ${c.title}</span><span>To. <b>${(c.to||'').replace(/</g,'&lt;')}</b></span><span>${fmt(c.at)}</span><span class="sp"></span>`;
+const u=document.createElement('button');u.textContent=c.used?'미사용으로':'사용 완료';u.onclick=async()=>{u.disabled=true;try{await updateDoc(doc(db,'coupons',c.id),{used:!c.used});c.used=!c.used;render();}catch(e){alert('실패: '+(e.code||e.message));u.disabled=false;}};
+const x=document.createElement('button');x.textContent='삭제';x.onclick=async()=>{if(!confirm(`${c.to} 님의 ${c.title} 쿠폰을 삭제할까요? 되돌릴 수 없어요.`))return;try{await deleteDoc(doc(db,'coupons',c.id));all=all.filter(a=>a.id!==c.id);render();}catch(e){alert('실패: '+(e.code||e.message));}};
+m.append(u,x);el.appendChild(m);L.appendChild(el);});}
+img.onload=()=>all.length&&render();try{document.fonts.load('10px Galmuri9').then(()=>all.length&&render());}catch(e){}
+$('#q').oninput=render;$('#re').onclick=load;
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===b));render();});
+const prov=new GoogleAuthProvider();
+$('#in').onclick=async()=>{$('#msg').textContent='';try{await signInWithPopup(auth,prov);}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')signInWithRedirect(auth,prov);else $('#msg').textContent='로그인 실패: '+e.code;}};
+getRedirectResult(auth).catch(e=>$('#msg').textContent='로그인 실패: '+e.code);
+$('#out').onclick=()=>signOut(auth);
+onAuthStateChanged(auth,u=>{const ok=u&&u.email===ADMIN;$('#who').textContent=u?u.email:'';$('#out').hidden=!u;$('#login').hidden=ok;$('#app').hidden=!ok;if(u&&!ok)$('#msg').textContent='관리자 계정이 아니에요. 로그아웃하고 다시 로그인해 주세요.';if(ok)load();});
+</script></body></html>
