@@ -26,15 +26,21 @@ main{max-width:760px;margin:0 auto;padding:16px}
 .empty{text-align:center;color:#b98aa0;padding:30px 0}
 .info{margin-top:8px;padding:8px 10px;background:#fff6fa;border-left:3px solid #ff6fae;font-size:12px}.info p{margin:2px 0;white-space:pre-wrap;word-break:keep-all}.info b{color:#c2306f;margin-right:6px}
 h2.sec{margin:18px 0 8px;padding:4px 10px;font-size:13px;color:#fff;background:#ff6fae}h2.sec.u{background:#b9a3ad}
+.views{margin-bottom:12px}.view{font:inherit;font-size:14px;padding:6px 16px;border:2px solid #2b2329;background:#fff;cursor:pointer}.view.on{background:#2b2329;color:#fff}
+.bk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:#fff;border:2px solid #f9b6d0;padding:10px 12px;margin-bottom:8px;font-size:12px;color:#7a5566}.bk b{color:#c2306f;font-size:14px}.bk code{font-size:12px;background:#fff6fa;padding:2px 6px;user-select:all;color:#2b2329}.bk .sp{flex:1}
 #msg{color:#c2306f;font-size:12px;min-height:16px}
 </style></head><body>
 <header><h1>♥ LOVE'S 쿠폰함</h1><span id="who" style="font-size:11px"></span><button id="out" hidden>로그아웃</button></header>
 <main>
 <div class="box" id="login"><p>관리자 계정으로 로그인해 주세요.</p><button class="main" id="in">구글로 로그인</button><p id="msg"></p></div>
 <div id="app" hidden>
+<div class="bar views"><button class="view on" data-v="cp">🎟 쿠폰</button><button class="view" data-v="bk">💾 기록 백업</button></div>
+<div id="bkv" hidden><div class="bar"><input id="bq" placeholder="이름 · 복구 코드 검색"><button id="bre">↻</button></div><p class="cnt" id="bcnt"></p><div id="blist"></div></div>
+<div id="cpv">
 <div class="bar"><input id="q" placeholder="쿠폰 번호 · 이름 · 상품 검색"><button class="tab on" data-f="all">전체</button><button class="tab" data-f="new">접수</button><button class="tab" data-f="used">처리 완료</button><button id="re">↻</button></div>
 <div class="bar kinds" id="kinds"><button class="kind on" data-k="0">모든 종류</button><button class="kind" data-k="1">1등 의상 디자인</button><button class="kind" data-k="2">2등 짤뽑</button><button class="kind" data-k="3">3등 초대장</button><button class="kind" data-k="4">4등 선택권</button></div>
 <p class="cnt" id="cnt"></p><div id="list"></div>
+</div>
 </div>
 </main>
 <script type="module">
@@ -71,7 +77,14 @@ const sx=X+146,sy=Y+96;g.globalAlpha=.85;for(let a=0;a<360;a+=4){const px=Math.r
 o.imageSmoothingEnabled=false;o.clearRect(0,0,1000,560);o.drawImage(b,0,0,1000,560);}
 
 
-let all=[],filt='all',kind=0;
+let all=[],filt='all',kind=0,bks=[],bkLoaded=false;
+async function bkLoad(){$('#blist').innerHTML='<p class="empty">불러오는 중…</p>';try{const s=await getDocs(query(collection(db,'saves'),orderBy('at','desc')));bks=s.docs.map(d=>{const x=d.data();return{id:d.id,name:x.name||'',at:x.at&&x.at.toDate?x.at.toDate():null,size:(x.data||'').length};});bkLoaded=true;bkRender();}catch(e){$('#blist').innerHTML='<p class="empty">불러오기 실패: '+(e.code||e.message)+'<br>파이어베이스 규칙에 saves 부분이 들어갔는지 확인해 주세요.</p>';}}
+function bkRender(){const q=$('#bq').value.trim().toLowerCase(),L=$('#blist');L.innerHTML='';const rows=bks.filter(b=>!q||(b.name+' '+b.id).toLowerCase().includes(q));
+$('#bcnt').textContent=`백업 ${rows.length}개 · 사람 ${new Set(bks.map(b=>b.name)).size}명`;if(!rows.length){L.innerHTML='<p class="empty">받은 백업이 없어요.</p>';return;}
+rows.forEach(b=>{const el=document.createElement('div');el.className='bk';el.innerHTML=`<b></b><span>${fmt(b.at)}</span><span>${(b.size/1024).toFixed(1)}KB</span><code></code><span class="sp"></span>`;el.querySelector('b').textContent=b.name;el.querySelector('code').textContent=b.id;
+const c=document.createElement('button');c.textContent='코드 복사';c.onclick=()=>{navigator.clipboard.writeText(b.id).then(()=>{c.textContent='복사됨 ✓';setTimeout(()=>c.textContent='코드 복사',1500);});};
+const x=document.createElement('button');x.textContent='삭제';x.onclick=async()=>{if(!confirm(`${b.name} 님의 백업(${fmt(b.at)})을 삭제할까요? 그 코드로는 더 이상 불러올 수 없어요.`))return;try{await deleteDoc(doc(db,'saves',b.id));bks=bks.filter(y=>y.id!==b.id);bkRender();}catch(e){alert('실패: '+(e.code||e.message));}};
+el.append(c,x);L.appendChild(el);});}
 const fmt=d=>d?`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`:'';
 async function load(){$('#list').innerHTML='<p class="empty">불러오는 중…</p>';try{const s=await getDocs(query(collection(db,'coupons'),orderBy('at','desc')));all=s.docs.map(d=>({id:d.id,...d.data(),at:d.data().at&&d.data().at.toDate?d.data().at.toDate():null}));render();}catch(e){$('#list').innerHTML='<p class="empty">불러오지 못했어요. ('+(e.code||e.message)+')</p>';}}
 function render(){const q=$('#q').value.trim().toLowerCase(),L=$('#list');L.innerHTML='';
@@ -88,7 +101,8 @@ const u=document.createElement('button');u.textContent=c.used?'접수로 되돌�
 const x=document.createElement('button');x.textContent='삭제';x.onclick=async()=>{if(!confirm(`${c.to} 님의 ${c.title} 쿠폰을 삭제할까요? 되돌릴 수 없어요.`))return;try{await deleteDoc(doc(db,'coupons',c.id));all=all.filter(a=>a.id!==c.id);render();}catch(e){alert('실패: '+(e.code||e.message));}};
 m.append(u,x);el.appendChild(m);if(c.info){const f=document.createElement('div');f.className='info';const esc=t=>(t||'-').replace(/</g,'&lt;');f.innerHTML=`<p><b>손님 정보</b></p><p>${esc(c.info.text)}</p>`+(c.info.prompt?`<p style="margin-top:6px"><b>프롬프트</b></p><p>${esc(c.info.prompt)}</p>`:'');el.appendChild(f);}L.appendChild(el);});}
 img.onload=()=>all.length&&render();try{document.fonts.load('10px Galmuri9').then(()=>all.length&&render());}catch(e){}
-$('#q').oninput=render;$('#re').onclick=load;
+$('#q').oninput=render;$('#re').onclick=load;$('#bq').oninput=bkRender;$('#bre').onclick=bkLoad;
+document.querySelectorAll('.view').forEach(b=>b.onclick=()=>{const v=b.dataset.v;document.querySelectorAll('.view').forEach(t=>t.classList.toggle('on',t===b));$('#cpv').hidden=v!=='cp';$('#bkv').hidden=v!=='bk';if(v==='bk'&&!bkLoaded)bkLoad();});
 document.querySelectorAll('.kind').forEach(b=>b.onclick=()=>{kind=+b.dataset.k;document.querySelectorAll('.kind').forEach(t=>t.classList.toggle('on',t===b));render();});
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===b));render();});
 const prov=new GoogleAuthProvider();

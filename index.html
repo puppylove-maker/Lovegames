@@ -626,6 +626,10 @@
 .ds-it b{font-size:10.5px;color:#e2408a}.ds-it small{font-size:9px;color:#7a5566;text-align:center;line-height:1.25;word-break:keep-all}
 .ds-it .ck-btn{font-size:9.5px!important;padding:2px 6px!important;margin-top:2px;white-space:nowrap}
 .ds-it .ck-btn[disabled]{opacity:.6;cursor:default}
+.bk-link{margin:8px 0 0;text-align:center}.bk-link button{font:inherit;font-size:11px;color:#e2408a;background:none;border:0;text-decoration:underline;cursor:pointer;padding:4px}
+.bk-box{width:min(94%,440px)!important}.bk-s{margin:4px 0 8px;font-size:11px;line-height:1.6;color:#7a5566;text-align:center}.bk-s b{color:#e2408a}.bk-sep{margin-top:14px;border-top:2px dashed #f9d0e0;padding-top:10px}
+.bk-row{display:flex;gap:6px;justify-content:center}.bk-row input{font:inherit;font-size:12px;flex:1;min-width:0;max-width:220px;padding:5px 8px;border:2px solid #f9b6d0;outline:0;background:#fff}.bk-row .ck-btn{font-size:12px!important;padding:3px 12px!important;white-space:nowrap}
+.bk-last{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;padding:6px 8px;background:#fff6fa;border:2px solid #ff9cc6;font-size:11px}.bk-last b{font-size:13px;letter-spacing:1px;color:#2b2329;user-select:all;-webkit-user-select:all;word-break:break-all}.bk-last .ck-btn{font-size:11px!important;padding:2px 10px!important}
 </style>
 </head>
 <body>
@@ -1064,6 +1068,20 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <button class="ck-mcard ck-street" data-hub="open"><span class="ck-sn">SPECIAL</span><b>러브 스트리트</b><span>손님 도감 · 가챠<br>옷가게</span><em class="ck-dexn"></em></button>
 <button class="ck-mcard ck-plazacard" data-plaza="open"><span class="ck-sn">SPECIAL</span><b>만남의 광장</b><span>손님들이 놀러 오는 광장 · 나의 집</span><em id="ck-pzn"></em></button>
 </div>
+<p class="bk-link"><button type="button" data-bk="open">💾 기록 백업 · 불러오기</button></p>
+</div>
+</div>
+<div class="ck-intro" id="ck-bk" hidden>
+<div class="win ck-ibox bk-box">
+<p class="ck-mtag">♥ BACKUP ♥</p>
+<p class="ck-mttl">기록 백업</p>
+<p class="bk-s">누를 때마다 지금 기록이 러브한테 보관돼요.<br>나온 <b>복구 코드</b>는 꼭 따로 적어 두세요.</p>
+<div class="bk-row"><input id="bk-name" maxlength="20" placeholder="본인 이름" autocomplete="off"><button type="button" class="ck-btn main" data-bk="save">지금 백업하기</button></div>
+<div class="bk-last" id="bk-last" hidden><span>복구 코드</span><b id="bk-code"></b><button type="button" class="ck-btn" data-bk="copy">복사</button></div>
+<p class="bk-s bk-sep">기록이 날아갔거나 다른 기기에서 이어 하려면</p>
+<div class="bk-row"><input id="bk-in" placeholder="복구 코드 붙여 넣기" autocomplete="off"><button type="button" class="ck-btn" data-bk="load">불러오기</button></div>
+<p class="gc-msg" id="bk-msg"></p>
+<button type="button" class="ck-btn ck-dexclose" data-bk="close">닫기</button>
 </div>
 </div>
 <!-- 손님 주문 설명 창 -->
@@ -2632,6 +2650,28 @@ return{open,close,giftAdd,qProgress,review,refresh:()=>{ppl.forEach(p=>{const i=
 
 function snapCake(){try{const c=document.createElement('canvas');c.width=128;c.height=112;draw(c.getContext('2d'),1);const o=document.createElement('canvas');o.width=64;o.height=56;const g=o.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(c,0,0,64,56);return o.toDataURL();}catch(e){return '';}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-plaza]')){SFX.pick();PZ.open();}});
+const BK_LAST='lovegames-backup-last',BK_NAME='lovegames-backup-name';let bkAsk=null,bkT=0;
+function bkCollect(){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('lovegames-')&&k!=='lovegames-photos'&&k!==BK_LAST)o[k]=localStorage.getItem(k);}return o;}
+function bkShow(){let L=null;try{L=JSON.parse(localStorage.getItem(BK_LAST));}catch(e){}$('#bk-last').hidden=!L;if(L){$('#bk-code').textContent=L.id;}}
+function bkOpen(){$('#ck-mode').hidden=true;$('#ck-bk').hidden=false;$('#bk-msg').textContent='';bkAsk=null;$('[data-bk=load]').textContent='불러오기';try{$('#bk-name').value=localStorage.getItem(BK_NAME)||'';}catch(e){}bkShow();SFX.pick();}
+async function bkSave(){const m=$('#bk-msg'),nm=($('#bk-name').value||'').trim().slice(0,20);if(!nm){SFX.buzz();m.textContent='본인 이름을 적어 주세요.';$('#bk-name').focus();return;}
+if(Date.now()-bkT<20000){SFX.buzz();m.textContent='방금 백업했어요. 잠깐 뒤에 다시 눌러 주세요.';return;}
+const data=JSON.stringify(bkCollect());if(data.length>900000){SFX.buzz();m.textContent='기록이 너무 커서 백업할 수 없어요.';return;}
+const b=$('[data-bk=save]');b.disabled=true;b.textContent='백업 중…';
+try{const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FB.pid}/databases/(default)/documents/saves?key=${FB.key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{name:{stringValue:nm},at:{timestampValue:new Date().toISOString()},data:{stringValue:data},v:{integerValue:'1'}}})});if(!r.ok)throw new Error(r.status);
+const j=await r.json(),id=(j.name||'').split('/').pop();bkT=Date.now();try{localStorage.setItem(BK_NAME,nm);localStorage.setItem(BK_LAST,JSON.stringify({id,at:Date.now()}));}catch(e){}bkShow();SFX.jingle();m.textContent='백업 완료! 복구 코드를 따로 적어 두세요.';}
+catch(e){SFX.buzz();m.textContent='백업 실패. 인터넷 연결을 확인하고 다시 눌러 주세요.';}b.disabled=false;b.textContent='지금 백업하기';}
+async function bkLoad(){const m=$('#bk-msg'),id=($('#bk-in').value||'').trim(),b=$('[data-bk=load]');if(!/^[A-Za-z0-9]{10,40}$/.test(id)){SFX.buzz();m.textContent='복구 코드를 정확히 붙여 넣어 주세요.';return;}
+if(bkAsk!==id){bkAsk=id;b.textContent='정말 덮어쓸까요?';m.textContent='지금 이 기기의 기록이 백업 내용으로 바뀌어요. 한 번 더 누르면 불러와요.';SFX.pick();return;}
+b.disabled=true;b.textContent='불러오는 중…';
+try{const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FB.pid}/databases/(default)/documents/saves/${id}?key=${FB.key}`);if(r.status===404){throw 'nf';}if(!r.ok)throw 0;const j=await r.json(),o=JSON.parse(j.fields.data.stringValue);
+const del=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('lovegames-')&&k!=='lovegames-photos'&&k!==BK_LAST&&k!==BK_NAME)del.push(k);}del.forEach(k=>localStorage.removeItem(k));
+Object.entries(o).forEach(([k,v])=>{if(k.startsWith('lovegames-')&&typeof v==='string')localStorage.setItem(k,v);});localStorage.setItem(BK_LAST,JSON.stringify({id,at:Date.now()}));
+SFX.jingle();m.textContent='불러왔어요! 잠깐 뒤에 새로 시작해요.';setTimeout(()=>location.reload(),900);}
+catch(e){SFX.buzz();bkAsk=null;b.disabled=false;b.textContent='불러오기';m.textContent=e==='nf'?'그런 복구 코드가 없어요. 다시 확인해 주세요.':'불러오기 실패. 인터넷 연결을 확인해 주세요.';}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(!b)return;const a=b.dataset.bk;
+if(a==='open')bkOpen();else if(a==='close'){$('#ck-bk').hidden=true;$('#ck-mode').hidden=false;}else if(a==='save')bkSave();else if(a==='load')bkLoad();
+else if(a==='copy'){const t=$('#bk-code').textContent;try{navigator.clipboard.writeText(t).then(()=>{$('#bk-msg').textContent='복사했어요! 메모장이나 카톡에 붙여 두세요.';});}catch(x){$('#bk-msg').textContent='코드를 길게 눌러 복사해 주세요.';}}});
 function showMode(){if(window.PZ&&PZ.isOpen())PZ.close();{const n=Object.keys(dexGet()).length,e=$('#ck-pzn');if(e)e.textContent=n?`놀러 온 손님 ${n}명`:'아직 아무도 없어요';}const b=bestGet(),open=b>=UNLOCK;$('#ck-best1').textContent=b?`최고 기록 ${b}점`:'아직 기록 없음';
 const m2=$('#ck-m2');m2.classList.toggle('lock',!open);$('#ck-lock2').textContent=open?`DAY ${ls(DAY_KEY)||1} · ${won(ls(MONEY_KEY))} · 손님 ${ls('lovegames-cake-served')}명`:`교실에서 ${UNLOCK}점 이상이면 열려요`;
 $$('#ck-mode .ck-ilove').forEach(i=>i.src=FACE.minime||'');['#ck-intro','#ck-ointro','#ck-judge'].forEach(x=>$(x).hidden=true);shopOff();$('#ck-mode').hidden=false;dexCount();}
