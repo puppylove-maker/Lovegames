@@ -2179,7 +2179,7 @@ let buyAsk=null;
 const SHOPS=[{k:'p',x:.018,w:.087,sign:"♥ Love's Cake House ♥",love:true},{k:'c',x:.117,w:.058,sign:'Café',shop:'cafe'},{k:'y',x:.187,w:.058,sign:'Flower',shop:'flower'},
 {k:'h',x:.259,w:.06,sign:'빈 집',home:true,hi:1},{k:'v',x:.331,w:.061,sign:'손님 도감',dex:true},{k:'g',x:.488,w:.065,sign:'GACHA',gacha:true},{k:'h',x:.567,w:.06,sign:'빈 집',home:true,hi:2},
 {k:'b',x:.641,w:.058,sign:'DRESS',dress:true},{k:'m',x:.711,w:.058,sign:'Bakery',shop:'bakery'},{k:'h',x:.783,w:.06,sign:'빈 집',home:true,hi:3},{k:'h',x:.857,w:.087,sign:'나의 집',home:true,hi:0}];
-const STORE={cafe:{ttl:'Café',say:'어서 오세요~ 달콤한 음료 있어요.',t:'drink',list:[['딸기 라떼',300,'🍓'],['핑크 밀크티',400,'🧋'],['초코 프라푸치노',450,'🍫']]},
+const STORE={cafe:{ttl:'Café',say:'어서 오세요~ 달콤한 음료 있어요.',t:'drink',list:[['아메리카노',300,'☕','coffee'],['카페 라떼',350,'☕','coffee'],['바닐라 라떼',400,'🥛','coffee'],['딸기 라떼',300,'🍓'],['핑크 밀크티',400,'🧋'],['초코 프라푸치노',450,'🍫'],['핫초코',350,'🍫'],['얼그레이 홍차',350,'🫖'],['레몬에이드',350,'🍋'],['복숭아 아이스티',350,'🍑'],['딸기 스무디',400,'🥤']]},
 flower:{ttl:'Flower',say:'선물용 꽃다발 예쁘게 묶어 드려요.',t:'flower',list:[['핑크 장미',350,'🌹'],['튤립 다발',500,'🌷'],['안개꽃 리본 다발',600,'💐']]},
 bakery:{ttl:'Bakery',say:'방금 구웠어요~ 따끈따끈!',t:'bread',list:[['딸기 크림빵',250,'🥖'],['하트 쿠키',300,'🍪'],['초코 소라빵',350,'🥐']]}};
 const rect=(x,y,w,h,c)=>{cx.fillStyle=c;cx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));};
@@ -2283,16 +2283,16 @@ b.hidden=false;try{SFX.pick();}catch(e){}}
 function startGive(i){giving=i;$('#pz-gbox').hidden=true;unpick();el.classList.add('giving');tip(`${giftGet()[i].n}, 누구한테 줄까요? 캐릭터를 눌러요 (바닥을 누르면 취소)`);}
 function stopGive(){giving=null;el.classList.remove('giving');tip(null);}
 function give(p){const a=giftGet(),g=a[giving];stopGive();if(!g)return;a.splice(a.indexOf(g),1);giftSet(a);
-const before=loveGet(p.k),n=loveAdd(p.k,isFav(p.k)?2:1);if(qProgress('gift',p.k,g.t))setTimeout(qDone,900);bubble(p,(GIFT[p.k]||'{n}! 고마워.').replace('{n}',g.n),4.5);hearts(p,isFav(p.k)?8:5);hop(p);try{SFX.result('s');}catch(e){}money();
+const before=loveGet(p.k),n=loveAdd(p.k,isFav(p.k)?2:1);if(qProgress('gift',p.k,[g.t,g.c]))setTimeout(qDone,900);bubble(p,(GIFT[p.k]||'{n}! 고마워.').replace('{n}',g.n),4.5);hearts(p,isFav(p.k)?8:5);hop(p);try{SFX.result('s');}catch(e){}money();
 if(before<3&&n>=3)setTimeout(()=>{tip(`${p.nm}와(과) 친해졌어요! ♥3 · 새 대사가 열렸어요`);setTimeout(()=>tip(null),3500);},1200);}
 $('#pz-gift').addEventListener('click',e=>{e.stopPropagation();if(giving!==null){stopGive();return;}openGifts();});
 /* ===== 가게 ===== */
 const shopMoney=()=>$('#pz-shopmoney').textContent='가진 하트 ♥ '+ls(MONEY_KEY).toLocaleString('ko-KR');
 function openShop(k){const S=STORE[k],list=$('#pz-shoplist');closePops();$('#pz-shopttl').textContent=S.ttl;$('#pz-shopsay').textContent=S.say;
 list.className='pz-shoplist';list.innerHTML=S.list.map(([n,pr,e])=>`<button type="button" class="pz-item"><em>${e}</em><b></b><small>♥ ${pr}</small></button>`).join('');
-list.querySelectorAll('.pz-item').forEach((b,i)=>{const[n,pr,e]=S.list[i];b.querySelector('b').textContent=n;b.addEventListener('click',()=>{
+list.querySelectorAll('.pz-item').forEach((b,i)=>{const[n,pr,e,c]=S.list[i];b.querySelector('b').textContent=n;b.addEventListener('click',()=>{
 const m=ls(MONEY_KEY);if(m<pr){$('#pz-shopsay').textContent='하트가 모자라요… 케이크 가게에서 벌어 와요!';try{SFX.buzz();}catch(x){}return;}
-ls(MONEY_KEY,m-pr);giftAdd({t:S.t,n,e});money();$('#pz-shopsay').textContent=`${n}, 선물 상자에 넣어 드렸어요 🎁`;shopMoney();try{SFX.jingle();}catch(x){}});});
+ls(MONEY_KEY,m-pr);giftAdd(c?{t:S.t,n,e,c}:{t:S.t,n,e});money();$('#pz-shopsay').textContent=`${n}, 선물 상자에 넣어 드렸어요 🎁`;shopMoney();try{SFX.jingle();}catch(x){}});});
 shopMoney();$('#pz-shop').hidden=false;try{SFX.pick();}catch(e){}}
 $('#pz-shopclose').addEventListener('click',()=>$('#pz-shop').hidden=true);
 $('#pz-shop').addEventListener('click',e=>{if(e.target.id==='pz-shop')$('#pz-shop').hidden=true;});
@@ -2323,10 +2323,10 @@ $('#pz-favbox').hidden=false;}
 $('#pz-fav').addEventListener('click',e=>{e.stopPropagation();openFav();});
 $('#pz-favclose').addEventListener('click',()=>$('#pz-favbox').hidden=true);
 /* ===== 오늘의 부탁 ===== */
-const TN={cake:'케이크',drink:'음료',flower:'꽃',bread:'빵'};
-const QG={love:{cake:'자기야, 잘 만든 케이크 하나 보여 줘~'},1:{cake:'…케이크. 네가 만든 거.',drink:'…딸기 라떼.'},2:{flower:'저, 저기… 꽃 한 송이 부탁드려도 될까요…?'},3:{drink:'커피 한 잔이요. 빨리요.'},4:{bread:'빵 먹고 싶은데… 아무거나 부탁해요!'},
-5:{drink:'음… 따뜻한 거 하나 마시고 싶어요.'},6:{drink:'커피 좀 부탁해요. 진하게.'},7:{flower:'저기… 그러니까… 꽃 하나만…'},8:{cake:'케이크 사다 줘요. 맛없으면 대박 어이없을 거예요. ㅎ'},9:{cake:'케이크 먹고 싶어요 ㅎㅎ 예쁜 걸로!'},
-10:{bread:'빵 하나만.'},11:{drink:'목말라. 음료 하나 사 와.'},12:{flower:'꽃이 필요해요. 프러포즈용으로~'},13:{drink:'커피. 블랙으로.'},14:{cake:'오빠 줄 케이크 필요해요!'},15:{bread:'배고프다. 빵 하나 던져 봐.'},
+const TN={cake:'케이크',drink:'음료',coffee:'커피',flower:'꽃',bread:'빵'};
+const QG={love:{cake:'자기야, 잘 만든 케이크 하나 보여 줘~'},1:{cake:'…케이크. 네가 만든 거.',drink:'…딸기 라떼.'},2:{flower:'저, 저기… 꽃 한 송이 부탁드려도 될까요…?'},3:{coffee:'커피 한 잔이요. 빨리요.'},4:{bread:'빵 먹고 싶은데… 아무거나 부탁해요!'},
+5:{drink:'음… 따뜻한 거 하나 마시고 싶어요.'},6:{coffee:'커피 좀 부탁해요. 진하게.'},7:{flower:'저기… 그러니까… 꽃 하나만…'},8:{cake:'케이크 사다 줘요. 맛없으면 대박 어이없을 거예요. ㅎ'},9:{cake:'케이크 먹고 싶어요 ㅎㅎ 예쁜 걸로!'},
+10:{bread:'빵 하나만.'},11:{drink:'목말라. 음료 하나 사 와.'},12:{flower:'꽃이 필요해요. 프러포즈용으로~'},13:{coffee:'커피. 블랙으로.'},14:{cake:'오빠 줄 케이크 필요해요!'},15:{bread:'배고프다. 빵 하나 던져 봐.'},
 16:{flower:'면담실에 꽃 좀 두고 싶네요.'},17:{cake:'초콜릿 들어간 케이크! 부탁해!'},18:{bread:'보급품이 필요하다. 빵이다.'},19:{cake:'디저트 투어 중이에요. 케이크 하나 부탁해요.'},20:{flower:'…꽃.'},21:{cake:'리미 줄 케이크. …제일 예쁜 걸로.'},22:{drink:'…너무 달지 않은 음료요.'}};
 const QT={1:'…심심해. 말 걸어.',4:'저랑 얘기해요 ㅎㅎ',9:'우와, 얘기해요 ㅎㅎ',11:'야, 심심한데 말동무 해라.',14:'저랑 얘기해요! 오빠 얘기!',17:'놀아 줘! 놀아 줘!',21:'…심심해. 말 좀 걸어 줘.'};
 const qLoad=()=>HL('lovegames-pz-quest',null),qSave=q=>HS('lovegames-pz-quest',q);
@@ -2336,7 +2336,7 @@ ks.forEach(k=>{if(QG[k])Object.keys(QG[k]).forEach(t=>pool.push({k,type:'gift',t
 pool.push({k:'love',type:'serve',need:2,say:'오늘 장사 좀 도와줘~ 80점 넘는 걸로 두 개!'});
 const list=[],used=new Set();while(list.length<3&&pool.length){const x=pool.splice(rr()*pool.length|0,1)[0];if(used.has(x.k))continue;used.add(x.k);list.push({...x,have:0,done:false,got:false,rw:300+(rr()*4|0)*100});}
 q={date:d,list};qSave(q);return q;}
-function qProgress(type,k,t){const q=qMake();let hit=false;q.list.forEach(x=>{if(x.done||x.type!==type)return;if(type!=='serve'&&String(x.k)!==String(k))return;if(type==='gift'&&x.t!==t)return;x.have++;if(x.have>=x.need){x.done=true;hit=true;}});qSave(q);if(!el.hidden)qMarks();return hit;}
+function qProgress(type,k,t){const q=qMake();let hit=false;q.list.forEach(x=>{if(x.done||x.type!==type)return;if(type!=='serve'&&String(x.k)!==String(k))return;if(type==='gift'&&![].concat(t).includes(x.t))return;x.have++;if(x.have>=x.need){x.done=true;hit=true;}});qSave(q);if(!el.hidden)qMarks();return hit;}
 const qTitle=x=>{const nm=nmOfK(x.k==='love'?'love':+x.k);return x.type==='gift'?`${nm}에게 ${TN[x.t]} 선물하기`:x.type==='talk'?`${nm}에게 말 걸기 ${Math.min(x.have,x.need)}/${x.need}`:`가게 주문 80점 이상 ${Math.min(x.have,x.need)}/${x.need}`;};
 function qLine(p){const q=qMake(),x=q.list.find(x=>!x.done&&x.type!=='talk'&&String(x.k)===String(p.k));return x?x.say:'';}
 function qMarks(){const q=qMake();ppl.forEach(p=>p.el.classList.toggle('q',q.list.some(x=>!x.got&&String(x.k)===String(p.k))));$('#pz-board').classList.toggle('ready',q.list.some(x=>x.done&&!x.got));}
