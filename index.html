@@ -361,6 +361,24 @@
 </style>
 <style>
 .hub-box{width:min(94%,560px)!important}
+.hub-rank{display:block;margin:6px auto 0;padding:5px 18px;font:inherit;font-size:12px;color:#e2408a;background:#fff6fa;border:2px solid #f9b6d0;cursor:pointer}.hub-rank:hover{border-color:#ff6fae;background:#ffe3ef}.hub-rank small,.rk-box .ck-mtag small{font-size:8px;color:#fff;background:#ff6fae;padding:0 3px;margin-left:3px}
+.rk-box{width:min(94%,480px)!important;position:relative}
+.rk-tabs{display:flex;gap:3px;justify-content:center;flex-wrap:wrap;margin:2px 0 6px}
+.rk-tabs button{font:inherit;font-size:11px;padding:3px 8px;color:#b25a83;background:#fff;border:2px solid #f9d0e0;cursor:pointer}.rk-tabs button.on{color:#fff;background:#ff6fae;border-color:#ff6fae}
+.rk-list{height:min(48vh,300px);overflow-y:auto;background:#fff6fa;border:2px solid #f9b6d0;padding:3px;text-align:left}
+.rk-row{display:flex;align-items:center;gap:6px;width:100%;font:inherit;padding:3px 6px;margin:0 0 2px;background:#fff;border:2px solid #fbe0ea;color:#3a2a33;cursor:pointer;text-align:left}.rk-row:hover{border-color:#ff6fae}.rk-row.me{background:#ffe3ef;border-color:#ff6fae}
+.rk-no{width:26px;flex:none;text-align:center;font-weight:700;color:#e2408a;font-size:12px}.rk-row:nth-child(1) .rk-no{color:#e8a93a}.rk-row:nth-child(2) .rk-no{color:#9aa3b5}.rk-row:nth-child(3) .rk-no{color:#c0784a}
+.rk-face{width:30px;height:30px;flex:none;position:relative;overflow:hidden}.rk-face img{position:absolute;left:50%;top:0;height:100%;transform:translateX(-50%)}
+.rk-nm{flex:1;min-width:0;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rk-nm em{font-style:normal;font-size:9px;color:#fff;background:#ff6fae;padding:0 3px;margin-left:4px}
+.rk-v{flex:none;font-size:11.5px;color:#e2408a}
+.rk-empty{padding:30px 0;text-align:center;font-size:11px;color:#b98aa0}
+.rk-prof{position:absolute;inset:8px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px;background:#fffafc;border:2px solid #ff6fae;overflow-y:auto}.rk-prof[hidden]{display:none}
+.rk-pimg{height:min(28vh,150px);flex:none}.rk-pimg img{height:100%;width:auto}
+.rk-pnm{margin:0;font-size:14px;color:#e2408a}.rk-pno{margin:0;font-size:10.5px;color:#b98aa0}
+.rk-stat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;width:100%}.rk-stat div{background:#fff;border:2px solid #fbe0ea;padding:3px 1px;font-size:9.5px;color:#b98aa0;text-align:center}.rk-stat b{display:block;font-weight:400;font-size:11.5px;color:#3a2a33}
+.rk-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:3px;width:100%;max-height:120px;overflow-y:auto}.rk-pick button{font:inherit;height:42px;position:relative;overflow:hidden;background:#fff;border:2px solid #fbe0ea;cursor:pointer}.rk-pick button.on{border-color:#ff6fae;background:#ffe3ef}.rk-pick img{position:absolute;left:50%;top:0;height:100%;transform:translateX(-50%)}
+.rk-pbtns{display:flex;gap:6px}
+
 .hub-row{display:flex;justify-content:center;gap:12px;margin:4px 0 6px}
 .hub-it{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 8px;font:inherit;color:#3a2a33;background:#fff6fa;border:2px solid #f9b6d0;cursor:pointer;transition:transform .15s}
 .hub-it:hover{transform:translateY(-3px);border-color:#ff6fae}
@@ -1177,6 +1195,7 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <text x="105" y="91" text-anchor="middle" font-size="6.5" font-weight="900" fill="#c94a6a" font-family="sans-serif">OPEN</text>
 </svg><b>옷가게</b><span>새 옷 입히기</span></button>
 </div>
+<button class="hub-rank" data-rk="open" hidden>🏆 랭킹 <small>TEST</small></button>
 <p class="hub-msg" id="hub-msg">어디 갈래? 골라 봐♡</p>
 <button class="ck-btn main ck-dexclose" data-hub="close">닫기</button>
 </div>
@@ -1223,6 +1242,17 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <div class="ds-wrap"><div class="ds-left" id="ds-gl"></div><div class="ds-right"><div class="ds-room" id="ds-room"><i class="ds-cur l"></i><i class="ds-cur r"></i><i class="ds-mir"></i><p class="ds-sign">FITTING ROOM</p><div class="ds-stage" id="ds-stage"></div></div><div class="ds-cards" id="ds-cards"></div></div></div>
 <p class="gc-msg" id="ds-msg">산 옷은 만남의 광장이랑 나의 집에서 입어요.</p>
 <button class="ck-btn main ck-dexclose" data-ds="close">닫기</button>
+</div>
+</div>
+<div class="ck-intro" id="ck-rank" hidden>
+<div class="win ck-ibox rk-box">
+<p class="ck-mtag">♥ LOVE'S RANKING ♥ <small>TEST</small></p>
+<p class="ck-mttl">러브 스트리트 랭킹</p>
+<div class="rk-tabs" id="rk-tabs"></div>
+<div class="rk-list" id="rk-list"></div>
+<div class="rk-prof" id="rk-prof" hidden></div>
+<p class="gc-msg" id="rk-msg"></p>
+<button class="ck-btn main ck-dexclose" data-rk="close">닫기</button>
 </div>
 </div>
 <!-- 글씨 쓰기 (확대) -->
@@ -2775,7 +2805,7 @@ function endDay(){pickSet(pickGet().map(x=>({id:x.id,d:x.d-1})).filter(x=>x.d>0)
 $('#sh-go').addEventListener('click',()=>{if(shopPhase==='order'){toKitchen();return;}
 if(shopPhase==='served'){if(left<=0){endDay();return;}queue.shift();queue.push(newGuest());showCounter();}});
 $('#ck-ofresh').addEventListener('click',()=>{const f=$('#ck-ofresh');if(!f.dataset.ask){f.dataset.ask='1';f.textContent='정말 처음부터? 한 번 더 누르면 초기화';SFX.buzz();return;}
-['lovegames-cake-money','lovegames-cake-day','lovegames-cake-served','lovegames-cake-bestday'].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});day=1;$('#ck-oday').textContent='DAY 1';f.hidden=true;$('#ck-ostart').textContent='▶ 가게 문 열기';SFX.pick();say('좋아, 처음부터 다시 시작하자.');});
+['lovegames-cake-money','lovegames-cake-day','lovegames-cake-served','lovegames-cake-bestday','lovegames-cake-earned'].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});day=1;$('#ck-oday').textContent='DAY 1';f.hidden=true;$('#ck-ostart').textContent='▶ 가게 문 열기';SFX.pick();say('좋아, 처음부터 다시 시작하자.');});
 $('#ck-ostart').addEventListener('click',()=>{audio();SFX.jingle();$('#ck-ointro').hidden=true;queue=[newGuest()];queue.push(newGuest());queue.push(newGuest());left=DAYT;$('#c-time').textContent=left;running=true;done=false;showCounter();});
 // ----- writer -----
 let wv=null,wcol='#5a3424',wdraw=null,wasRun=false;const wc=$('#ck-wcv'),wx=wc.getContext('2d');
@@ -2833,7 +2863,7 @@ $('.ck-stage').classList.add('shake');drumroll();
 setTimeout(()=>{$('.ck-stage').classList.remove('shake');dr.className='ck-drum tada';tx.textContent='짜잔!';},1700);
 setTimeout(()=>{dr.hidden=true;dr.className='ck-drum';showJudge();},2700);}
 const OLINES=[[90,['손님이 감동해서 울고 갔어. 역시 내 제자.','완벽해. 주문서 그대로야. 팁까지 받았어.']],[70,['손님 만족! 다음에 또 오겠대.','좋아. 한두 개만 더 맞췄으면 완벽했는데.']],[40,['음… 손님이 고개를 갸웃했어. 말한 거 몇 개 빠졌나 봐.','반쯤 맞았어. 손님 말은 끝까지 들어야 돼.']],[0,['이건 주문이랑 완전 다르잖아. 손님 삐졌어…','…손님 그냥 갔어. 괜찮아, 다음 손님은 잘하자.']]];
-function showDay(){const tot=ls(MONEY_KEY);ls(DAY_KEY,day+1);if(earn>ls('lovegames-cake-bestday'))ls('lovegames-cake-bestday',earn);const avg=Math.round(oScores.reduce((a,b)=>a+b,0)/oScores.length),n=Math.round(avg/20);
+function showDay(){const tot=ls(MONEY_KEY);ls(DAY_KEY,day+1);{const E='lovegames-cake-earned',e0=ls(E);ls(E,e0?e0+earn:tot);}if(RK.on)RK.push();if(earn>ls('lovegames-cake-bestday'))ls('lovegames-cake-bestday',earn);const avg=Math.round(oScores.reduce((a,b)=>a+b,0)/oScores.length),n=Math.round(avg/20);
 $('#ck-stars').textContent=`DAY ${day} 정산`;$('.ck-to').hidden=true;$('[data-ck=save]').hidden=true;$('#ck-jsay').textContent=`손님 ${oScores.length}명 · 평균 ${avg}점\n오늘 수입 ${won(earn)} · 모은 하트 ${won(tot)}\n러브: `+(avg>=80?'오늘 장사 대박이야. 내일도 같이 하자.':avg>=50?'수고했어. 내일은 더 잘할 수 있어.':'…내일은 손님 말 좀 더 잘 듣자. 그래도 고생했어.');
 $('#ck-mini-img').src=FACE.minime||'';$('#ck-close').hidden=false;$('#ck-again').textContent=`DAY ${day+1} 영업하기 ▶`;{const b2=$('#ck-s2');b2.hidden=false;b2.classList.remove('lock');b2.textContent='오늘은 여기까지 (저장됨)';}$('#ck-gsay').hidden=true;$('#ck-guest').hidden=true;$('#ck-judge').hidden=false;$('#ck-judge').dataset.day='1';SFX.result(avg>=80?'s':'a');}
 function showJudge(){
@@ -2870,6 +2900,40 @@ if(k==='save'){if(!st.layers.length)return say('아직 케이크가 없어요!')
 if(k==='done'){if(done)return;if(!st.layers.length)return say('시트부터 올려야지. 순서가 있어.');judge();}}));
 $$('[data-ico]').forEach(el=>{const [c,j]=el.dataset.ico.split(',').map(Number);el.appendChild(icon(ITEMS[c].list[j]));});
 $('#ck-start').addEventListener('click',()=>{audio();SFX.jingle();$('#ck-intro').hidden=true;running=true;say('오늘은 내가 케이크 만드는 법 알려 줄게. 좋아하는 사람 떠올리면서, 시트부터 골라 봐.');});
+const RK=(()=>{const on=(()=>{try{if(/[?&]rt=1\b/.test(location.search))sessionStorage.setItem('lg-rt','1');return sessionStorage.getItem('lg-rt')==='1';}catch(e){return false;}})();
+const A='lovegames-rank-auth',REP='lovegames-rank-rep',K=BK.key,FS=`https://firestore.googleapis.com/v1/projects/${BK.pid}/databases/(default)/documents`;let tok=null,tokT=0,rows=[],tab='day',busy=false,picking=false;
+const ADJ=['졸린','말랑','폭신','수줍은','반짝','동글','새침','느긋','몽글','통통','보송','살랑'],FOOD=['피스타치오','딸기','마카롱','바닐라','민트초코','슈크림','치즈','말차','캐러멜','블루베리','레몬','복숭아','쿠키','마시멜로','푸딩','젤리','크림','초코'],ANI=['돼지','토끼','고양이','강아지','햄스터','펭귄','곰','여우','오리','다람쥐','양','판다','수달','병아리','고슴도치','부엉이','물개','코알라'];
+const TABS=[['day','DAY',v=>'DAY '+v],['heart','누적 하트',v=>won(v)],['served','받은 손님',v=>v+'명'],['dex','도감',v=>v+' / '+DEX.length],['skins','스킨',v=>v+'벌']];
+function cute(u){let h=2166136261;for(const c of u)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return ADJ[h%ADJ.length]+' '+FOOD[(h>>>8)%FOOD.length]+' '+ANI[(h>>>16)%ANI.length];}
+function auth(){try{return JSON.parse(localStorage.getItem(A));}catch(e){return null;}}
+function keep(o){try{localStorage.setItem(A,JSON.stringify(o));}catch(e){}}
+async function token(){if(tok&&Date.now()-tokT<45*60e3)return tok;const a=auth();
+if(a&&a.rt){const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+K,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(a.rt)});if(r.ok){const j=await r.json();tok=j.id_token;tokT=Date.now();keep({uid:j.user_id,rt:j.refresh_token});return tok;}}
+const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+K,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'});if(!r.ok)throw new Error('auth '+r.status);const j=await r.json();keep({uid:j.localId,rt:j.refreshToken});tok=j.idToken;tokT=Date.now();return tok;}
+function repK(){let k=+(localStorage.getItem(REP)||0);if(k&&!dexGet()[k])k=0;return k;}
+function stats(){return {day:Math.max(0,ls(DAY_KEY)-1),heart:ls('lovegames-cake-earned')||ls(MONEY_KEY),served:ls('lovegames-cake-served'),dex:Object.keys(dexGet()).length,skins:skOwn().length};}
+async function push(){try{const t=await token(),a=auth(),s=stats(),k=repK(),f={nm:{stringValue:cute(a.uid)},ch:{integerValue:String(k)},img:{stringValue:wearOf(k)},at:{timestampValue:new Date().toISOString()}};for(const x in s)f[x]={integerValue:String(s[x])};
+const r=await fetch(`${FS}/rank/${a.uid}?key=${K}`,{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({fields:f})});return r.ok;}catch(e){return false;}}
+const iv=f=>f?+(f.integerValue||0):0;
+async function load(){const r=await fetch(`${FS}:runQuery?key=${K}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'rank'}],orderBy:[{field:{fieldPath:tab},direction:'DESCENDING'}],limit:50}})});if(!r.ok)throw new Error('load '+r.status);
+const j=await r.json();rows=j.filter(x=>x.document).map(x=>{const F=x.document.fields||{},u=x.document.name.split('/').pop();return {u,nm:F.nm?F.nm.stringValue:cute(u),img:F.img?F.img.stringValue:LOVE_IMG,ch:iv(F.ch),day:iv(F.day),heart:iv(F.heart),served:iv(F.served),dex:iv(F.dex),skins:iv(F.skins)};});}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const safeImg=t=>/^images\/[A-Za-z0-9_-]+\.webp$/.test(t)?t:LOVE_IMG;
+function paint(){const me=(auth()||{}).uid,T=TABS.find(x=>x[0]===tab);$('#rk-tabs').innerHTML=TABS.map(([k,n])=>`<button type="button" data-rk="tab" data-t="${k}" class="${k===tab?'on':''}">${n}</button>`).join('');
+$('#rk-list').innerHTML=rows.length?rows.map((r,i)=>`<button type="button" class="rk-row${r.u===me?' me':''}" data-rk="prof" data-i="${i}"><span class="rk-no">${i+1}</span><span class="rk-face"><img src="${safeImg(r.img)}" alt="" draggable="false"></span><span class="rk-nm">${esc(r.nm)}${r.u===me?'<em>나</em>':''}</span><span class="rk-v">${T[2](r[tab])}</span></button>`).join(''):'<p class="rk-empty">아직 기록이 없어요</p>';}
+function prof(i){const r=rows[i],me=(auth()||{}).uid===r.u,P=$('#rk-prof');
+P.innerHTML=`<div class="rk-pimg"><img src="${safeImg(r.img)}" alt="" draggable="false"></div><p class="rk-pnm">${esc(r.nm)}</p><p class="rk-pno">${TABS.find(x=>x[0]===tab)[1]} ${i+1}위</p><div class="rk-stat">${TABS.map(([k,n,f])=>`<div>${n}<b>${f(r[k])}</b></div>`).join('')}</div>${me&&picking?`<div class="rk-pick">${[0,...Object.keys(dexGet()).map(Number).filter(k=>k>0&&k<=GUEST.length).sort((a,b)=>a-b)].map(k=>`<button type="button" data-rk="rep" data-k="${k}" class="${k===repK()?'on':''}"><img src="${wearOf(k)}" alt="" draggable="false"></button>`).join('')}</div>`:''}<div class="rk-pbtns">${me&&!picking?'<button class="ck-btn" data-rk="pick">대표 캐릭터 바꾸기</button>':''}<button class="ck-btn main" data-rk="back">돌아가기</button></div>`;P.hidden=false;P.dataset.i=i;}
+async function refresh(msg){$('#rk-msg').textContent=msg||'불러오는 중…';try{await load();paint();$('#rk-msg').textContent='';}catch(e){paint();$('#rk-msg').textContent='랭킹을 불러오지 못했어요.';}}
+async function open(){if(!on)return;$('#ck-hub').hidden=true;$('#rk-prof').hidden=true;picking=false;$('#ck-rank').hidden=false;SFX.pick();rows=[];paint();$('#rk-msg').textContent='내 기록 올리는 중…';const ok=await push();await refresh();if(!ok)$('#rk-msg').textContent='내 기록은 못 올렸어요. (구경만 가능)';}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-rk]');if(!b||busy)return;const a=b.dataset.rk;
+if(a==='open')return open();
+if(a==='close'){$('#ck-rank').hidden=true;$('#ck-hub').hidden=false;return;}
+if(a==='tab'){tab=b.dataset.t;$('#rk-prof').hidden=true;SFX.tok();return refresh();}
+if(a==='prof'){picking=false;SFX.pick();return prof(+b.dataset.i);}
+if(a==='back'){$('#rk-prof').hidden=true;picking=false;return;}
+if(a==='pick'){picking=true;return prof(+$('#rk-prof').dataset.i);}
+if(a==='rep'){busy=true;try{localStorage.setItem(REP,b.dataset.k);}catch(x){}SFX.jingle();picking=false;$('#rk-prof').hidden=true;$('#rk-msg').textContent='바꾸는 중…';await push();await refresh();busy=false;}});
+if(on){const h=$('.hub-rank');if(h)h.hidden=false;}
+return {on,push};})();
 renderTray();draw();
 return {open(){if(done||(!running&&$('#ck-intro').hidden&&$('#ck-ointro').hidden&&$('#ck-write').hidden))newGame();else{renderTray();draw();}}};
 })();
