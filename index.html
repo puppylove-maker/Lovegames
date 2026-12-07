@@ -377,7 +377,7 @@
 .rk-pnm{margin:0;font-size:14px;color:#e2408a}.rk-pno{margin:0;font-size:10.5px;color:#b98aa0}
 .rk-stat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;width:100%}.rk-stat div{background:#fff;border:2px solid #fbe0ea;padding:3px 1px;font-size:9.5px;color:#b98aa0;text-align:center}.rk-stat b{display:block;font-weight:400;font-size:11.5px;color:#3a2a33}
 .rk-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:3px;width:100%;max-height:120px;overflow-y:auto}.rk-pick button{font:inherit;height:42px;position:relative;overflow:hidden;background:#fff;border:2px solid #fbe0ea;cursor:pointer}.rk-pick button.on{border-color:#ff6fae;background:#ffe3ef}.rk-pick img{position:absolute;left:50%;top:0;height:100%;transform:translateX(-50%)}
-.rk-pbtns{display:flex;gap:6px}
+.rk-pbtns{display:flex;gap:6px}.rk-foot{display:flex;gap:8px;justify-content:center;margin-top:6px}.rk-list{height:min(44vh,214px)!important}
 
 .hub-row{display:flex;justify-content:center;gap:12px;margin:4px 0 6px}
 .hub-it{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 8px;font:inherit;color:#3a2a33;background:#fff6fa;border:2px solid #f9b6d0;cursor:pointer;transition:transform .15s}
@@ -1252,7 +1252,7 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <div class="rk-list" id="rk-list"></div>
 <div class="rk-prof" id="rk-prof" hidden></div>
 <p class="gc-msg" id="rk-msg"></p>
-<button class="ck-btn main ck-dexclose" data-rk="close">닫기</button>
+<div class="rk-foot"><button class="ck-btn" data-rk="mine">내 프로필</button><button class="ck-btn main" data-rk="close">닫기</button></div>
 </div>
 </div>
 <!-- 글씨 쓰기 (확대) -->
@@ -2915,13 +2915,15 @@ function stats(){return {day:Math.max(0,ls(DAY_KEY)-1),heart:ls('lovegames-cake-
 async function push(){try{const t=await token(),a=auth(),s=stats(),k=repK(),f={nm:{stringValue:cute(a.uid)},ch:{integerValue:String(k)},img:{stringValue:wearOf(k)},at:{timestampValue:new Date().toISOString()}};for(const x in s)f[x]={integerValue:String(s[x])};
 const r=await fetch(`${FS}/rank/${a.uid}?key=${K}`,{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({fields:f})});return r.ok;}catch(e){return false;}}
 const iv=f=>f?+(f.integerValue||0):0;
-async function load(){const r=await fetch(`${FS}:runQuery?key=${K}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'rank'}],orderBy:[{field:{fieldPath:tab},direction:'DESCENDING'}],limit:7}})});if(!r.ok)throw new Error('load '+r.status);
+async function load(){const r=await fetch(`${FS}:runQuery?key=${K}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'rank'}],orderBy:[{field:{fieldPath:tab},direction:'DESCENDING'}],limit:5}})});if(!r.ok)throw new Error('load '+r.status);
 const j=await r.json();rows=j.filter(x=>x.document).map(x=>{const F=x.document.fields||{},u=x.document.name.split('/').pop();return {u,nm:F.nm?F.nm.stringValue:cute(u),img:F.img?F.img.stringValue:LOVE_IMG,ch:iv(F.ch),day:iv(F.day),heart:iv(F.heart),served:iv(F.served),dex:iv(F.dex),skins:iv(F.skins)};});}
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const safeImg=t=>/^images\/[A-Za-z0-9_-]+\.webp$/.test(t)?t:LOVE_IMG;
 function paint(){const me=(auth()||{}).uid,T=TABS.find(x=>x[0]===tab);$('#rk-tabs').innerHTML=TABS.map(([k,n])=>`<button type="button" data-rk="tab" data-t="${k}" class="${k===tab?'on':''}">${n}</button>`).join('');
 $('#rk-list').innerHTML=rows.length?rows.map((r,i)=>`<button type="button" class="rk-row${r.u===me?' me':''}" data-rk="prof" data-i="${i}"><span class="rk-no">${i+1}</span><span class="rk-face"><img src="${safeImg(r.img)}" alt="" draggable="false"></span><span class="rk-nm">${esc(r.nm)}${r.u===me?'<em>나</em>':''}</span><span class="rk-v">${T[2](r[tab])}</span></button>`).join(''):'<p class="rk-empty">아직 기록이 없어요</p>';}
-function prof(i){const r=rows[i],me=(auth()||{}).uid===r.u,P=$('#rk-prof');
-P.innerHTML=`<div class="rk-pimg"><img src="${safeImg(r.img)}" alt="" draggable="false"></div><p class="rk-pnm">${esc(r.nm)}</p><p class="rk-pno">${TABS.find(x=>x[0]===tab)[1]} ${i+1}위</p><div class="rk-stat">${TABS.map(([k,n,f])=>`<div>${n}<b>${f(r[k])}</b></div>`).join('')}</div>${me&&picking?`<div class="rk-pick">${[0,...Object.keys(dexGet()).map(Number).filter(k=>k>0&&k<=GUEST.length).sort((a,b)=>a-b)].map(k=>`<button type="button" data-rk="rep" data-k="${k}" class="${k===repK()?'on':''}"><img src="${wearOf(k)}" alt="" draggable="false"></button>`).join('')}</div>`:''}<div class="rk-pbtns">${me&&!picking?'<button class="ck-btn" data-rk="pick">대표 캐릭터 바꾸기</button>':''}<button class="ck-btn main" data-rk="back">돌아가기</button></div>`;P.hidden=false;P.dataset.i=i;}
+let pR=null,pN='';function mine(){const a=auth()||{},i=rows.findIndex(x=>x.u&&x.u===a.uid);if(i>=0)return prof(i);const s=stats(),k=repK();pR={u:a.uid||'@me',nm:a.uid?cute(a.uid):'(첫 기록을 올리면 이름이 생겨요)',img:wearOf(k),ch:k,...s};pN='TOP 5 밖';profR();}
+function prof(i){pR=rows[i];pN=TABS.find(x=>x[0]===tab)[1]+' '+(i+1)+'위';profR();}
+function profR(){const r=pR,me=r.u==='@me'||(auth()||{}).uid===r.u,P=$('#rk-prof');
+P.innerHTML=`<div class="rk-pimg"><img src="${safeImg(r.img)}" alt="" draggable="false"></div><p class="rk-pnm">${esc(r.nm)}</p><p class="rk-pno">${pN}</p><div class="rk-stat">${TABS.map(([k,n,f])=>`<div>${n}<b>${f(r[k])}</b></div>`).join('')}</div>${me&&picking?`<div class="rk-pick">${[0,...Object.keys(dexGet()).map(Number).filter(k=>k>0&&k<=GUEST.length).sort((a,b)=>a-b)].map(k=>`<button type="button" data-rk="rep" data-k="${k}" class="${k===repK()?'on':''}"><img src="${wearOf(k)}" alt="" draggable="false"></button>`).join('')}</div>`:''}<div class="rk-pbtns">${me&&!picking?'<button class="ck-btn" data-rk="pick">대표 캐릭터 바꾸기</button>':''}<button class="ck-btn main" data-rk="back">돌아가기</button></div>`;P.hidden=false;}
 async function refresh(msg){$('#rk-msg').textContent=msg||'불러오는 중…';try{await load();paint();$('#rk-msg').textContent='';}catch(e){paint();$('#rk-msg').textContent='랭킹을 불러오지 못했어요.';}}
 async function open(){if(!on)return;$('#ck-hub').hidden=true;$('#rk-prof').hidden=true;picking=false;$('#ck-rank').hidden=false;SFX.pick();rows=[];paint();$('#rk-msg').textContent='내 기록 올리는 중…';const ok=await push();await refresh();if(!ok)$('#rk-msg').textContent='내 기록은 못 올렸어요. (구경만 가능)';}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-rk]');if(!b||busy)return;const a=b.dataset.rk;
@@ -2930,7 +2932,8 @@ if(a==='close'){$('#ck-rank').hidden=true;$('#ck-hub').hidden=false;return;}
 if(a==='tab'){tab=b.dataset.t;$('#rk-prof').hidden=true;SFX.tok();return refresh();}
 if(a==='prof'){picking=false;SFX.pick();return prof(+b.dataset.i);}
 if(a==='back'){$('#rk-prof').hidden=true;picking=false;return;}
-if(a==='pick'){picking=true;return prof(+$('#rk-prof').dataset.i);}
+if(a==='pick'){picking=true;return profR();}
+if(a==='mine'){picking=false;SFX.pick();return mine();}
 if(a==='rep'){busy=true;try{localStorage.setItem(REP,b.dataset.k);}catch(x){}SFX.jingle();picking=false;$('#rk-prof').hidden=true;$('#rk-msg').textContent='바꾸는 중…';await push();await refresh();busy=false;}});
 if(on){const h=$('.hub-rank');if(h)h.hidden=false;}
 return {on,push};})();
