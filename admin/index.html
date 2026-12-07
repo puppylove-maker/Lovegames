@@ -15,6 +15,7 @@ main{max-width:760px;margin:0 auto;padding:16px}
 .bar input{flex:1;min-width:150px;font:inherit;padding:6px 8px;border:2px solid #f9b6d0;outline:0}
 .bar input:focus{border-color:#ff6fae}
 .tab.on{background:#ff6fae;color:#fff}
+.kinds{flex-wrap:wrap;margin-top:-4px}.kind{font:inherit;font-size:13px;padding:5px 12px;border:2px solid #f9b6d0;background:#fff;color:#c2306f;cursor:pointer;border-radius:999px}.kind.on{background:#2b2329;border-color:#2b2329;color:#fff}.kind i{font-style:normal;margin-left:4px;background:#ff6fae;color:#fff;border-radius:999px;padding:0 6px;font-size:11px}
 .cnt{font-size:12px;color:#7a5566;margin:0 0 10px}
 .cp{background:#fff;border:2px solid #f9b6d0;padding:10px;margin-bottom:12px}
 .cp.used{opacity:.55}
@@ -32,6 +33,7 @@ h2.sec{margin:18px 0 8px;padding:4px 10px;font-size:13px;color:#fff;background:#
 <div class="box" id="login"><p>관리자 계정으로 로그인해 주세요.</p><button class="main" id="in">구글로 로그인</button><p id="msg"></p></div>
 <div id="app" hidden>
 <div class="bar"><input id="q" placeholder="쿠폰 번호 · 이름 · 상품 검색"><button class="tab on" data-f="all">전체</button><button class="tab" data-f="new">접수</button><button class="tab" data-f="used">처리 완료</button><button id="re">↻</button></div>
+<div class="bar kinds" id="kinds"><button class="kind on" data-k="0">모든 종류</button><button class="kind" data-k="1">1등 의상 디자인</button><button class="kind" data-k="2">2등 짤뽑</button><button class="kind" data-k="3">3등 초대장</button><button class="kind" data-k="4">4등 선택권</button></div>
 <p class="cnt" id="cnt"></p><div id="list"></div>
 </div>
 </main>
@@ -69,11 +71,12 @@ const sx=X+146,sy=Y+96;g.globalAlpha=.85;for(let a=0;a<360;a+=4){const px=Math.r
 o.imageSmoothingEnabled=false;o.clearRect(0,0,1000,560);o.drawImage(b,0,0,1000,560);}
 
 
-let all=[],filt='all';
+let all=[],filt='all',kind=0;
 const fmt=d=>d?`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`:'';
 async function load(){$('#list').innerHTML='<p class="empty">불러오는 중…</p>';try{const s=await getDocs(query(collection(db,'coupons'),orderBy('at','desc')));all=s.docs.map(d=>({id:d.id,...d.data(),at:d.data().at&&d.data().at.toDate?d.data().at.toDate():null}));render();}catch(e){$('#list').innerHTML='<p class="empty">불러오지 못했어요. ('+(e.code||e.message)+')</p>';}}
 function render(){const q=$('#q').value.trim().toLowerCase(),L=$('#list');L.innerHTML='';
-const rows=all.filter(c=>(filt==='all'||(filt==='used')===!!c.used)&&(!q||[c.no,c.to,c.title,c.desc].join(' ').toLowerCase().includes(q)));
+document.querySelectorAll('.kind').forEach(b=>{const k=+b.dataset.k,n=all.filter(c=>!c.used&&(!k||c.rank===k)).length;b.innerHTML=b.textContent.replace(/\d+$/,'').trim()+(n?`<i>${n}</i>`:'');});
+const rows=all.filter(c=>(!kind||c.rank===kind)&&(filt==='all'||(filt==='used')===!!c.used)&&(!q||[c.no,c.to,c.title,c.desc].join(' ').toLowerCase().includes(q)));
 $('#cnt').textContent=`쿠폰 ${rows.length}장 · 전체 ${all.length}장 · 접수 ${all.filter(c=>!c.used).length}장`;
 if(!rows.length){L.innerHTML='<p class="empty">받은 쿠폰이 없어요.</p>';return;}
 rows.sort((a,b)=>(!!a.used)-(!!b.used));const nNew=rows.filter(c=>!c.used).length,nUsed=rows.length-nNew;
@@ -86,6 +89,7 @@ const x=document.createElement('button');x.textContent='삭제';x.onclick=async(
 m.append(u,x);el.appendChild(m);if(c.info){const f=document.createElement('div');f.className='info';const esc=t=>(t||'-').replace(/</g,'&lt;');f.innerHTML=`<p><b>손님 정보</b></p><p>${esc(c.info.text)}</p>`+(c.info.prompt?`<p style="margin-top:6px"><b>프롬프트</b></p><p>${esc(c.info.prompt)}</p>`:'');el.appendChild(f);}L.appendChild(el);});}
 img.onload=()=>all.length&&render();try{document.fonts.load('10px Galmuri9').then(()=>all.length&&render());}catch(e){}
 $('#q').oninput=render;$('#re').onclick=load;
+document.querySelectorAll('.kind').forEach(b=>b.onclick=()=>{kind=+b.dataset.k;document.querySelectorAll('.kind').forEach(t=>t.classList.toggle('on',t===b));render();});
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===b));render();});
 const prov=new GoogleAuthProvider();
 $('#in').onclick=async()=>{$('#msg').textContent='';try{await signInWithPopup(auth,prov);}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')signInWithRedirect(auth,prov);else $('#msg').textContent='로그인 실패: '+e.code;}};
