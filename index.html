@@ -2923,7 +2923,8 @@ $('#ck-start').addEventListener('click',()=>{audio();SFX.jingle();$('#ck-intro')
 const RK=(()=>{const on=true;
 const A='lovegames-rank-auth',REP='lovegames-rank-rep',K=BK.key,FS=`https://firestore.googleapis.com/v1/projects/${BK.pid}/databases/(default)/documents`;let tok=null,tokT=0,rows=[],tab='day',busy=false,picking=false;
 const ADJ=['졸린','말랑','폭신','수줍은','반짝','동글','새침','느긋','몽글','통통','보송','살랑'],FOOD=['피스타치오','딸기','마카롱','바닐라','민트초코','슈크림','치즈','말차','캐러멜','블루베리','레몬','복숭아','쿠키','마시멜로','푸딩','젤리','크림','초코'],ANI=['돼지','토끼','고양이','강아지','햄스터','펭귄','곰','여우','오리','다람쥐','양','판다','수달','병아리','고슴도치','부엉이','물개','코알라'];
-const TABS=[['day','DAY',v=>'DAY '+v],['heart','누적 하트',v=>won(v)],['served','받은 손님',v=>v+'명'],['dex','도감',v=>v+' / '+DEX.length],['skins','스킨',v=>v+'벌']];
+const TABS=[['day','DAY',v=>'DAY '+v],['heart','누적 하트',v=>'♥ '+krN(v)],['served','받은 손님',v=>v+'명'],['dex','도감',v=>v+' / '+DEX.length],['skins','스킨',v=>v+'벌']];
+function krN(v){const t=x=>(Math.floor(x*10)/10).toString();return v<1e4?v.toLocaleString('ko-KR'):v<1e5?t(v/1e4)+'만':v<1e8?Math.floor(v/1e4)+'만':t(v/1e8)+'억';}
 function cute(u){let h=2166136261;for(const c of u)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return ADJ[h%ADJ.length]+' '+FOOD[(h>>>8)%FOOD.length]+' '+ANI[(h>>>16)%ANI.length];}
 function auth(){try{return JSON.parse(localStorage.getItem(A));}catch(e){return null;}}
 function keep(o){try{localStorage.setItem(A,JSON.stringify(o));}catch(e){}}
@@ -2931,7 +2932,7 @@ async function token(){if(tok&&Date.now()-tokT<45*60e3)return tok;const a=auth()
 if(a&&a.rt){const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+K,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(a.rt)});if(r.ok){const j=await r.json();tok=j.id_token;tokT=Date.now();keep({uid:j.user_id,rt:j.refresh_token});return tok;}}
 const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+K,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'});if(!r.ok)throw new Error('auth '+r.status);const j=await r.json();keep({uid:j.localId,rt:j.refreshToken});tok=j.idToken;tokT=Date.now();return tok;}
 function repK(){let k=+(localStorage.getItem(REP)||0);if(k&&!dexGet()[k])k=0;return k;}
-function stats(){return {day:Math.max(0,ls(DAY_KEY)-1),heart:ls('lovegames-cake-earned')||ls(MONEY_KEY),served:ls('lovegames-cake-served'),dex:Object.keys(dexGet()).length,skins:skOwn().length};}
+function stats(){return {day:Math.max(0,ls(DAY_KEY)-1),heart:ls(MONEY_KEY),served:ls('lovegames-cake-served'),dex:Object.keys(dexGet()).length,skins:skOwn().length};}
 async function push(){try{const t=await token(),a=auth(),s=stats(),k=repK(),f={nm:{stringValue:cute(a.uid)},ch:{integerValue:String(k)},img:{stringValue:wearOf(k)},at:{timestampValue:new Date().toISOString()}};for(const x in s)f[x]={integerValue:String(s[x])};
 const r=await fetch(`${FS}/rank/${a.uid}?key=${K}`,{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({fields:f})});return r.ok;}catch(e){return false;}}
 const iv=f=>f?+(f.integerValue||0):0;
