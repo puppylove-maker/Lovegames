@@ -361,6 +361,7 @@
 </style>
 <style>
 .hub-box{width:min(94%,560px)!important}
+.ck-pzbtn{margin-top:4px;font-size:11px!important}#cake.kit .sh-pause{display:none}.sh-pause{position:absolute;right:2%;top:calc(4% + 58px);z-index:6;padding:3px 9px;font:inherit;font-size:10px;color:#e2408a;background:#fff6fa;border:2px solid #f9b6d0;cursor:pointer}.sh-pause:hover{border-color:#ff6fae}#ck-pause{z-index:60}.ck-pbox{width:min(86%,300px)!important}.ck-psay{margin:4px 0 10px;font-size:12px;color:#7a5566}.ck-pbtns{display:flex;gap:8px;justify-content:center}.ck-pwarn{margin:8px 0 0;font-size:10px;color:#b98aa0;min-height:13px}
 .hub-rank{display:block;margin:6px auto 0;padding:5px 18px;font:inherit;font-size:12px;color:#e2408a;background:#fff6fa;border:2px solid #f9b6d0;cursor:pointer}.hub-rank:hover{border-color:#ff6fae;background:#ffe3ef}.hub-rank small,.rk-box .ck-mtag small{font-size:8px;color:#fff;background:#ff6fae;padding:0 3px;margin-left:3px}
 .rk-box{width:min(94%,480px)!important;position:relative}
 .rk-tabs{display:flex;gap:3px;justify-content:center;flex-wrap:wrap;margin:2px 0 6px}
@@ -1045,7 +1046,7 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <div class="sh-win w2"></div>
 <div class="sh-tbl t1"><i></i></div><div class="sh-tbl t2"><i></i></div>
 <p class="sh-sign">♥ Love's Cake House ♥</p>
-<div class="sh-stat" id="sh-stat"></div>
+<div class="sh-stat" id="sh-stat"></div><button type="button" class="sh-pause" data-ckp="pause" aria-label="일시 정지" title="일시 정지">멈춤</button>
 <span class="sh-guest sh-qw q2" id="sh-w2" hidden><img id="sh-g2" src="" alt=""><i></i></span><span class="sh-guest sh-qw q1" id="sh-w1" hidden><img id="sh-g1" src="" alt=""><i></i></span><img class="sh-guest q0" id="sh-g0" src="" alt="" hidden>
 <div class="sh-say" id="sh-say" hidden><p id="sh-txt"></p><canvas id="sh-cake" width="128" height="112"></canvas></div>
 <div class="sh-pay" id="sh-pay" hidden></div>
@@ -1074,6 +1075,7 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <div class="ck-timer"><span>TIME</span><b id="c-time">60</b></div>
 <button class="ck-done" data-ck="done">완성!</button>
 <button class="ck-btn ck-undo" data-ck="undo" aria-label="뒤로가기" title="뒤로가기">↺</button>
+<button class="ck-btn ck-pzbtn" data-ckp="pause" aria-label="일시 정지" title="일시 정지">멈춤</button>
 </div>
 </div>
 <nav class="win ck-catbar" id="ck-cats"></nav>
@@ -1195,7 +1197,7 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <text x="105" y="91" text-anchor="middle" font-size="6.5" font-weight="900" fill="#c94a6a" font-family="sans-serif">OPEN</text>
 </svg><b>옷가게</b><span>새 옷 입히기</span></button>
 </div>
-<button class="hub-rank" data-rk="open" hidden>🏆 랭킹 <small>TEST</small></button>
+<button class="hub-rank" data-rk="open" hidden>🏆 랭킹</button>
 <p class="hub-msg" id="hub-msg">어디 갈래? 골라 봐♡</p>
 <button class="ck-btn main ck-dexclose" data-hub="close">닫기</button>
 </div>
@@ -1246,13 +1248,22 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 </div>
 <div class="ck-intro" id="ck-rank" hidden>
 <div class="win ck-ibox rk-box">
-<p class="ck-mtag">♥ LOVE'S RANKING ♥ <small>TEST</small></p>
+<p class="ck-mtag">♥ LOVE'S RANKING ♥</p>
 <p class="ck-mttl">러브 스트리트 랭킹</p>
 <div class="rk-tabs" id="rk-tabs"></div>
 <div class="rk-list" id="rk-list"></div>
 <div class="rk-prof" id="rk-prof" hidden></div>
 <p class="gc-msg" id="rk-msg"></p>
 <div class="rk-foot"><button class="ck-btn" data-rk="mine">내 프로필</button><button class="ck-btn main" data-rk="close">닫기</button></div>
+</div>
+</div>
+<div class="ck-intro" id="ck-pause" hidden>
+<div class="win ck-ibox ck-pbox">
+<p class="ck-mtag">♥ PAUSE ♥</p>
+<p class="ck-mttl">잠깐 멈춤</p>
+<p class="ck-psay" id="ck-psay">시간이 멈췄어요. 천천히 쉬다 와요.</p>
+<div class="ck-pbtns"><button class="ck-btn main" data-ckp="go">▶ 계속하기</button><button class="ck-btn" data-ckp="quit">나가기</button></div>
+<p class="ck-pwarn" id="ck-pwarn"></p>
 </div>
 </div>
 <!-- 글씨 쓰기 (확대) -->
@@ -2776,7 +2787,7 @@ const m2=$('#ck-m2');m2.classList.toggle('lock',!open);$('#ck-lock2').textConten
 $$('#ck-mode .ck-ilove').forEach(i=>i.src=FACE.minime||'');['#ck-intro','#ck-ointro','#ck-judge'].forEach(x=>$(x).hidden=true);shopOff();$('#ck-mode').hidden=false;dexCount();}
 function shopOff(){$('#ck-shop').hidden=true;$('#cake').classList.remove('kit','ord');kitchen=false;}
 function newGuest(){const inQ=queue.map(o=>o.G.id);{const fv=PZ.favs().filter(id=>GUEST[id-1]&&!inQ.includes(id));if(fv.length&&Math.random()<.18)return mkOrder(GUEST[fv[Math.random()*fv.length|0]-1]);}{const pk=pickGet().map(x=>x.id).filter(id=>!inQ.includes(id));if(pk.length&&Math.random()<.45)return mkOrder(GUEST[pk[Math.random()*pk.length|0]-1]);}if(!inQ.includes(1)&&Math.random()<.55)return mkOrder(GUEST[0]);const own=skOwn(),pool=GUEST.filter(g=>!inQ.includes(g.id)&&g.id!==1&&(g.id!==17||Math.random()<.3)).concat(SKINS.filter(x=>x.g&&own.includes(x.id)&&!inQ.includes(x.k)).map(x=>Object.assign({},GUEST[x.k-1],{img:x.img},x.g)));return mkOrder(pool[Math.random()*pool.length|0]);}
-function enterShop(){mode=2;$('#cake').classList.add('ord');day=ls(DAY_KEY)||1;earn=0;oScores=[];queue=[];dayOver=false;
+function enterShop(){paused=false;$('#ck-pause').hidden=true;mode=2;$('#cake').classList.add('ord');day=ls(DAY_KEY)||1;earn=0;oScores=[];queue=[];dayOver=false;
 $('#ck-oday').textContent=`DAY ${day}`;{const has=day>1||ls(MONEY_KEY)>0,f=$('#ck-ofresh');f.hidden=!has;delete f.dataset.ask;f.textContent='처음부터 하기 (기록 초기화)';$('#ck-ostart').textContent=has?`▶ 이어서 하기 · DAY ${day} · ${won(ls(MONEY_KEY))}`:'▶ 가게 문 열기';}$$('#ck-ointro .ck-ilove').forEach(i=>i.src=FACE.minime||'');['#ck-mode','#ck-judge','#ck-intro'].forEach(x=>$(x).hidden=true);$('#ck-ointro').hidden=false;dexCount();}
 $$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{const m=+b.dataset.mode;if(m===2&&bestGet()<UNLOCK){SFX.buzz();say(`교실에서 ${UNLOCK}점부터. 손님한테 연습작 줄 순 없잖아.`);return;}
 SFX.pick();$('#ck-mode').hidden=true;if(m===1){mode=1;shopOff();$('#ck-order').hidden=true;$('#ck-intro').hidden=false;}else enterShop();}));
@@ -2874,14 +2885,23 @@ $('.ck-to').hidden=false;$('[data-ck=save]').hidden=false;$('#ck-stars').textCon
 $('#ck-jsay').textContent=(nm&&sc?`${nm}에게 줄 케이크? `:'')+pool[Math.random()*pool.length|0];
 $('#ck-mini-img').src=FACE.minime||'';
 if(sc>=80){PZ.giftAdd({t:'cake',n:'케이크',img:snapCake()});$('#ck-jsay').textContent+='\n🎁 이 케이크는 만남의 광장 선물 상자에 넣어 뒀어요';}$('#ck-judge').hidden=false;SFX.result(tier);say('채점 들어간다…');}
-function tick(){if(!running||cur!=='cake')return;left--;$('#c-time').textContent=left;if(mode===2){shStat();if(left<=0){SFX.buzz();running=false;if(kitchen&&!done){say('영업 끝! 이것만 내보내자.');judge();}else if(shopPhase==='order'){endDay();}else if(shopPhase==='served'){$('#sh-go').textContent='정산하기 ▶';}return;}if(left===30)say('30초 남았어! 마지막 손님일지도.');if(kitchen&&Date.now()-lastSay>6500){if(queue[0]&&queue[0].G.id===1&&left>15&&Math.random()<.55)haemiTalk();else say(help());}if(left<=10)SFX.tick(left<=3);return;}
+function tick(){if(!running||paused||cur!=='cake')return;left--;$('#c-time').textContent=left;if(mode===2){shStat();if(left<=0){SFX.buzz();running=false;if(kitchen&&!done){say('영업 끝! 이것만 내보내자.');judge();}else if(shopPhase==='order'){endDay();}else if(shopPhase==='served'){$('#sh-go').textContent='정산하기 ▶';}return;}if(left===30)say('30초 남았어! 마지막 손님일지도.');if(kitchen&&Date.now()-lastSay>6500){if(queue[0]&&queue[0].G.id===1&&left>15&&Math.random()<.55)haemiTalk();else say(help());}if(left<=10)SFX.tick(left<=3);return;}
 $('#c-time').parentNode.classList.toggle('hurry',left<=10);
 if(left<=10&&left>0)SFX.tick(left<=3);if(left===0)SFX.buzz();
 if(left===10)say('10초! 마지막 손질!');
 else if(left>0&&Date.now()-lastSay>6500)say(mode===2?help():left<=20?R(HURRY):(tip()||R(CHEER)));
 if(left<=0)judge();}
 setInterval(tick,1000);
-function newGame(m){st=blank();hist=[];held=null;done=false;left=TIME;running=false;decoP=1;cat=-1;sprinkleMode=false;$('#ck-intro').hidden=true;$('#ck-write').hidden=true;$('#ck-order').hidden=true;$('#ck-guest').hidden=true;$('#ck-gsay').hidden=true;$('#ck-s2').hidden=true;$('#ck-close').hidden=true;$('#ck-bye').hidden=true;$('#ck-shop').hidden=true;$('#ck-pass').hidden=true;$('#cake').classList.remove('ord');
+let paused=false,quitAsk=false;
+function pauseOn(auto){if(paused||!running||done||cur!=='cake')return;paused=true;quitAsk=false;$('#ck-psay').textContent=auto?'화면을 떠나서 시간을 멈춰 뒀어요.':'시간이 멈췄어요. 천천히 쉬다 와요.';$('#ck-pwarn').textContent='';$('[data-ckp=quit]').textContent='나가기';$('#ck-pause').hidden=false;if(!auto)SFX.pick();}
+function pauseOff(){paused=false;$('#ck-pause').hidden=true;}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ckp]');if(!b)return;const a=b.dataset.ckp;
+if(a==='pause'){if(!running||done)return say('지금은 시간이 안 흘러요.');return pauseOn();}
+if(a==='go'){pauseOff();SFX.pick();say('다시 시작! 힘내자.');return;}
+if(a==='quit'){if(!quitAsk){quitAsk=true;b.textContent='정말 나가기';$('#ck-pwarn').textContent=mode===2?'지금까지 번 하트는 남고, 오늘 DAY는 안 넘어가요.':'지금 만들던 케이크는 사라져요.';return;}
+pauseOff();running=false;if(mode===2){shopOff();mode=1;}SFX.pick();$('#back').click();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseOn(true);});window.addEventListener('blur',()=>pauseOn(true));
+function newGame(m){paused=false;$('#ck-pause').hidden=true;st=blank();hist=[];held=null;done=false;left=TIME;running=false;decoP=1;cat=-1;sprinkleMode=false;$('#ck-intro').hidden=true;$('#ck-write').hidden=true;$('#ck-order').hidden=true;$('#ck-guest').hidden=true;$('#ck-gsay').hidden=true;$('#ck-s2').hidden=true;$('#ck-close').hidden=true;$('#ck-bye').hidden=true;$('#ck-shop').hidden=true;$('#ck-pass').hidden=true;$('#cake').classList.remove('ord');
 if(m===1){mode=1;$('#ck-intro').hidden=false;}else showMode();
 $('#ck-judge').hidden=true;$('#c-time').textContent=left;$('#c-time').parentNode.classList.remove('hurry');cv.classList.remove('placing');
 renderTray();draw();clearInterval(sayT);$('#ck-say').textContent='';}
@@ -2900,7 +2920,7 @@ if(k==='save'){if(!st.layers.length)return say('아직 케이크가 없어요!')
 if(k==='done'){if(done)return;if(!st.layers.length)return say('시트부터 올려야지. 순서가 있어.');judge();}}));
 $$('[data-ico]').forEach(el=>{const [c,j]=el.dataset.ico.split(',').map(Number);el.appendChild(icon(ITEMS[c].list[j]));});
 $('#ck-start').addEventListener('click',()=>{audio();SFX.jingle();$('#ck-intro').hidden=true;running=true;say('오늘은 내가 케이크 만드는 법 알려 줄게. 좋아하는 사람 떠올리면서, 시트부터 골라 봐.');});
-const RK=(()=>{const on=(()=>{try{if(/[?&]rt=1\b/.test(location.search))sessionStorage.setItem('lg-rt','1');return sessionStorage.getItem('lg-rt')==='1';}catch(e){return false;}})();
+const RK=(()=>{const on=true;
 const A='lovegames-rank-auth',REP='lovegames-rank-rep',K=BK.key,FS=`https://firestore.googleapis.com/v1/projects/${BK.pid}/databases/(default)/documents`;let tok=null,tokT=0,rows=[],tab='day',busy=false,picking=false;
 const ADJ=['졸린','말랑','폭신','수줍은','반짝','동글','새침','느긋','몽글','통통','보송','살랑'],FOOD=['피스타치오','딸기','마카롱','바닐라','민트초코','슈크림','치즈','말차','캐러멜','블루베리','레몬','복숭아','쿠키','마시멜로','푸딩','젤리','크림','초코'],ANI=['돼지','토끼','고양이','강아지','햄스터','펭귄','곰','여우','오리','다람쥐','양','판다','수달','병아리','고슴도치','부엉이','물개','코알라'];
 const TABS=[['day','DAY',v=>'DAY '+v],['heart','누적 하트',v=>won(v)],['served','받은 손님',v=>v+'명'],['dex','도감',v=>v+' / '+DEX.length],['skins','스킨',v=>v+'벌']];
