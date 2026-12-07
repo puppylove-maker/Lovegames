@@ -2778,7 +2778,7 @@ setSky();buildShops();buildCast();money();paint();setCam(0);qMake();qMarks();evT
 if(!unlocked().length)setTimeout(()=>{const l=byK('love');if(l)bubble(l,'아직 광장에 놀러 온 손님이 없네… 가게에서 케이크를 건네 봐!',5);},800);else favGreet();
 if(!raf){last=performance.now();raf=requestAnimationFrame(step);}try{SFX.chime();}catch(e){}}
 function close(){unpick();stopGive();closePops();if(!hm.hidden)leaveHome();['#pz-cork','#pz-shop','#pz-gbox','#pz-favbox'].forEach(x=>$(x).hidden=true);el.hidden=true;ppl.forEach(p=>{if(p.say){p.say.remove();p.say=null;p.talk=0;}});}
-return{open,close,giftAdd,qProgress,review,refresh:()=>{ppl.forEach(p=>{const i=p.el.querySelector('.pz-b img');if(i)i.src=imgOfK(p.k);});money();},isOpen:()=>!el.hidden,favs:()=>favGet().map(Number)};})();window.PZ=PZ;
+return{spent:()=>{let t=0;const o=HL('lovegames-pz-own',[]);Object.values(STORE2).forEach(L=>L.forEach(x=>{if(o.includes(x[0]))t+=x[3];}));t+=Math.max(0,Object.keys(houseGet()).length-1)*HOUSE_PRICE;return t;},open,close,giftAdd,qProgress,review,refresh:()=>{ppl.forEach(p=>{const i=p.el.querySelector('.pz-b img');if(i)i.src=imgOfK(p.k);});money();},isOpen:()=>!el.hidden,favs:()=>favGet().map(Number)};})();window.PZ=PZ;
 
 function snapCake(){try{const c=document.createElement('canvas');c.width=128;c.height=112;draw(c.getContext('2d'),1);const o=document.createElement('canvas');o.width=64;o.height=56;const g=o.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(c,0,0,64,56);return o.toDataURL();}catch(e){return '';}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-plaza]')){SFX.pick();PZ.open();}});
@@ -2805,7 +2805,9 @@ setTimeout(()=>{if(shopPhase!=='order')return;$('#sh-say').hidden=false;$('#sh-c
 function toKitchen(){shopPhase='kitchen';kitchen=true;$('#cake').classList.add('kit');$('#sh-say').hidden=true;$('#sh-go').hidden=true;$('#sh-lsay').textContent='';
 st=blank();hist=[];held=null;done=false;decoP=1;cat=-1;sprinkleMode=false;cv.classList.remove('placing');renderTray();renderOrder();draw();SFX.swoosh();
 say(R(['주문서 체크하면서 만들자.','사진 크게 봐. 그대로!','좋아, 내가 옆에서 볼게.']));}
-function serve(){clearTimeout(htT);$('#sh-hsay').hidden=true;const o=queue[0],raw=oScore(o),sc=raw?(ANY_OK[o.G.id]?100:Math.max(0,Math.min(100,raw+persOf(o.G.id)[1]))):0;oScores.push(sc);dexAdd(o.G.id,sc);if(sc>=80){PZ.giftAdd({t:'cake',n:'케이크',img:snapCake()});PZ.qProgress('serve');}const pay=Math.round(o.price*sc/100),tip=sc>=90?Math.round(o.price*.15):sc>=75?Math.round(o.price*.05):0,cut=Math.min(HAG[o.G.id]||0,pay+tip);earn+=pay+tip-cut;ls(MONEY_KEY,ls(MONEY_KEY)+pay+tip-cut);ls('lovegames-cake-served',ls('lovegames-cake-served')+1);
+const EARN='lovegames-cake-earned2';function earnBase(){if(localStorage.getItem(EARN)!=null)return;let t=ls(MONEY_KEY);const own=skOwn();SKINS.forEach(x=>{if(own.includes(x.id))t+=x.p;});t+=Object.values(gcGet()).reduce((a,b)=>a+(+b||0),0)*900;try{t+=PZ.spent();}catch(e){}t=Math.max(0,t-ls('lovegames-cake-candy-used')*100);ls(EARN,t);}
+function earnGet(){earnBase();return ls(EARN);}
+function serve(){clearTimeout(htT);$('#sh-hsay').hidden=true;const o=queue[0],raw=oScore(o),sc=raw?(ANY_OK[o.G.id]?100:Math.max(0,Math.min(100,raw+persOf(o.G.id)[1]))):0;oScores.push(sc);dexAdd(o.G.id,sc);if(sc>=80){PZ.giftAdd({t:'cake',n:'케이크',img:snapCake()});PZ.qProgress('serve');}const pay=Math.round(o.price*sc/100),tip=sc>=90?Math.round(o.price*.15):sc>=75?Math.round(o.price*.05):0,cut=Math.min(HAG[o.G.id]||0,pay+tip);earn+=pay+tip-cut;earnBase();ls(EARN,ls(EARN)+Math.max(0,pay+tip-cut));ls(MONEY_KEY,ls(MONEY_KEY)+pay+tip-cut);ls('lovegames-cake-served',ls('lovegames-cake-served')+1);
 kitchen=false;$('#cake').classList.remove('kit');const sh=$('#ck-shop');sh.hidden=false;sh.classList.add('served');shopPhase='served';shStat();$('#ck-order').hidden=true;
 $('#sh-cake').hidden=true;const sv=$('#sh-served');sv.hidden=false;renderState(sv,st);
 const hasMint=st.layers.some(l=>l.f==='mint')||st.cream==='mint',re=hasMint&&MINT_NO[o.G.id]?MINT_NO[o.G.id]:sc>=80?o.G.hi:sc>=45?o.G.mid:o.G.lo;$('#sh-say').hidden=false;shSay(re);PZ.review({k:o.G.id,img:o.G.img,sc,t:re});
@@ -2816,7 +2818,7 @@ function endDay(){pickSet(pickGet().map(x=>({id:x.id,d:x.d-1})).filter(x=>x.d>0)
 $('#sh-go').addEventListener('click',()=>{if(shopPhase==='order'){toKitchen();return;}
 if(shopPhase==='served'){if(left<=0){endDay();return;}queue.shift();queue.push(newGuest());showCounter();}});
 $('#ck-ofresh').addEventListener('click',()=>{const f=$('#ck-ofresh');if(!f.dataset.ask){f.dataset.ask='1';f.textContent='정말 처음부터? 한 번 더 누르면 초기화';SFX.buzz();return;}
-['lovegames-cake-money','lovegames-cake-day','lovegames-cake-served','lovegames-cake-bestday','lovegames-cake-earned'].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});day=1;$('#ck-oday').textContent='DAY 1';f.hidden=true;$('#ck-ostart').textContent='▶ 가게 문 열기';SFX.pick();say('좋아, 처음부터 다시 시작하자.');});
+['lovegames-cake-money','lovegames-cake-day','lovegames-cake-served','lovegames-cake-bestday','lovegames-cake-earned','lovegames-cake-earned2'].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});day=1;$('#ck-oday').textContent='DAY 1';f.hidden=true;$('#ck-ostart').textContent='▶ 가게 문 열기';SFX.pick();say('좋아, 처음부터 다시 시작하자.');});
 $('#ck-ostart').addEventListener('click',()=>{audio();SFX.jingle();$('#ck-ointro').hidden=true;queue=[newGuest()];queue.push(newGuest());queue.push(newGuest());left=DAYT;$('#c-time').textContent=left;running=true;done=false;showCounter();});
 // ----- writer -----
 let wv=null,wcol='#5a3424',wdraw=null,wasRun=false;const wc=$('#ck-wcv'),wx=wc.getContext('2d');
@@ -2923,7 +2925,7 @@ $('#ck-start').addEventListener('click',()=>{audio();SFX.jingle();$('#ck-intro')
 const RK=(()=>{const on=true;
 const A='lovegames-rank-auth',REP='lovegames-rank-rep',K=BK.key,FS=`https://firestore.googleapis.com/v1/projects/${BK.pid}/databases/(default)/documents`;let tok=null,tokT=0,rows=[],tab='day',busy=false,picking=false;
 const ADJ=['졸린','말랑','폭신','수줍은','반짝','동글','새침','느긋','몽글','통통','보송','살랑'],FOOD=['피스타치오','딸기','마카롱','바닐라','민트초코','슈크림','치즈','말차','캐러멜','블루베리','레몬','복숭아','쿠키','마시멜로','푸딩','젤리','크림','초코'],ANI=['돼지','토끼','고양이','강아지','햄스터','펭귄','곰','여우','오리','다람쥐','양','판다','수달','병아리','고슴도치','부엉이','물개','코알라'];
-const TABS=[['day','DAY',v=>'DAY '+v],['heart','누적 하트',v=>'♥ '+krN(v)],['served','받은 손님',v=>v+'명'],['dex','도감',v=>v+' / '+DEX.length],['skins','스킨',v=>v+'벌']];
+const TABS=[['day','DAY',v=>'DAY '+v],['heart','모은 하트',v=>'♥ '+krN(v)],['served','받은 손님',v=>v+'명'],['dex','도감',v=>v+' / '+DEX.length],['skins','스킨',v=>v+'벌']];
 function krN(v){const t=x=>(Math.floor(x*10)/10).toString();return v<1e4?v.toLocaleString('ko-KR'):v<1e5?t(v/1e4)+'만':v<1e8?Math.floor(v/1e4)+'만':t(v/1e8)+'억';}
 function cute(u){let h=2166136261;for(const c of u)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return ADJ[h%ADJ.length]+' '+FOOD[(h>>>8)%FOOD.length]+' '+ANI[(h>>>16)%ANI.length];}
 function auth(){try{return JSON.parse(localStorage.getItem(A));}catch(e){return null;}}
@@ -2932,7 +2934,7 @@ async function token(){if(tok&&Date.now()-tokT<45*60e3)return tok;const a=auth()
 if(a&&a.rt){const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+K,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(a.rt)});if(r.ok){const j=await r.json();tok=j.id_token;tokT=Date.now();keep({uid:j.user_id,rt:j.refresh_token});return tok;}}
 const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+K,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'});if(!r.ok)throw new Error('auth '+r.status);const j=await r.json();keep({uid:j.localId,rt:j.refreshToken});tok=j.idToken;tokT=Date.now();return tok;}
 function repK(){let k=+(localStorage.getItem(REP)||0);if(k&&!dexGet()[k])k=0;return k;}
-function stats(){return {day:Math.max(0,ls(DAY_KEY)-1),heart:ls(MONEY_KEY),served:ls('lovegames-cake-served'),dex:Object.keys(dexGet()).length,skins:skOwn().length};}
+function stats(){return {day:Math.max(0,ls(DAY_KEY)-1),heart:earnGet(),served:ls('lovegames-cake-served'),dex:Object.keys(dexGet()).length,skins:skOwn().length};}
 async function push(){try{const t=await token(),a=auth(),s=stats(),k=repK(),f={nm:{stringValue:cute(a.uid)},ch:{integerValue:String(k)},img:{stringValue:wearOf(k)},at:{timestampValue:new Date().toISOString()}};for(const x in s)f[x]={integerValue:String(s[x])};
 const r=await fetch(`${FS}/rank/${a.uid}?key=${K}`,{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({fields:f})});return r.ok;}catch(e){return false;}}
 const iv=f=>f?+(f.integerValue||0):0;
