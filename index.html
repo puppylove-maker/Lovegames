@@ -1558,8 +1558,8 @@ closeAll();$('#log').hidden=false;}
 const openCake=()=>go('cake',()=>CK.open());window.addEventListener('hashchange',()=>{if(location.hash==='#cake'&&cur!=='cake'&&cur!=='warn'&&cur!=='lock')openCake();});
 const CK=(()=>{
 const cv=$('#cake-cv'), g=cv.getContext('2d'), CX=64, PLATE=94, TIME=60;
-const FLAV={vanilla:['#f3d9a4','#d6b16e','#fbe9c4'],choco:['#7a4a38','#4f2e22','#94604a'],berry:['#f7a6c8','#d9719a','#fcd0e2'],black:['#3a3036','#1f191d','#5a4c55']};
-const CREAM={white:['#fff7fa','#e9d3dc','#ffffff'],pink:['#f9b6d0','#e586ad','#ffd8e8'],choco:['#8a5643','#5e3729','#a8705a'],black:['#2b2329','#18131a','#4d4048']};
+const FLAV={vanilla:['#f3d9a4','#d6b16e','#fbe9c4'],choco:['#7a4a38','#4f2e22','#94604a'],berry:['#f7a6c8','#d9719a','#fcd0e2'],black:['#3a3036','#1f191d','#5a4c55'],mint:['#9fe0c6','#5fb894','#cdf4e3']};
+const CREAM={white:['#fff7fa','#e9d3dc','#ffffff'],pink:['#f9b6d0','#e586ad','#ffd8e8'],choco:['#8a5643','#5e3729','#a8705a'],black:['#2b2329','#18131a','#4d4048'],mint:['#bdf0da','#7fcfae','#e0fbef']};
 const TIER=[{w:80,h:17},{w:60,h:15},{w:42,h:13}];
 const PAL={c:'#e0a868',C:'#a86a3a',D:'#5a3424',m:'#b8e6d0',r:'#e8455f',R:'#b8283f',g:'#62b06f',w:'#ffffff',h:'#f77fb4',H:'#e2408a',k:'#2b2329',K:'#4d4048',y:'#ffd86b',Y:'#e8a93a',f:'#ff9b4a',p:'#fcc4dc',b:'#5a6fd6',B:'#2e3a8a',O:'#f07a2a',l:'#ffe08a',N:'#7a5a3a',n:'#8fcf5a'};
 const SPR={
@@ -1578,8 +1578,8 @@ cookie:['.ccccc.', 'cccDccC', 'cDcccDc', 'ccccccc', 'CcDcccC', '.CCCCC.'],hcooki
 const ITEMS=[
 {cat:'시트',list:[
 {n:'바닐라',k:'layer',f:'vanilla',s:'round'},{n:'초코',k:'layer',f:'choco',s:'round'},{n:'딸기',k:'layer',f:'berry',s:'round'},
-{n:'블랙',k:'layer',f:'black',s:'round'},{n:'하트 바닐라',k:'layer',f:'vanilla',s:'heart'},{n:'하트 초코',k:'layer',f:'choco',s:'heart'},{n:'하트 딸기',k:'layer',f:'berry',s:'heart'},{n:'하트 블랙',k:'layer',f:'black',s:'heart'}]},
-{cat:'크림',list:[{n:'생크림',k:'cream',c:'white'},{n:'딸기 크림',k:'cream',c:'pink'},{n:'초코 크림',k:'cream',c:'choco'},{n:'블랙 크림',k:'cream',c:'black'},{n:'크림 빼기',k:'cream',c:''}]},
+{n:'블랙',k:'layer',f:'black',s:'round'},{n:'하트 바닐라',k:'layer',f:'vanilla',s:'heart'},{n:'하트 초코',k:'layer',f:'choco',s:'heart'},{n:'하트 딸기',k:'layer',f:'berry',s:'heart'},{n:'하트 블랙',k:'layer',f:'black',s:'heart'},{n:'민트 초코',k:'layer',f:'mint',s:'round'},{n:'하트 민트 초코',k:'layer',f:'mint',s:'heart'}]},
+{cat:'크림',list:[{n:'생크림',k:'cream',c:'white'},{n:'딸기 크림',k:'cream',c:'pink'},{n:'초코 크림',k:'cream',c:'choco'},{n:'블랙 크림',k:'cream',c:'black'},{n:'민트 크림',k:'cream',c:'mint'},{n:'크림 빼기',k:'cream',c:''}]},
 {cat:'장식',list:[{n:'생크림 테두리',k:'deco',c:'white'},{n:'딸기 테두리',k:'deco',c:'pink'},{n:'초코 테두리',k:'deco',c:'choco'},{n:'블랙 테두리',k:'deco',c:'black'},{n:'장식 빼기',k:'deco',c:''}]},
 {cat:'과일',list:[{n:'딸기',k:'top',t:'strawberry'},{n:'체리',k:'top',t:'cherry'},{n:'블루베리',k:'top',t:'blueberry'},{n:'오렌지',k:'top',t:'orange'},{n:'키위',k:'top',t:'kiwi'}]},
 {cat:'과자',list:[{n:'초코칩 쿠키',k:'top',t:'cookie'},{n:'하트 쿠키',k:'top',t:'hcookie'},{n:'딸기 마카롱',k:'top',t:'macaron'},{n:'민트 마카롱',k:'top',t:'mmacaron'},{n:'초코 쿠키',k:'top',t:'ccookie'},{n:'초코 막대',k:'top',t:'pocky'},{n:'딸기 막대',k:'top',t:'spocky'},{n:'웨하스',k:'top',t:'wafer'}]},
@@ -1720,7 +1720,7 @@ b.addEventListener('click',()=>{cat=cat===k?-1:k;SFX.swoosh();renderTray();});$(
 let mode=1,orders=[],oi=0,oScores=[];const OT=70,BEST_KEY='lovegames-cake-best',UNLOCK=80;
 const bestGet=()=>{try{return +localStorage.getItem(BEST_KEY)||0;}catch(e){return 0;}};
 const bestSet=v=>{try{if(v>bestGet())localStorage.setItem(BEST_KEY,String(v));}catch(e){}};
-const FLN={vanilla:'바닐라',choco:'초코',berry:'딸기',black:'블랙'},CRN={white:'생크림',pink:'딸기 크림',choco:'초코 크림',black:'블랙 크림'},
+const FLN={vanilla:'바닐라',choco:'초코',berry:'딸기',black:'블랙',mint:'민트 초코'},CRN={white:'생크림',pink:'딸기 크림',choco:'초코 크림',black:'블랙 크림',mint:'민트 크림'},
 DEN={white:'생크림 테두리',pink:'딸기 테두리',choco:'초코 테두리',black:'블랙 테두리','':'없이'},PLN={pink:'핑크 접시',lace:'레이스 접시',velvet:'블랙 벨벳',glass:'유리 스탠드'};
 const TOPN={};ITEMS.forEach(C=>C.list.forEach(it=>{if(it.k==='top'&&it.t!=='sprk')TOPN[it.t]=it.n;}));
 const GUEST=[
@@ -1966,9 +1966,9 @@ function topRing(T,t,n){const i=T.layers.length-1,w=TIER[i].w,yt=base(i)-TIER[i]
 for(let k=0;k<n;k++){const a=Math.PI*2*k/n+Math.PI/2;T.tops.push({t,x:Math.round(CX+Math.cos(a)*w/2*hs),y:Math.round(yt+Math.sin(a)*w*.2*hs)+h});}}
 function topCenter(T,t){const i=T.layers.length-1,yt=base(i)-TIER[i].h;T.tops.push({t,x:CX,y:yt+Math.ceil(SPR[t].length/2)});}
 function topSprinkle(T,t){const keep=st;st=T;const taken=[];for(let k=0;k<8;k++){const p=spot(taken);taken.push(p);T.tops.push({t,x:p[0],y:p[1]+Math.ceil(SPR[t].length/2)});}st=keep;}
-function mkTarget(dn){const pk=a=>a[Math.random()*a.length|0];
-const n=1+(Math.random()*(dn>1?3:2)|0),heart=Math.random()<.25,base0=pk(['vanilla','choco','berry','black']);
-const T={layers:[],tops:[],cream:Math.random()<.85?pk(['white','pink','choco','black']):'',deco:Math.random()<.7?pk(['white','pink','choco','black']):'',plate:dn>1?pk(['pink','lace','velvet','glass']):'pink',pen:[]};
+function mkTarget(dn,mintP){const pk=a=>a[Math.random()*a.length|0];const mint=Math.random()<(mintP==null?.1:mintP),mintIn=mint?pk(['sheet','cream','both']):'';
+const n=1+(Math.random()*(dn>1?3:2)|0),heart=Math.random()<.25,base0=mintIn&&mintIn!=='cream'?'mint':pk(['vanilla','choco','berry','black']);
+const T={layers:[],tops:[],cream:mintIn&&mintIn!=='sheet'?'mint':Math.random()<.85?pk(['white','pink','choco','black']):'',deco:Math.random()<.7?pk(['white','pink','choco','black']):'',plate:dn>1?pk(['pink','lace','velvet','glass']):'pink',pen:[]};
 for(let i=0;i<n;i++)T.layers.push({f:dn>2&&Math.random()<.4?pk(['vanilla','choco','berry','black']):base0,s:heart?'heart':'round'});
 const pats=dn>1?['ring','ringC','sprk','sprkC','center']:['ring','sprk','center','ring'];const pat=pk(pats);
 if(pat==='ring'||pat==='ringC')topRing(T,pk(FRUIT),5+(Math.random()*4|0));
@@ -1979,8 +1979,10 @@ function cropTo(cvs,T){const off=document.createElement('canvas');off.width=128;
 const d=off.getContext('2d').getImageData(0,0,128,112).data;let x0=128,y0=112,x1=0,y1=0;for(let y=0;y<112;y++)for(let x=0;x<128;x++)if(d[(y*128+x)*4+3]>8){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
 if(x1<x0){x0=0;y0=0;x1=127;y1=111;}let w=x1-x0+7,h=y1-y0+7;if(w/h>4/3)h=Math.round(w*3/4);else w=Math.round(h*4/3);const cx=(x0+x1)/2,cy=(y0+y1)/2;const sx=Math.round(cx-w/2),sy=Math.round(cy-h/2);
 cvs.width=w*4;cvs.height=h*4;const c=cvs.getContext('2d');c.imageSmoothingEnabled=false;c.clearRect(0,0,cvs.width,cvs.height);c.drawImage(off,sx,sy,w,h,0,0,cvs.width,cvs.height);}
+const MINT_NO={11:'야, 이거 민트잖아. 치약 맛을 왜 돈 주고 먹어. …주문서? 내가 이걸 시켰다고? 말도 안 돼.',14:'으앙, 민트!! 오빠가 좋아하는 맛인 줄 알고 시켰나 봐요… 그래도 가져갈게요!',15:'어이 사장, 이거 민트잖아. 누가 주문서 이렇게 썼어? …돈은 낸다. 먹진 않아.',17:'으엑, 민트! 초콜릿을 민트가 망쳤어… 주문서 누가 바꿨어?!',22:'……치약이네요. 주문서 다시 확인해 보세요. 가져가긴 할게요.'};
+const HAG={9:100,13:100,15:200,17:100,22:150};
 const PERS={1:[1.4,8],2:[1.0,5],3:[1.1,-5],4:[1.0,4],5:[1.0,0],6:[1.1,-6],7:[0.9,3],8:[1.0,-4],9:[0.85,6],10:[1.0,5],11:[1.5,-8],12:[1.2,-3],13:[1.0,-2],14:[1.0,4],15:[1.3,-3],16:[1.0,3],17:[0.9,2],18:[1.0,-5],19:[1.1,0],20:[1.0,2],21:[1.3,0],22:[0.85,-6],23:[0.9,8],24:[1.5,-6],25:[1.4,3],26:[1.3,-7]};const persOf=id=>PERS[id]||[1,0];
-function mkOrder(G){if(G.imgs)G=Object.assign({},G,{img:G.imgs[Math.random()*G.imgs.length|0]});const T=mkTarget(day),types=new Set(T.tops.map(t=>t.t)).size;return {G,who:G.who,T,price:Math.round((500+T.layers.length*150+types*120)*persOf(G.id)[0]/10)*10};}
+function mkOrder(G){if(G.imgs)G=Object.assign({},G,{img:G.imgs[Math.random()*G.imgs.length|0]});const T=mkTarget(day,MINT_NO[G.id]?.3:.1),types=new Set(T.tops.map(t=>t.t)).size;return {G,who:G.who,T,price:Math.round((500+T.layers.length*150+types*120)*persOf(G.id)[0]/10)*10};}
 function renderState(cvs,T){const keep=st;st=T;const c=cvs.getContext('2d');c.clearRect(0,0,cvs.width,cvs.height);draw(c,1);st=keep;$('#ck-hint').hidden=!!st.layers.length;}
 function oScore(o){const T=o.T,L=st.layers;if(!L.length)return 0;const cnt=(S,t)=>S.tops.filter(x=>x.t===t).length;let sc=0;
 sc+=L.length===T.layers.length?20:Math.abs(L.length-T.layers.length)===1?8:0;
@@ -2609,12 +2611,12 @@ setTimeout(()=>{if(shopPhase!=='order')return;$('#sh-say').hidden=false;$('#sh-c
 function toKitchen(){shopPhase='kitchen';kitchen=true;$('#cake').classList.add('kit');$('#sh-say').hidden=true;$('#sh-go').hidden=true;$('#sh-lsay').textContent='';
 st=blank();hist=[];held=null;done=false;decoP=1;cat=-1;sprinkleMode=false;cv.classList.remove('placing');renderTray();renderOrder();draw();SFX.swoosh();
 say(R(['주문서 체크하면서 만들자.','사진 크게 봐. 그대로!','좋아, 내가 옆에서 볼게.']));}
-function serve(){clearTimeout(htT);$('#sh-hsay').hidden=true;const o=queue[0],raw=oScore(o),sc=raw?Math.max(0,Math.min(100,raw+persOf(o.G.id)[1])):0;oScores.push(sc);dexAdd(o.G.id,sc);if(sc>=80){PZ.giftAdd({t:'cake',n:'케이크',img:snapCake()});PZ.qProgress('serve');}const pay=Math.round(o.price*sc/100),tip=sc>=90?Math.round(o.price*.25):sc>=75?Math.round(o.price*.1):0;earn+=pay+tip;ls(MONEY_KEY,ls(MONEY_KEY)+pay+tip);ls('lovegames-cake-served',ls('lovegames-cake-served')+1);
+function serve(){clearTimeout(htT);$('#sh-hsay').hidden=true;const o=queue[0],raw=oScore(o),sc=raw?Math.max(0,Math.min(100,raw+persOf(o.G.id)[1])):0;oScores.push(sc);dexAdd(o.G.id,sc);if(sc>=80){PZ.giftAdd({t:'cake',n:'케이크',img:snapCake()});PZ.qProgress('serve');}const pay=Math.round(o.price*sc/100),tip=sc>=90?Math.round(o.price*.25):sc>=75?Math.round(o.price*.1):0,cut=Math.min(HAG[o.G.id]||0,pay+tip);earn+=pay+tip-cut;ls(MONEY_KEY,ls(MONEY_KEY)+pay+tip-cut);ls('lovegames-cake-served',ls('lovegames-cake-served')+1);
 kitchen=false;$('#cake').classList.remove('kit');const sh=$('#ck-shop');sh.hidden=false;sh.classList.add('served');shopPhase='served';shStat();$('#ck-order').hidden=true;
 $('#sh-cake').hidden=true;const sv=$('#sh-served');sv.hidden=false;renderState(sv,st);
-const re=sc>=80?o.G.hi:sc>=45?o.G.mid:o.G.lo;$('#sh-say').hidden=false;shSay(re);PZ.review({k:o.G.id,img:o.G.img,sc,t:re});
+const hasMint=st.layers.some(l=>l.f==='mint')||st.cream==='mint',re=hasMint&&MINT_NO[o.G.id]?MINT_NO[o.G.id]:sc>=80?o.G.hi:sc>=45?o.G.mid:o.G.lo;$('#sh-say').hidden=false;shSay(re);PZ.review({k:o.G.id,img:o.G.img,sc,t:re});
 const pool=OLINES.find(x=>sc>=x[0])[1];setTimeout(()=>shSay(R(pool),'#sh-lsay'),500);
-const pe=$('#sh-pay');pe.innerHTML=`<b>${'★'.repeat(Math.round(sc/20))}${'☆'.repeat(5-Math.round(sc/20))} ${sc}점</b><span>${won(pay)}${tip?` + 팁 ${won(tip)}`:''}</span>`;pe.hidden=false;pe.classList.remove('in');void pe.offsetWidth;pe.classList.add('in');
+const pe=$('#sh-pay');pe.innerHTML=`<b>${'★'.repeat(Math.round(sc/20))}${'☆'.repeat(5-Math.round(sc/20))} ${sc}점</b><span>${won(pay)}${tip?` + 팁 ${won(tip)}`:''}${cut?` − 깎아 줘 ${won(cut)}`:''}</span>`;pe.hidden=false;pe.classList.remove('in');void pe.offsetWidth;pe.classList.add('in');
 SFX.result(sc>=80?'s':sc>=50?'a':'b');$('#sh-go').textContent=left<=0?'정산하기 ▶':'다음 손님 ▶';$('#sh-go').hidden=false;running=left>0;}
 function endDay(){pickSet(pickGet().map(x=>({id:x.id,d:x.d-1})).filter(x=>x.d>0));dayOver=true;running=false;shopPhase='';shopOff();if(!oScores.length)oScores.push(0);showDay();}
 $('#sh-go').addEventListener('click',()=>{if(shopPhase==='order'){toKitchen();return;}
