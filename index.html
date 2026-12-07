@@ -373,12 +373,12 @@
 .rk-nm{flex:1;min-width:0;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rk-nm em{font-style:normal;font-size:9px;color:#fff;background:#ff6fae;padding:0 3px;margin-left:4px}
 .rk-v{flex:none;font-size:11.5px;color:#e2408a}
 .rk-empty{padding:30px 0;text-align:center;font-size:11px;color:#b98aa0}
-.rk-prof{position:absolute;inset:8px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px;background:#fffafc;border:2px solid #ff6fae;overflow-y:auto}.rk-prof[hidden]{display:none}
-.rk-pimg{height:min(28vh,150px);flex:none}.rk-pimg img{height:100%;width:auto}
-.rk-pnm{margin:0;font-size:14px;color:#e2408a}.rk-pno{margin:0;font-size:10.5px;color:#b98aa0}
+.rk-prof{position:absolute;inset:8px;z-index:3;display:flex;align-items:stretch;gap:10px;padding:10px;background:#fffafc;border:2px solid #ff6fae;overflow-y:auto;text-align:left}.rk-pl{flex:0 0 40%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0}.rk-pr{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.rk-say{position:relative;margin:0 0 6px;padding:5px 8px;font-size:10.5px;line-height:1.5;color:#3a2a33;background:#fff;border:2px solid #f9b6d0;word-break:keep-all;text-align:center}.rk-say::after{content:'';position:absolute;left:50%;bottom:-6px;margin-left:-5px;border:5px solid transparent;border-top-color:#f9b6d0;border-bottom:0}.rk-ach{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}.rk-ach li{display:flex;justify-content:space-between;align-items:baseline;padding:3px 8px;background:#fff;border:2px solid #fbe0ea;font-size:10.5px;color:#b98aa0}.rk-ach b{font-weight:400;font-size:12px;color:#3a2a33}.rk-tip{margin:2px 0 0;font-size:9px;color:#b98aa0}.rk-skrow small{display:block;font-size:9px;color:#e2408a;margin:2px 0}.rk-skrow div{display:flex;gap:3px;overflow-x:auto}.rk-skrow button{flex:none;width:40px;height:40px;position:relative;overflow:hidden;background:#fff;border:2px solid #fbe0ea;cursor:pointer}.rk-skrow button.on{border-color:#ff6fae;background:#ffe3ef}.rk-skrow img{position:absolute;left:50%;top:0;height:100%;transform:translateX(-50%)}.rk-prof[hidden]{display:none}
+.rk-pimg{height:min(34vh,170px);flex:none;display:flex;justify-content:center}.rk-pimg img{height:100%;width:auto}
+.rk-pnm{margin:0;font-size:13px;color:#e2408a}.rk-pno{margin:0 0 2px;font-size:10px;color:#b98aa0}
 .rk-stat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;width:100%}.rk-stat div{background:#fff;border:2px solid #fbe0ea;padding:3px 1px;font-size:9.5px;color:#b98aa0;text-align:center}.rk-stat b{display:block;font-weight:400;font-size:11.5px;color:#3a2a33}
-.rk-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:3px;width:100%;max-height:120px;overflow-y:auto}.rk-pick button{font:inherit;height:42px;position:relative;overflow:hidden;background:#fff;border:2px solid #fbe0ea;cursor:pointer}.rk-pick button.on{border-color:#ff6fae;background:#ffe3ef}.rk-pick img{position:absolute;left:50%;top:0;height:100%;transform:translateX(-50%)}
-.rk-pbtns{display:flex;gap:6px}.rk-foot{display:flex;gap:8px;justify-content:center;margin-top:6px}.rk-list{height:min(44vh,214px)!important}
+.rk-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:3px;width:100%;max-height:88px;overflow-y:auto}.rk-pick button{font:inherit;height:42px;position:relative;overflow:hidden;background:#fff;border:2px solid #fbe0ea;cursor:pointer}.rk-pick button.on{border-color:#ff6fae;background:#ffe3ef}.rk-pick img{position:absolute;left:50%;top:0;height:100%;transform:translateX(-50%)}
+.rk-pbtns{display:flex;gap:6px;margin-top:auto;padding-top:4px;justify-content:flex-end}.rk-foot{display:flex;gap:8px;justify-content:center;margin-top:6px}.rk-list{height:min(44vh,214px)!important}
 
 .hub-row{display:flex;justify-content:center;gap:12px;margin:4px 0 6px}
 .hub-it{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 8px;font:inherit;color:#3a2a33;background:#fff6fa;border:2px solid #f9b6d0;cursor:pointer;transition:transform .15s}
@@ -1965,6 +1965,11 @@ const SKINS=[{id:'haemi1',k:1,n:'체크 원피스',t:'체크 원피스',img:'ima
 {id:'velvet38',k:38,n:'블루 벨벳',t:'벨벳',img:'images/guest38-velvet.webp',p:30000,pz:['…블루 벨벳. 도연이가 골랐어.','모자? …벗으면 도연이가 뭐라 해.'],g:{skin:'velvet38',lv:'어서 오세요~ …파란 벨벳 정장을 입은 손님이다. 무뚝뚝한데 옷은 엄청 공들였네.',ask:['…이거. 파란 거 있으면 그걸로.','도연이랑 맞춘 옷이야. …케이크도 맞춰 줘.','이거. 묻지 마.'],hi:'…괜찮네. 도연이가 좋아하겠다.',mid:'…뭐, 나쁘지 않아.',lo:'…이건 내가 먹을게.'}},
 {id:'duffle5',k:5,n:'떡볶이 코트',t:'겨울',img:'images/guest5-duffle.webp',p:10000,pz:['음… 따뜻해요. 목도리도요.','어… 손이 소매 안에 들어가 버렸어요.'],g:{skin:'duffle5',lv:'어서 오세요~ …떡볶이 코트에 목도리를 두른 조용한 손님이다.',ask:['음… 따뜻한 거랑 먹을 케이크요. 이거.','어… 밖이 추워서요. 이거 주세요.','음, 이거요. 목도리에 크림 안 묻게 조심할게요.'],hi:'음… 예쁘네요. 손이 따뜻해지는 것 같아요.',mid:'어… 괜찮아요. 고마워요.',lo:'음… 추운데 고생하셨어요.'}},
 {id:'winter5',k:5,n:'겨울나기',t:'겨울',img:'images/guest5-winter.webp',p:10000,pz:['음… 겨울은 길어요. 케이크도 많이 필요해요.','어… 이 망토, 생각보다 따뜻해요.'],g:{skin:'winter5',lv:'어서 오세요~ …회색 망토를 두른 손님이다. 살짝 웃고 있네.',ask:['음… 겨울나기용이에요. 이거 주세요.','어… 오래 두고 먹을 거예요. 이걸로요.','음, 이거요. 지젤 씨도 하나 줄까 해서요.'],hi:'음… 이걸로 겨울 날 수 있겠어요. 고마워요.',mid:'어… 괜찮아요. 맛있을 것 같네요.',lo:'음… 그래도 고생하셨어요.'}},
+{id:'wife0',k:0,n:'마누라',t:'마누라',img:'images/love-wife.webp',p:100000,pz:['자기야~ 팬케이크 구웠어! 버터 올려 줄까?','앞치마 어때? …마누라 같아? ㅎㅎ']},
+{id:'alice0',k:0,n:'이상한 나라의 러브',t:'이상한 나라',img:'images/love-alice.webp',p:100000,pz:['늦었다 늦었어~ 티파티에 케이크 가져가야 해!','회중시계 보니까… 아, 자기 만날 시간이다.']},
+{id:'winter0',k:0,n:'겨울여시',t:'겨울',img:'images/love-winter.webp',p:100000,pz:['눈 온다~ 자기야, 손 줘. 내가 녹여 줄게.','귀마개 하니까 자기 목소리만 들려. ㅎㅎ']},
+{id:'sweet0',k:0,n:'스위트 공주',t:'스위트',img:'images/love-sweet.webp',p:100000,pz:['스위트 공주님 등장~ 케이크 왕국에 온 걸 환영해!','딸기 하나 줄까? 공주님이 특별히 주는 거야.']},
+{id:'fox0',k:0,n:'럽미호',t:'여우',img:'images/love-fox.webp',p:100000,pz:['꼬리가 아홉 개~ 하나쯤은 자기 거 해도 돼.','여우불 예쁘지? 홀리려는 거 아니야… 아마도. ㅎㅎ']},
 {id:'princess9',k:9,n:'공주님',t:'공주님',img:'images/guest9-princess.webp',p:25000,pz:['공, 공주님 옷… 너무 과한가요…? 양산까지 들었는데…','장미 꽃잎이 자꾸 떨어져요… 제가 뿌리는 거 아니에요…!'],g:{skin:'princess9',lv:'어서 오세요~ …레이스 양산을 쓴 공주님 같은 손님이다. 꽃잎이 날리네.',ask:['저, 오늘은 공주님이에요…! 장미 올라간 케이크 있을까요…?','티파티용이에요…! 제일 우아한 걸로 부탁드려요…','이, 이거 주세요…! 양산 접는 법을 몰라서… 죄송해요…!'],hi:'우와… 공주님 케이크예요…! 진짜 감사해요…!',mid:'예뻐요…! 장미 하나만 더 있었으면… 아, 괜찮아요!',lo:'괜찮아요…! 공주님은 너그러우니까요… 고생 많으셨어요…'}},
 {id:'pig9',k:9,n:'돼지',t:'선물',img:'images/guest9-pig.webp',p:0,pz:['꿀꿀… 아, 아니에요! 방금 거 못 들은 걸로 해 주세요…!','선물 받은 잠옷이에요… 귀가 자꾸 흔들려요…'],g:{skin:'pig9',lv:'어서 오세요~ …분홍 돼지 후드를 쓴 손님이다. 귀가 팔랑팔랑.',ask:['저… 딸기 들어간 걸로 주세요… 꿀, 아니 부탁드려요…!','잠옷 차림이라 죄송해요… 이거 주세요…','많이 먹어도 되는 날이에요…! 제일 큰 걸로요…!'],hi:'꿀… 아니, 와아…! 너무 맛있어 보여요…!',mid:'예뻐요…! 돼지 귀처럼 분홍색이에요…!',lo:'괜찮아요…! 꿀꿀… 아, 죄송해요…'}},
 {id:'ham1',k:1,n:'햄기니',t:'햄기니',img:'images/guest1-ham.webp',p:10000,pz:['…러브가 입으래서.','…햄스터. 해바라기씨는 없어.'],g:{skin:'ham1',lv:'자기야?! …햄스터 후드?! 귀여워 죽겠다. 제일 예쁘게 만들어 줄게.',ask:['…이거. 러브가 좋아하는 걸로.','…햄스터 옷 얘기는 하지 마. 케이크.','…볼에 넣고 갈 거야. 농담.'],hi:'…맛있겠다. 러브랑 먹을게.',mid:'…괜찮아. 고마워.',lo:'…러브가 만든 거면 다 먹어.'}},
@@ -1973,7 +1978,7 @@ const SKINS=[{id:'haemi1',k:1,n:'체크 원피스',t:'체크 원피스',img:'ima
 const SKIN_OWN='lovegames-skin-own',WEAR_KEY='lovegames-home-skin';
 const skOwn=()=>{try{return JSON.parse(localStorage.getItem(SKIN_OWN))||[];}catch(e){return [];}};
 const wearGet=()=>{try{return JSON.parse(localStorage.getItem(WEAR_KEY))||{};}catch(e){return {};}};
-const wearOf=k=>k===0?LOVE_IMG:wearGet()[k]||GUEST[k-1].img;
+const wearOf=k=>k===0?(wearGet()[0]||LOVE_IMG):wearGet()[k]||GUEST[k-1].img;
 function wearSet(k,u){const m=wearGet();if(u&&u!==(k?GUEST[k-1].img:LOVE_IMG))m[k]=u;else delete m[k];try{localStorage.setItem(WEAR_KEY,JSON.stringify(m));}catch(e){}}
 const skinsOf=k=>{const o=skOwn();return SKINS.filter(x=>x.k===k&&o.includes(x.id)).map(x=>x.img);};
 const DEX_KEY='lovegames-cake-dex';
@@ -2096,7 +2101,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-cpsend]')){cpSe
 let dsFrom=null,dsAsk=null;
 const dsCandy=p=>{const m=ls(MONEY_KEY);return m>=p?0:Math.ceil((p-m)/100);};
 function dsOpen(){dsFrom=['#ck-hub','#ck-mode','#ck-ointro'].find(x=>!$(x).hidden)||null;if(dsFrom)$(dsFrom).hidden=true;dsAsk=null;$('#ds-msg').textContent='옷 카드를 누르면 피팅룸에서 미리 입어 봐요.';dsTry={};dsRender();$('#ck-dress').hidden=false;SFX.pick();}
-let dsSel=[],dsTry={};const SKIN_SEEN='lovegames-skin-seen',SKIN_NEW=['santa30','santa32','velvet19','velvet38','duffle5','winter5','princess9','pig9','ham1','ham2','cat21'];function skSeen(){let v=null;try{v=JSON.parse(localStorage.getItem(SKIN_SEEN));}catch(e){}if(!Array.isArray(v)){v=SKINS.map(x=>x.id).filter(i=>!SKIN_NEW.includes(i));try{localStorage.setItem(SKIN_SEEN,JSON.stringify(v));}catch(e){}}return v;}function skSeeK(k){const v=skSeen();SKINS.forEach(x=>{if(x.k===k&&!v.includes(x.id))v.push(x.id);});try{localStorage.setItem(SKIN_SEEN,JSON.stringify(v));}catch(e){}}function dsFit(){const st=$('#ds-stage'),f=[...st.querySelectorAll('.ds-fig')];if(!f.length)return;f.forEach(x=>x.style.height='100%');const tw=f.reduce((a,x)=>a+x.offsetWidth,0),aw=st.clientWidth;if(tw>aw)f.forEach(x=>x.style.height=(aw/tw*100)+'%');}$('#ds-cards').addEventListener('wheel',e=>{const c=e.currentTarget;if(c.scrollWidth>c.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){c.scrollLeft+=e.deltaY;e.preventDefault();}},{passive:false});
+let dsSel=[],dsTry={};const FREE_UID='fCyQkUom5jNf48e7nm9v';function skP(x){let u='';try{u=(JSON.parse(localStorage.getItem('lovegames-rank-auth'))||{}).uid||'';}catch(e){}return x.k===0&&u===FREE_UID?0:x.p;}const SKIN_SEEN='lovegames-skin-seen',SKIN_NEW=['santa30','santa32','velvet19','velvet38','duffle5','winter5','princess9','pig9','ham1','ham2','cat21'];function skSeen(){let v=null;try{v=JSON.parse(localStorage.getItem(SKIN_SEEN));}catch(e){}if(!Array.isArray(v)){v=SKINS.map(x=>x.id).filter(i=>!SKIN_NEW.includes(i));try{localStorage.setItem(SKIN_SEEN,JSON.stringify(v));}catch(e){}}return v;}function skSeeK(k){const v=skSeen();SKINS.forEach(x=>{if(x.k===k&&!v.includes(x.id))v.push(x.id);});try{localStorage.setItem(SKIN_SEEN,JSON.stringify(v));}catch(e){}}function dsFit(){const st=$('#ds-stage'),f=[...st.querySelectorAll('.ds-fig')];if(!f.length)return;f.forEach(x=>x.style.height='100%');const tw=f.reduce((a,x)=>a+x.offsetWidth,0),aw=st.clientWidth;if(tw>aw)f.forEach(x=>x.style.height=(aw/tw*100)+'%');}$('#ds-cards').addEventListener('wheel',e=>{const c=e.currentTarget;if(c.scrollWidth>c.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){c.scrollLeft+=e.deltaY;e.preventDefault();}},{passive:false});
 function dsRender(){const d=dexGet(),own=skOwn(),w=wearGet();$('#ds-wallet').textContent=won(ls(MONEY_KEY))+' · 🍬 '+candyLeft();
 dsSel=dsSel.filter(k=>k===0||d[k]);const gI=k=>k?GUEST[k-1].img:LOVE_IMG,gN=k=>k?DEX[k-1][1]:'러브';
 const sn=skSeen();$('#ds-gl').innerHTML=[LOVE_DEX,...DEX].map(([k,nm])=>{const met=k===0||!!d[k],n=SKINS.filter(x=>x.k===k).length,on=dsSel.includes(k),nw=met&&SKINS.some(x=>x.k===k&&!sn.includes(x.id));
@@ -2105,7 +2110,7 @@ $('#ds-stage').innerHTML=dsSel.length?dsSel.map(k=>`<span class="ds-fig" data-k=
 $('#ds-cards').innerHTML=dsSel.map(k=>{const G={img:gI(k)},nm=gN(k),cur=dsTry[k]||wearOf(k),list=SKINS.filter(x=>x.k===k).sort((a,b)=>a.p-b.p);
 const base=`<div class="ds-it${cur===G.img?' try':''}" data-ds="try" data-k="${k}" data-u="${G.img}"><span class="ds-ph"><img src="${G.img}" alt="" draggable="false"></span><b>${nm}</b><small>기본</small>${w[k]?`<button class="ck-btn" data-ds="wear" data-k="${k}">기본으로 입기</button>`:'<button class="ck-btn" disabled>입는 중</button>'}</div>`;
 return base+list.map(x=>{const has=own.includes(x.id),on=w[x.k]===x.img;
-const bt=has?`<button class="ck-btn${on?'':' main'}" data-ds="wear" data-id="${x.id}">${on?'입는 중':'입히기'}</button>`:`<button class="ck-btn main" data-ds="buy" data-id="${x.id}">${dsAsk===x.id?(()=>{const c=dsCandy(x.p);return c?`${won(x.p-c*100)} + 🍬${c}`:x.p?'한 번 더 누르면 사요':'한 번 더 누르면 받아요';})():x.p?won(x.p):'🎁 선물 받기'}</button>`;
+const bt=has?`<button class="ck-btn${on?'':' main'}" data-ds="wear" data-id="${x.id}">${on?'입는 중':'입히기'}</button>`:`<button class="ck-btn main" data-ds="buy" data-id="${x.id}">${dsAsk===x.id?(()=>{const P=skP(x),c=dsCandy(P);return c?`${won(P-c*100)} + 🍬${c}`:P?'한 번 더 누르면 사요':'한 번 더 누르면 받아요';})():skP(x)?won(skP(x)):'🎁 선물 받기'}</button>`;
 return `<div class="ds-it${has?' own':''}${cur===x.img?' try':''}" data-ds="try" data-k="${k}" data-u="${x.img}"><span class="ds-ph"><img src="${x.img}" alt="" draggable="false"></span><b>${nm}</b><small>${x.n}${has?' · 보유':''}</small>${bt}</div>`;}).join('')+(list.length?'':`<div class="ds-it lock"><span class="ds-ph"><em>?</em></span><b>${nm}</b><small>새 옷 준비 중</small></div>`);}).join('');}
 let dsTap={k:-1,t:0};document.addEventListener('click',e=>{const f=e.target.closest('#ds-stage .ds-fig');if(!f)return;const k=+f.dataset.k,t=Date.now();if(dsTap.k===k&&t-dsTap.t<400){dsTap={k:-1,t:0};dsSel=dsSel.filter(z=>z!==k);delete dsTry[k];dsAsk=null;SFX.pick();dsRender();}else dsTap={k,t};});
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-ds]')||e.target.closest('[data-ds]');if(!b)return;const a=b.dataset.ds,x=SKINS.find(z=>z.id===b.dataset.id);
@@ -2113,10 +2118,10 @@ if(a==='pick'){const k=+b.dataset.k;skSeeK(k);dsSel=dsSel.includes(k)?dsSel.filt
 if(a==='try'){dsTry[+b.dataset.k]=b.dataset.u;SFX.tok();dsRender();return;}
 if(a==='wear'&&!x){const k=+b.dataset.k;wearSet(k,null);delete dsTry[k];SFX.pick();$('#ds-msg').textContent='원래 옷으로 갈아입었어요.';dsRender();return;}
 if(a==='close'){$('#ck-dress').hidden=true;if(dsFrom)$(dsFrom).hidden=false;if(window.PZ&&PZ.isOpen())PZ.refresh();return;}
-if(a==='buy'&&x){const c=dsCandy(x.p);if(c>candyLeft()){dsAsk=null;SFX.buzz();$('#ds-msg').textContent=`하트가 모자라요. 딸기 사탕을 보태도 🍬 ${c}개가 필요한데 지금 ${candyLeft()}개예요.`;dsRender();return;}
-if(dsAsk!==x.id){dsAsk=x.id;SFX.pick();$('#ds-msg').textContent=c?`하트가 모자란 만큼 딸기 사탕을 보태요. 🍬 1개 = ♥ 100`:x.p?'산 옷은 만남의 광장이랑 나의 집에서 입어요.':'선물이에요♡ 한 번 더 누르면 받아요.';dsRender();return;}dsAsk=null;
-ls(MONEY_KEY,ls(MONEY_KEY)-(x.p-c*100));if(c)ls('lovegames-cake-candy-used',ls('lovegames-cake-candy-used')+c);const o=skOwn();o.push(x.id);try{localStorage.setItem(SKIN_OWN,JSON.stringify(o));}catch(e){}wearSet(x.k,x.img);delete dsTry[x.k];SFX.jingle();$('#ds-msg').textContent=`${DEX[x.k-1][1]} 님이 새 옷을 입었어요♡`;dsRender();return;}
-if(a==='wear'&&x){if(wearGet()[x.k]===x.img)return;wearSet(x.k,x.img);delete dsTry[x.k];SFX.pick();$('#ds-msg').textContent=`${DEX[x.k-1][1]} 님이 새 옷을 입었어요♡`;dsRender();}});
+if(a==='buy'&&x){const P=skP(x),c=dsCandy(P);if(c>candyLeft()){dsAsk=null;SFX.buzz();$('#ds-msg').textContent=`하트가 모자라요. 딸기 사탕을 보태도 🍬 ${c}개가 필요한데 지금 ${candyLeft()}개예요.`;dsRender();return;}
+if(dsAsk!==x.id){dsAsk=x.id;SFX.pick();$('#ds-msg').textContent=c?`하트가 모자란 만큼 딸기 사탕을 보태요. 🍬 1개 = ♥ 100`:P?'산 옷은 만남의 광장이랑 나의 집에서 입어요.':'선물이에요♡ 한 번 더 누르면 받아요.';dsRender();return;}dsAsk=null;
+ls(MONEY_KEY,ls(MONEY_KEY)-(P-c*100));if(c)ls('lovegames-cake-candy-used',ls('lovegames-cake-candy-used')+c);const o=skOwn();o.push(x.id);try{localStorage.setItem(SKIN_OWN,JSON.stringify(o));}catch(e){}wearSet(x.k,x.img);delete dsTry[x.k];SFX.jingle();$('#ds-msg').textContent=`${x.k?DEX[x.k-1][1]:'러브'} 님이 새 옷을 입었어요♡`;dsRender();return;}
+if(a==='wear'&&x){if(wearGet()[x.k]===x.img)return;wearSet(x.k,x.img);delete dsTry[x.k];SFX.pick();$('#ds-msg').textContent=`${x.k?DEX[x.k-1][1]:'러브'} 님이 새 옷을 입었어요♡`;dsRender();}});
 let hubFrom=null;document.addEventListener('click',e=>{const b=e.target.closest('[data-hub]');if(!b)return;if(b.dataset.hub==='open'){hubFrom=['#ck-mode','#ck-ointro'].find(x=>!$(x).hidden)||null;if(hubFrom)$(hubFrom).hidden=true;dexCount();$('#ck-hub').hidden=false;SFX.pick();}else{$('#ck-hub').hidden=true;if(hubFrom)$(hubFrom).hidden=false;}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gc]');if(!b)return;const a=b.dataset.gc;
 if(a==='open')gcOpen();else if(a==='shop')dsOpen();
@@ -2189,7 +2194,7 @@ const owned=id=>HL('lovegames-pz-own',[]).includes(id),own=id=>{const a=HL('love
 const giftGet=()=>HL('lovegames-pz-gift',[]),giftSet=a=>HS('lovegames-pz-gift',a.slice(0,40)),giftAdd=g=>{const a=giftGet();a.unshift(g);giftSet(a);};
 const favGet=()=>HL('lovegames-pz-fav',[]),isFav=k=>favGet().map(String).includes(String(k));
 const nmOfK=k=>k==='love'||k===0?'러브':(DEX[k-1]||[])[1]||'손님';
-const imgOfK=k=>k==='love'?LOVE_IMG:wearOf(+k);
+const imgOfK=k=>k==='love'?wearOf(0):wearOf(+k);
 const unlocked=()=>Object.keys(dexGet()).map(Number).filter(n=>GUEST[n-1]).sort((a,b)=>a-b);
 /* ===== 대사 ===== */
 const TALK={
@@ -2307,7 +2312,7 @@ const closePops=()=>{$('#pz-gbox').hidden=true;};
 el.addEventListener('click',e=>{if(dragged||e.target.closest(UI))return;if(!$('#pz-gbox').hidden){closePops();return;}if(giving!==null){stopGive();return;}if(sel)sendTo(e);});
 el.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('pointerup',()=>clearTimeout(lpT));
-function lines(p){let L=[...(TALK[p.k]||['…'])];{const sk=SKINS.find(x=>x.k===+p.k&&x.img===wearGet()[p.k]);if(sk&&sk.pz)L=L.concat(sk.pz,sk.pz);}if((loveGet(p.k)>=3||isFav(p.k))&&LV[p.k])L=L.concat(LV[p.k],LV[p.k]);
+function lines(p){let L=[...(TALK[p.k]||['…'])];{const kk=p.k==='love'?0:+p.k,sk=SKINS.find(x=>x.k===kk&&x.img===wearGet()[kk]);if(sk&&sk.pz)L=L.concat(sk.pz,sk.pz);}if((loveGet(p.k)>=3||isFav(p.k))&&LV[p.k])L=L.concat(LV[p.k],LV[p.k]);
 const t=TALK_T[tod]&&TALK_T[tod][p.k];if(t)L=L.concat(t,t);const w=wx&&TALK_W[wx]&&TALK_W[wx][p.k];if(w)L=L.concat(w,w);return L;}
 function speak(p,auto){if(p===sel)return;if(!auto)tip(null);const q=!auto&&qLine(p);bubble(p,q||RP(lines(p)),auto?R2(3,4.5):4);if(!auto){try{SFX.blip();}catch(e){}if(qProgress('talk',p.k))qDone();}}
 function tip(t){const e=$('#pz-tip');if(t===null){e.classList.add('off');return;}e.textContent=t;e.classList.remove('off');}
@@ -2778,7 +2783,7 @@ setSky();buildShops();buildCast();money();paint();setCam(0);qMake();qMarks();evT
 if(!unlocked().length)setTimeout(()=>{const l=byK('love');if(l)bubble(l,'아직 광장에 놀러 온 손님이 없네… 가게에서 케이크를 건네 봐!',5);},800);else favGreet();
 if(!raf){last=performance.now();raf=requestAnimationFrame(step);}try{SFX.chime();}catch(e){}}
 function close(){unpick();stopGive();closePops();if(!hm.hidden)leaveHome();['#pz-cork','#pz-shop','#pz-gbox','#pz-favbox'].forEach(x=>$(x).hidden=true);el.hidden=true;ppl.forEach(p=>{if(p.say){p.say.remove();p.say=null;p.talk=0;}});}
-return{spent:()=>{let t=0;const o=HL('lovegames-pz-own',[]);Object.values(STORE2).forEach(L=>L.forEach(x=>{if(o.includes(x[0]))t+=x[3];}));t+=Math.max(0,Object.keys(houseGet()).length-1)*HOUSE_PRICE;return t;},open,close,giftAdd,qProgress,review,refresh:()=>{ppl.forEach(p=>{const i=p.el.querySelector('.pz-b img');if(i)i.src=imgOfK(p.k);});money();},isOpen:()=>!el.hidden,favs:()=>favGet().map(Number)};})();window.PZ=PZ;
+return{talk:TALK,spent:()=>{let t=0;const o=HL('lovegames-pz-own',[]);Object.values(STORE2).forEach(L=>L.forEach(x=>{if(o.includes(x[0]))t+=x[3];}));t+=Math.max(0,Object.keys(houseGet()).length-1)*HOUSE_PRICE;return t;},open,close,giftAdd,qProgress,review,refresh:()=>{ppl.forEach(p=>{const i=p.el.querySelector('.pz-b img');if(i)i.src=imgOfK(p.k);});money();},isOpen:()=>!el.hidden,favs:()=>favGet().map(Number)};})();window.PZ=PZ;
 
 function snapCake(){try{const c=document.createElement('canvas');c.width=128;c.height=112;draw(c.getContext('2d'),1);const o=document.createElement('canvas');o.width=64;o.height=56;const g=o.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(c,0,0,64,56);return o.toDataURL();}catch(e){return '';}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-plaza]')){SFX.pick();PZ.open();}});
@@ -2805,7 +2810,7 @@ setTimeout(()=>{if(shopPhase!=='order')return;$('#sh-say').hidden=false;$('#sh-c
 function toKitchen(){shopPhase='kitchen';kitchen=true;$('#cake').classList.add('kit');$('#sh-say').hidden=true;$('#sh-go').hidden=true;$('#sh-lsay').textContent='';
 st=blank();hist=[];held=null;done=false;decoP=1;cat=-1;sprinkleMode=false;cv.classList.remove('placing');renderTray();renderOrder();draw();SFX.swoosh();
 say(R(['주문서 체크하면서 만들자.','사진 크게 봐. 그대로!','좋아, 내가 옆에서 볼게.']));}
-const EARN='lovegames-cake-earned2';function earnBase(){if(localStorage.getItem(EARN)!=null)return;let t=ls(MONEY_KEY);const own=skOwn();SKINS.forEach(x=>{if(own.includes(x.id))t+=x.p;});t+=Object.values(gcGet()).reduce((a,b)=>a+(+b||0),0)*900;try{t+=PZ.spent();}catch(e){}t=Math.max(0,t-ls('lovegames-cake-candy-used')*100);ls(EARN,t);}
+const EARN='lovegames-cake-earned2';function earnBase(){if(localStorage.getItem(EARN)!=null)return;let t=ls(MONEY_KEY);const own=skOwn();SKINS.forEach(x=>{if(own.includes(x.id))t+=skP(x);});t+=Object.values(gcGet()).reduce((a,b)=>a+(+b||0),0)*900;try{t+=PZ.spent();}catch(e){}t=Math.max(0,t-ls('lovegames-cake-candy-used')*100);ls(EARN,t);}
 function earnGet(){earnBase();return ls(EARN);}
 function serve(){clearTimeout(htT);$('#sh-hsay').hidden=true;const o=queue[0],raw=oScore(o),sc=raw?(ANY_OK[o.G.id]?100:Math.max(0,Math.min(100,raw+persOf(o.G.id)[1]))):0;oScores.push(sc);dexAdd(o.G.id,sc);if(sc>=80){PZ.giftAdd({t:'cake',n:'케이크',img:snapCake()});PZ.qProgress('serve');}const pay=Math.round(o.price*sc/100),tip=sc>=90?Math.round(o.price*.15):sc>=75?Math.round(o.price*.05):0,cut=Math.min(HAG[o.G.id]||0,pay+tip);earn+=pay+tip-cut;earnBase();ls(EARN,ls(EARN)+Math.max(0,pay+tip-cut));ls(MONEY_KEY,ls(MONEY_KEY)+pay+tip-cut);ls('lovegames-cake-served',ls('lovegames-cake-served')+1);
 kitchen=false;$('#cake').classList.remove('kit');const sh=$('#ck-shop');sh.hidden=false;sh.classList.add('served');shopPhase='served';shStat();$('#ck-order').hidden=true;
@@ -2933,9 +2938,12 @@ function keep(o){try{localStorage.setItem(A,JSON.stringify(o));}catch(e){}}
 async function token(){if(tok&&Date.now()-tokT<45*60e3)return tok;const a=auth();
 if(a&&a.rt){const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+K,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(a.rt)});if(r.ok){const j=await r.json();tok=j.id_token;tokT=Date.now();keep({uid:j.user_id,rt:j.refresh_token});return tok;}}
 const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+K,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'});if(!r.ok)throw new Error('auth '+r.status);const j=await r.json();keep({uid:j.localId,rt:j.refreshToken});tok=j.idToken;tokT=Date.now();return tok;}
-function repK(){let k=+(localStorage.getItem(REP)||0);if(k&&!dexGet()[k])k=0;return k;}
+function repGet(){let v=null;try{v=JSON.parse(localStorage.getItem(REP));}catch(e){}if(typeof v==='number')v={k:v};if(!v||typeof v!=='object')v={k:0};if(v.k&&!dexGet()[v.k])v={k:0};const base=v.k?GUEST[v.k-1].img:LOVE_IMG,ok=!v.img||v.img===base||SKINS.some(x=>x.k===v.k&&x.img===v.img&&skOwn().includes(x.id));return {k:v.k,img:ok&&v.img?v.img:base};}
+function repSet(k,img){try{localStorage.setItem(REP,JSON.stringify({k,img}));}catch(e){}}
+function repK(){return repGet().k;}
+function lineOf(k,img){const sk=SKINS.find(x=>x.img===img);const T=(window.PZ&&PZ.talk)||{};let L=sk&&sk.pz?sk.pz:(k===0?T.love:T[k])||['…'];return L[Math.floor(Math.random()*L.length)];}
 function stats(){return {day:Math.max(0,ls(DAY_KEY)-1),heart:earnGet(),served:ls('lovegames-cake-served'),dex:Object.keys(dexGet()).length,skins:skOwn().length};}
-async function push(){try{const t=await token(),a=auth(),s=stats(),k=repK(),f={nm:{stringValue:cute(a.uid)},ch:{integerValue:String(k)},img:{stringValue:wearOf(k)},at:{timestampValue:new Date().toISOString()}};for(const x in s)f[x]={integerValue:String(s[x])};
+async function push(){try{const t=await token(),a=auth(),s=stats(),k=repK(),f={nm:{stringValue:cute(a.uid)},ch:{integerValue:String(k)},img:{stringValue:repGet().img},at:{timestampValue:new Date().toISOString()}};for(const x in s)f[x]={integerValue:String(s[x])};
 const r=await fetch(`${FS}/rank/${a.uid}?key=${K}`,{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({fields:f})});return r.ok;}catch(e){return false;}}
 const iv=f=>f?+(f.integerValue||0):0;
 async function load(){const r=await fetch(`${FS}:runQuery?key=${K}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'rank'}],orderBy:[{field:{fieldPath:tab},direction:'DESCENDING'}],limit:5}})});if(!r.ok)throw new Error('load '+r.status);
@@ -2943,10 +2951,13 @@ const j=await r.json();rows=j.filter(x=>x.document).map(x=>{const F=x.document.f
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const safeImg=t=>/^images\/[A-Za-z0-9_-]+\.webp$/.test(t)?t:LOVE_IMG;
 function paint(){const me=(auth()||{}).uid,T=TABS.find(x=>x[0]===tab);$('#rk-tabs').innerHTML=TABS.map(([k,n])=>`<button type="button" data-rk="tab" data-t="${k}" class="${k===tab?'on':''}">${n}</button>`).join('');
 $('#rk-list').innerHTML=rows.length?rows.map((r,i)=>`<button type="button" class="rk-row${r.u===me?' me':''}" data-rk="prof" data-i="${i}"><span class="rk-no">${i+1}</span><span class="rk-face"><img src="${safeImg(r.img)}" alt="" draggable="false"></span><span class="rk-nm">${esc(r.nm)}${r.u===me?'<em>나</em>':''}</span><span class="rk-v">${T[2](r[tab])}</span></button>`).join(''):'<p class="rk-empty">아직 기록이 없어요</p>';}
-let pR=null,pN='';function mine(){const a=auth()||{},i=rows.findIndex(x=>x.u&&x.u===a.uid);if(i>=0)return prof(i);const s=stats(),k=repK();pR={u:a.uid||'@me',nm:a.uid?cute(a.uid):'(첫 기록을 올리면 이름이 생겨요)',img:wearOf(k),ch:k,...s};pN='TOP 5 밖';profR();}
+let pR=null,pN='';function mine(){const a=auth()||{},i=rows.findIndex(x=>x.u&&x.u===a.uid);if(i>=0)return prof(i);const s=stats(),k=repK();pR={u:a.uid||'@me',nm:a.uid?cute(a.uid):'(첫 기록을 올리면 이름이 생겨요)',img:repGet().img,ch:k,...s};pN='TOP 5 밖';profR();}
 function prof(i){pR=rows[i];pN=TABS.find(x=>x[0]===tab)[1]+' '+(i+1)+'위';profR();}
-function profR(){const r=pR,me=r.u==='@me'||(auth()||{}).uid===r.u,P=$('#rk-prof');
-P.innerHTML=`<div class="rk-pimg"><img src="${safeImg(r.img)}" alt="" draggable="false"></div><p class="rk-pnm">${esc(r.nm)}</p><p class="rk-pno">${pN}</p><div class="rk-stat">${TABS.map(([k,n,f])=>`<div>${n}<b>${f(r[k])}</b></div>`).join('')}</div>${me&&picking?`<div class="rk-pick">${[0,...Object.keys(dexGet()).map(Number).filter(k=>k>0&&k<=GUEST.length).sort((a,b)=>a-b)].map(k=>`<button type="button" data-rk="rep" data-k="${k}" class="${k===repK()?'on':''}"><img src="${wearOf(k)}" alt="" draggable="false"></button>`).join('')}</div>`:''}<div class="rk-pbtns">${me&&!picking?'<button class="ck-btn" data-rk="pick">대표 캐릭터 바꾸기</button>':''}<button class="ck-btn main" data-rk="back">돌아가기</button></div>`;P.hidden=false;}
+let pickK=-1,pTap={k:-1,t:0};
+function profR(){const r=pR,me=r.u==='@me'||(auth()||{}).uid===r.u,P=$('#rk-prof'),rg=me?repGet():null,img=me?rg.img:safeImg(r.img),ck=me?rg.k:r.ch;
+const ks=[0,...Object.keys(dexGet()).map(Number).filter(k=>k>0&&k<=GUEST.length).sort((a,b)=>a-b)];
+const skRow=k=>{const base=k?GUEST[k-1].img:LOVE_IMG,L=[base,...SKINS.filter(x=>x.k===k&&skOwn().includes(x.id)).map(x=>x.img)];return `<div class="rk-skrow"><small>${k?DEX[k-1][1]:'러브'} · 프로필에만 입혀요</small><div>${L.map(u=>`<button type="button" data-rk="repsk" data-k="${k}" data-u="${u}" class="${u===img?'on':''}"><img src="${u}" alt="" draggable="false"></button>`).join('')}</div></div>`;};
+P.innerHTML=`<div class="rk-pl"><p class="rk-say">${esc(lineOf(ck,img))}</p><div class="rk-pimg"><img src="${img}" alt="" draggable="false"></div></div><div class="rk-pr"><p class="rk-pnm">${esc(r.nm)}</p><p class="rk-pno">${pN}</p><ul class="rk-ach">${TABS.map(([k,n,f])=>`<li><span>${n}</span><b>${f(r[k])}</b></li>`).join('')}</ul>${me&&picking?`<p class="rk-tip">한 번: 캐릭터 고르기 · 두 번: 스킨 고르기</p><div class="rk-pick">${ks.map(k=>`<button type="button" data-rk="rep" data-k="${k}" class="${k===ck?'on':''}"><img src="${k===ck?img:(k?GUEST[k-1].img:LOVE_IMG)}" alt="" draggable="false"></button>`).join('')}</div>${pickK>=0?skRow(pickK):''}`:''}<div class="rk-pbtns">${me&&!picking?'<button class="ck-btn" data-rk="pick">대표 캐릭터 바꾸기</button>':''}${me&&picking?'<button class="ck-btn main" data-rk="pickdone">다 골랐어요</button>':'<button class="ck-btn main" data-rk="back">돌아가기</button>'}</div></div>`;P.hidden=false;}
 async function refresh(msg){$('#rk-msg').textContent=msg||'불러오는 중…';try{await load();paint();$('#rk-msg').textContent='';}catch(e){paint();$('#rk-msg').textContent='랭킹을 불러오지 못했어요.';}}
 async function open(){if(!on)return;$('#ck-hub').hidden=true;$('#rk-prof').hidden=true;picking=false;$('#ck-rank').hidden=false;SFX.pick();rows=[];paint();$('#rk-msg').textContent='내 기록 올리는 중…';const ok=await push();await refresh();if(!ok)$('#rk-msg').textContent='내 기록은 못 올렸어요. (구경만 가능)';}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-rk]');if(!b||busy)return;const a=b.dataset.rk;
@@ -2955,9 +2966,11 @@ if(a==='close'){$('#ck-rank').hidden=true;$('#ck-hub').hidden=false;return;}
 if(a==='tab'){tab=b.dataset.t;$('#rk-prof').hidden=true;SFX.tok();return refresh();}
 if(a==='prof'){picking=false;SFX.pick();return prof(+b.dataset.i);}
 if(a==='back'){$('#rk-prof').hidden=true;picking=false;return;}
-if(a==='pick'){picking=true;return profR();}
+if(a==='pick'){picking=true;pickK=-1;return profR();}
 if(a==='mine'){picking=false;SFX.pick();return mine();}
-if(a==='rep'){busy=true;try{localStorage.setItem(REP,b.dataset.k);}catch(x){}SFX.jingle();picking=false;$('#rk-prof').hidden=true;$('#rk-msg').textContent='바꾸는 중…';await push();await refresh();busy=false;}});
+if(a==='rep'){const k=+b.dataset.k,t=Date.now();if(pTap.k===k&&t-pTap.t<400){pTap={k:-1,t:0};pickK=k;SFX.pick();return profR();}pTap={k,t};const cur=repGet();if(cur.k!==k)repSet(k,k?GUEST[k-1].img:LOVE_IMG);pickK=-1;pR.img=repGet().img;pR.ch=k;SFX.tok();return profR();}
+if(a==='repsk'){const k=+b.dataset.k;repSet(k,b.dataset.u);pR.img=b.dataset.u;pR.ch=k;SFX.tok();return profR();}
+if(a==='pickdone'){busy=true;picking=false;pickK=-1;SFX.jingle();$('#rk-prof').hidden=true;$('#rk-msg').textContent='바꾸는 중…';await push();await refresh();busy=false;return;}});
 if(on){const h=$('.hub-rank');if(h)h.hidden=false;}
 return {on,push};})();
 renderTray();draw();
