@@ -29,12 +29,14 @@ h2.sec{margin:18px 0 8px;padding:4px 10px;font-size:13px;color:#fff;background:#
 .views{margin-bottom:12px}.view{font:inherit;font-size:14px;padding:6px 16px;border:2px solid #2b2329;background:#fff;cursor:pointer}.view.on{background:#2b2329;color:#fff}
 .bk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:#fff;border:2px solid #f9b6d0;padding:10px 12px;margin-bottom:8px;font-size:12px;color:#7a5566}.bk b{color:#c2306f;font-size:14px}.bk code{font-size:12px;background:#fff6fa;padding:2px 6px;user-select:all;color:#2b2329}.bk .sp{flex:1}
 #msg{color:#c2306f;font-size:12px;min-height:16px}
+.gf-form label{display:block;margin:0 0 8px;font-size:12px}.gf-form input,.gf-form textarea{display:block;width:100%;box-sizing:border-box;margin-top:3px;font:inherit;padding:6px;border:2px solid #f9b6d0}.gf-row{display:flex;gap:8px}.gf-row label{flex:1}.gf-it p{margin:4px 0;font-size:12px}
 </style></head><body>
 <header><h1>♥ LOVE'S 쿠폰함</h1><span id="who" style="font-size:11px"></span><button id="out" hidden>로그아웃</button></header>
 <main>
 <div class="box" id="login"><p>관리자 계정으로 로그인해 주세요.</p><button class="main" id="in">구글로 로그인</button><p id="msg"></p></div>
 <div id="app" hidden>
-<div class="bar views"><button class="view on" data-v="cp">🎟 쿠폰</button><button class="view" data-v="bk">💾 기록 백업</button></div>
+<div class="bar views"><button class="view on" data-v="cp">🎟 쿠폰</button><button class="view" data-v="bk">💾 기록 백업</button><button class="view" data-v="gf">🎁 선물 보내기</button></div>
+<div id="gfv" hidden><div class="box gf-form"><label>받는 사람 <input id="gf-to" maxlength="20" placeholder="백업 닉네임 (비우면 모든 플레이어)"></label><label>제목 <input id="gf-title" maxlength="40" placeholder="예) 업데이트 기념 선물"></label><label>메시지 <textarea id="gf-msg" maxlength="200" rows="3" placeholder="선물함에 같이 보일 말"></textarea></label><div class="gf-row"><label>하트 <input id="gf-h" type="number" min="0" max="1000000" value="0"></label><label>딸기사탕 <input id="gf-c" type="number" min="0" max="999" value="0"></label><label>스킨 코드 <input id="gf-s" maxlength="20" placeholder="예) fox0 (선택)"></label></div><button class="main" id="gf-send">선물 보내기</button><p id="gf-msg2" class="cnt"></p></div><p class="cnt" id="gf-cnt"></p><div id="gf-list"></div></div>
 <div id="bkv" hidden><div class="bar"><input id="bq" placeholder="이름 · 복구 코드 검색"><button id="bre">↻</button></div><p class="cnt" id="bcnt"></p><div id="blist"></div></div>
 <div id="cpv">
 <div class="bar"><input id="q" placeholder="쿠폰 번호 · 이름 · 상품 검색"><button class="tab on" data-f="all">전체</button><button class="tab" data-f="new">접수</button><button class="tab" data-f="used">처리 완료</button><button id="re">↻</button></div>
@@ -46,7 +48,7 @@ h2.sec{margin:18px 0 8px;padding:4px 10px;font-size:13px;color:#fff;background:#
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import {getFirestore,collection,getDocs,query,orderBy,updateDoc,deleteDoc,doc} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import {getFirestore,collection,getDocs,query,orderBy,updateDoc,deleteDoc,doc,addDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 const app=initializeApp({apiKey:'AIzaSyBhW5nmM9xK_3CGuXiPQXYfiVBllX3ks38',authDomain:'lovegames-a208c.firebaseapp.com',projectId:'lovegames-a208c',storageBucket:'lovegames-a208c.firebasestorage.app',messagingSenderId:'889245494369',appId:'1:889245494369:web:b32c31522566ccbb910e20'});
 const ADMIN='j03243619@gmail.com',auth=getAuth(app),db=getFirestore(app),$=s=>document.querySelector(s);
 const img=new Image();img.src='../images/love-mini.webp';
@@ -102,7 +104,14 @@ const x=document.createElement('button');x.textContent='삭제';x.onclick=async(
 m.append(u,x);el.appendChild(m);if(c.info){const f=document.createElement('div');f.className='info';const esc=t=>(t||'-').replace(/</g,'&lt;');f.innerHTML=`<p><b>손님 정보</b></p><p>${esc(c.info.text)}</p>`+(c.info.prompt?`<p style="margin-top:6px"><b>프롬프트</b></p><p>${esc(c.info.prompt)}</p>`:'');el.appendChild(f);}L.appendChild(el);});}
 img.onload=()=>all.length&&render();try{document.fonts.load('10px Galmuri9').then(()=>all.length&&render());}catch(e){}
 $('#q').oninput=render;$('#re').onclick=load;$('#bq').oninput=bkRender;$('#bre').onclick=bkLoad;
-document.querySelectorAll('.view').forEach(b=>b.onclick=()=>{const v=b.dataset.v;document.querySelectorAll('.view').forEach(t=>t.classList.toggle('on',t===b));$('#cpv').hidden=v!=='cp';$('#bkv').hidden=v!=='bk';if(v==='bk'&&!bkLoaded)bkLoad();});
+document.querySelectorAll('.view').forEach(b=>b.onclick=()=>{const v=b.dataset.v;document.querySelectorAll('.view').forEach(t=>t.classList.toggle('on',t===b));$('#cpv').hidden=v!=='cp';$('#bkv').hidden=v!=='bk';$('#gfv').hidden=v!=='gf';if(v==='bk'&&!bkLoaded)bkLoad();if(v==='gf')gfLoad();});
+const gfEsc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function gfLoad(){$('#gf-list').innerHTML='<p class="empty">불러오는 중…</p>';try{const q=await getDocs(query(collection(db,'gifts'),orderBy('at','desc')));const L=q.docs.map(d=>({id:d.id,...d.data()}));$('#gf-cnt').textContent=`보낸 선물 ${L.length}개`;
+$('#gf-list').innerHTML=L.length?L.map(g=>`<div class="box gf-it"><b>${gfEsc(g.title)}</b> <span class="cnt">→ ${g.to==='*'?'모든 플레이어':gfEsc(g.to)} · ${g.at&&g.at.toDate?g.at.toDate().toLocaleString('ko-KR'):''}</span><p>${gfEsc(g.msg||'')}</p><p class="cnt">${[g.hearts?'♥ '+g.hearts.toLocaleString():'',g.candy?'🍬 '+g.candy:'',g.skin?'👗 '+gfEsc(g.skin):''].filter(Boolean).join(' · ')||'보상 없음'}</p><button data-gfdel="${g.id}">회수(삭제)</button></div>`).join(''):'<p class="empty">아직 보낸 선물이 없어요.</p>';
+document.querySelectorAll('[data-gfdel]').forEach(b=>b.onclick=async()=>{if(b.dataset.ask!=='1'){b.dataset.ask='1';b.textContent='정말 회수?';return;}await deleteDoc(doc(db,'gifts',b.dataset.gfdel));gfLoad();});}catch(e){$('#gf-list').innerHTML='<p class="empty">불러오기 실패: '+(e.code||e.message)+'<br>파이어베이스 규칙에 gifts 부분이 들어갔는지 확인해 주세요.</p>';}}
+$('#gf-send').onclick=async()=>{const to=$('#gf-to').value.trim()||'*',title=$('#gf-title').value.trim(),msg=$('#gf-msg').value.trim(),hearts=Math.max(0,Math.min(1000000,parseInt($('#gf-h').value)||0)),candy=Math.max(0,Math.min(999,parseInt($('#gf-c').value)||0)),skin=$('#gf-s').value.trim();
+if(!title){$('#gf-msg2').textContent='제목을 적어 주세요.';return;}const b=$('#gf-send');if(b.dataset.ask!=='1'){b.dataset.ask='1';b.textContent=`${to==='*'?'모든 플레이어':to}에게 보낼까요? 한 번 더 누르면 보내요`;return;}delete b.dataset.ask;b.textContent='선물 보내기';
+try{await addDoc(collection(db,'gifts'),{to,title,msg,hearts,candy,skin,at:serverTimestamp()});$('#gf-msg2').textContent='보냈어요! 플레이어가 선물함을 열면 보여요.';['#gf-title','#gf-msg','#gf-s'].forEach(x=>$(x).value='');$('#gf-h').value=0;$('#gf-c').value=0;gfLoad();}catch(e){$('#gf-msg2').textContent='보내기 실패: '+(e.code||e.message);}};
 document.querySelectorAll('.kind').forEach(b=>b.onclick=()=>{kind=+b.dataset.k;document.querySelectorAll('.kind').forEach(t=>t.classList.toggle('on',t===b));render();});
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===b));render();});
 const prov=new GoogleAuthProvider();
