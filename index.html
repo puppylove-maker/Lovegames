@@ -1781,7 +1781,10 @@ m.textContent='불러왔어요! 잠깐 뒤에 새로 시작해요.';setTimeout((
 catch(e){bkAsk=null;b.disabled=false;b.textContent='불러오기';m.textContent=e==='nf'?'그런 복구 코드가 없어요. 다시 확인해 주세요.':'불러오기 실패. 인터넷 연결을 확인해 주세요.';}}
 $$('[data-bk]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.bk;
 if(a==='save'||a==='load')openBk(a);else if(a==='do-save')bkSave();else if(a==='do-load')bkLoad();
-else if(a==='copy'){const t=$('#bk-code').textContent;try{navigator.clipboard.writeText(t).then(()=>{$('#bk-msg').textContent='복사했어요! 메모장이나 카톡에 붙여 두세요.';},()=>{$('#bk-msg').textContent='코드를 길게 눌러 복사해 주세요.';});}catch(x){$('#bk-msg').textContent='코드를 길게 눌러 복사해 주세요.';}}}));
+else if(a==='copy'){const t=$('#bk-code').textContent,okM=()=>{$('#bk-msg').textContent='복사했어요! 메모장이나 카톡에 붙여 두세요.';};
+const fb=()=>{let ok=false;const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;user-select:text;-webkit-user-select:text';document.body.appendChild(ta);ta.focus();ta.select();try{ta.setSelectionRange(0,t.length);ok=document.execCommand('copy');}catch(x){}ta.remove();
+if(ok)okM();else{$('#bk-msg').innerHTML='자동 복사가 막혀 있어요. 아래 코드를 선택해서 Ctrl+C로 복사해 주세요.<br><input class="bk-cp" readonly style="width:100%;margin-top:4px;font:inherit;font-size:12px;text-align:center;user-select:text;-webkit-user-select:text">';const i=$('#bk-msg .bk-cp');i.value=t;i.focus();i.select();}};
+try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(okM,fb);else fb();}catch(x){fb();}}}));
 $('#setting nav').addEventListener('click',e=>{const b=e.target.closest('.cmd');if(!b)return;
 if(b.dataset.go)openMenu(b.dataset.go);
 if(b.dataset.act==='config')openCfg();
