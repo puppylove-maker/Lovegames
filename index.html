@@ -1725,7 +1725,7 @@ function pwOk(){const inp=$('#lock-in');if(!inp||!PW_ON)return true;try{if(sessi
 try{if((!PW_ON||sessionStorage.getItem('lg-ok')==='1')&&$('#pw-row'))$('#pw-row').hidden=true;}catch(e){}
 if($('#lock-in'))$('#lock-in').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#warn [data-act=agree]').click();}});
 $('#warn nav').addEventListener('click',e=>{const b=e.target.closest('.cmd');if(!b)return;
-if(b.dataset.act==='agree'){if(!pwOk())return;bgmStart();if(location.hash==='#cake')openCake();else toTitle();}
+if(b.dataset.act==='agree'){if(!pwOk())return;bgmStart();if(location.hash==='#cake')openCake();else if(location.hash==='#info')openMenu('info');else toTitle();}
 if(b.dataset.act==='leave'){history.length>1?history.back():toTitle();}});
 $$('.tl-cat').forEach(t=>t.addEventListener('click',()=>{
 $$('.tl-cat').forEach(x=>x.classList.toggle('sel',x===t));
