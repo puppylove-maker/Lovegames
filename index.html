@@ -1803,7 +1803,8 @@ seen.forEach(l=>{const d=document.createElement('div');d.className='log-item';
 if(l.name){const n=document.createElement('b');n.textContent=l.name;d.appendChild(n);}
 d.appendChild(document.createTextNode(l.text));L.appendChild(d);});
 closeAll();$('#log').hidden=false;}
-const openCake=()=>go('cake',()=>CK.open());window.addEventListener('hashchange',()=>{if(location.hash==='#cake'&&cur!=='cake'&&cur!=='warn'&&cur!=='lock')openCake();});
+const openCake=()=>go('cake',()=>CK.open());
+if(location.hash==='#info')setTimeout(()=>{if(cur==='warn')openMenu('info');},0);window.addEventListener('hashchange',()=>{if(location.hash==='#cake'&&cur!=='cake'&&cur!=='warn'&&cur!=='lock')openCake();});
 const CK=(()=>{
 const cv=$('#cake-cv'), g=cv.getContext('2d'), CX=64, PLATE=94, TIME=60;
 const FLAV={vanilla:['#f3d9a4','#d6b16e','#fbe9c4'],choco:['#7a4a38','#4f2e22','#94604a'],berry:['#f7a6c8','#d9719a','#fcd0e2'],black:['#3a3036','#1f191d','#5a4c55'],mint:['#9fe0c6','#5fb894','#cdf4e3']};
