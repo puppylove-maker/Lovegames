@@ -1718,10 +1718,11 @@ setInterval(()=>{const s=(Date.now()-t0)/1000|0;pt.textContent=[s/3600|0,(s/60|0
 /* 비밀번호 (화면용 잠금) */
 const PW=1033680157;
 function pwHash(t){let x=0x811c9dc5;for(const ch of 'lg♥'+t+'♥ang'){x^=ch.charCodeAt(0);x=Math.imul(x,0x01000193)>>>0;}return x;}
-function pwOk(){const inp=$('#lock-in');if(!inp)return true;try{if(sessionStorage.getItem('lg-ok')==='1')return true;}catch(e){}
+const PW_ON=false; /* 비밀번호 잠금 켜기: true */
+function pwOk(){const inp=$('#lock-in');if(!inp||!PW_ON)return true;try{if(sessionStorage.getItem('lg-ok')==='1')return true;}catch(e){}
   if(pwHash(inp.value.trim())===PW){try{sessionStorage.setItem('lg-ok','1');}catch(e){}return true;}
   SFX.remove();$('#lock-err').textContent='비밀번호가 달라요';inp.value='';inp.focus();return false;}
-try{if(sessionStorage.getItem('lg-ok')==='1'&&$('#pw-row'))$('#pw-row').hidden=true;}catch(e){}
+try{if((!PW_ON||sessionStorage.getItem('lg-ok')==='1')&&$('#pw-row'))$('#pw-row').hidden=true;}catch(e){}
 if($('#lock-in'))$('#lock-in').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#warn [data-act=agree]').click();}});
 $('#warn nav').addEventListener('click',e=>{const b=e.target.closest('.cmd');if(!b)return;
 if(b.dataset.act==='agree'){if(!pwOk())return;bgmStart();if(location.hash==='#cake')openCake();else toTitle();}
